@@ -1,24 +1,140 @@
 @import 'tailwindcss';
-
-:root {
-    --background: #faf9f5;
-    --foreground: #191916;
-}
+@import '../styles/tokens.css';
 
 @theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
+    --color-canvas: var(--bg-page);
+    --color-panel: var(--bg-container);
+    --color-raised: var(--bg-container-high);
+    --color-ink: var(--text-primary);
+    --color-muted: var(--text-secondary);
+    --color-line: var(--border-subtle);
+    --color-outline: var(--border-strong);
+    --color-accent: var(--bg-accent);
+    --color-accent-pressed: var(--bg-accent-pressed);
+    --color-on-accent: var(--text-on-accent);
+    --color-accent-ink: var(--text-accent);
+    --color-selection: var(--bg-selection);
+    --color-selection-pressed: var(--bg-selection-pressed);
+    --color-on-selection: var(--text-on-selection);
+    --color-error: var(--bg-error);
+    --color-on-error: var(--text-on-error);
+
+    --font-sans: var(--type-family-sans);
+    --font-mono: var(--type-family-mono);
+    --font-hand: var(--type-family-hand);
+    --text-display-lg: var(--type-display-lg);
+    --text-display-lg--line-height: var(--leading-display);
+    --text-display-lg--font-weight: var(--weight-heading);
+    --text-display-lg--letter-spacing: var(--tracking-display);
+    --leading-compact: var(--leading-hero);
+    --text-headline-lg: var(--type-headline-lg);
+    --text-headline-lg--line-height: var(--leading-headline);
+    --text-headline-lg--font-weight: var(--weight-heading);
+    --text-headline-lg--letter-spacing: var(--tracking-headline-lg);
+    --text-headline-md: var(--type-headline-md);
+    --text-headline-md--line-height: var(--leading-headline);
+    --text-headline-md--font-weight: var(--weight-heading);
+    --text-headline-md--letter-spacing: var(--tracking-headline-md);
+    --text-title-lg: var(--type-title-lg);
+    --text-title-lg--line-height: var(--leading-title);
+    --text-title-lg--font-weight: var(--weight-heading);
+    --text-title-lg--letter-spacing: var(--tracking-title-lg);
+    --text-body-lg: var(--type-body-lg);
+    --text-body-lg--line-height: var(--leading-body);
+    --text-body-lg--font-weight: var(--weight-body);
+    --text-body-md: var(--type-body-md);
+    --text-body-md--line-height: var(--leading-body);
+    --text-body-md--font-weight: var(--weight-body);
+    --text-label-md: var(--type-label);
+    --text-label-md--line-height: var(--leading-label);
+    --text-label-md--font-weight: var(--weight-label);
+    --text-label-sm: var(--type-label);
+    --text-label-sm--line-height: var(--leading-label);
+    --text-label-sm--font-weight: var(--weight-label);
+    --text-label-sm--letter-spacing: var(--tracking-label-sm);
+    --text-mono-sm: var(--type-mono-sm);
+    --text-mono-sm--line-height: var(--leading-label);
+    --text-mono-sm--font-weight: var(--weight-label);
+    --text-mono-sm--letter-spacing: var(--tracking-mono-sm);
+    --text-annotation: var(--type-annotation);
+    --text-annotation--line-height: var(--leading-annotation);
+    --text-annotation--font-weight: var(--weight-body);
+
+    --spacing: var(--seed-space-unit);
+    --spacing-gutter: var(--layout-gutter);
+    --spacing-card: var(--card-padding);
+    --spacing-section: var(--section-gap-y);
+    --container-text: var(--layout-text-max);
+    --container-prose: var(--layout-prose-max);
+    --radius-card: var(--card-radius);
+    --radius-control: var(--control-radius);
+    --radius-panel: var(--panel-radius);
+    --ease-state: var(--motion-ease-state);
+    --ease-enter: var(--motion-ease-enter);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
+@layer base {
+    :focus-visible {
+        outline: 3px solid var(--text-accent);
+        outline-offset: 3px;
+        box-shadow: 0 0 0 3px var(--bg-container-high);
+    }
+
+    :where(p, li, figcaption) a {
+        color: var(--text-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 }
 
-body {
-    background: var(--background);
-    color: var(--foreground);
+@utility grid-page {
+    display: grid;
+    grid-template-columns:
+        [full-start] minmax(var(--layout-gutter), 1fr)
+        [text-start] minmax(0, calc(var(--layout-text-max) / 2))
+        [middle] minmax(0, calc(var(--layout-text-max) / 2))
+        [text-end] minmax(var(--layout-gutter), 1fr) [full-end];
+}
+
+@utility col-text {
+    grid-column: text;
+    min-width: 0;
+}
+
+@utility col-intro {
+    grid-column: text-start / middle;
+}
+
+@utility col-portrait {
+    grid-column: middle / full-end;
+}
+
+@utility media-fit {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@utility action-primary {
+    @apply inline-flex max-w-full items-center justify-center gap-4 rounded-control bg-accent px-6 py-4 text-label-md text-on-accent hover:bg-accent-pressed active:bg-accent-pressed;
+    transition: background-color var(--motion-state-duration) var(--motion-ease-state);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes enter-heading {
+        from {
+            transform: translateY(var(--space-2));
+        }
+    }
+
+    .enter-heading {
+        animation: enter-heading var(--motion-enter-duration) var(--motion-ease-enter);
+    }
 }

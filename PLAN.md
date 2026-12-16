@@ -2,7 +2,7 @@
 
 Portfolio giới thiệu **Trần Trọng Nguyên (Nathan Tran)** đến các nhóm tuyển dụng Software Engineer Intern/Fresher và đối tác nghiên cứu. Sau khi xem trang chủ, người đọc có thể kiểm tra kết quả dự án, hiểu phần việc của Nguyên rồi liên hệ hoặc xem CV.
 
-**Trạng thái hiện tại** — Dự án đã có nền tảng kỹ thuật và trang Home mẫu song ngữ. Việc tiếp theo là đưa nội dung thật vào hai ngôn ngữ, hoàn thiện điều hướng và áp dụng hệ giao diện sáng.
+**Trạng thái hiện tại** — Home song ngữ và trang 404 đã dùng hệ thiết kế sáng của giai đoạn 2. Giai đoạn 1 vẫn còn các việc về dữ liệu, định tuyến và nội dung của Projects và About.
 
 ## 1. Phạm vi và nguồn nội dung
 
@@ -29,13 +29,13 @@ Ba trang chính dùng chung điều hướng và phần liên hệ cuối trang.
 
 ### Từ hiện trạng đến v1.0
 
-| Hạng mục          | Hiện tại                                                                             | Mục tiêu v1.0                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Ngôn ngữ mặc định | `/` chuyển đến `/vi`. README và kiểm thử đang theo hành vi này.                      | Ưu tiên tiếng Anh theo đặc tả. Đổi đồng bộ chuyển hướng, tài liệu và kiểm thử sang `/en`. |
-| Nội dung          | Hai từ điển chỉ có lời chào, mô tả tạm và nhãn ngôn ngữ.                             | Đủ nội dung, nhãn, mô tả ảnh và metadata cho cả hai ngôn ngữ.                             |
-| Điều hướng        | Bộ chuyển ngôn ngữ luôn dẫn về Home.                                                 | Giữ trang, tham số truy vấn, mục đang xem và dự án đang chọn.                             |
-| Giao diện         | Font Geist và [CSS toàn cục](./src/app/globals.css) có chế độ tối theo hệ điều hành. | Một hệ màu sáng, kiểu chữ và khoảng cách theo thiết kế.                                   |
-| Tài nguyên        | Chỉ có tài nguyên mẫu của Next.js.                                                   | Ảnh thật, CV và các liên kết đã xác minh.                                                 |
+| Hạng mục          | Hiện tại                                                                                                | Mục tiêu v1.0                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Ngôn ngữ mặc định | `/` chuyển đến `/vi`. README và kiểm thử đang theo hành vi này.                                         | Ưu tiên tiếng Anh theo đặc tả. Đổi đồng bộ chuyển hướng, tài liệu và kiểm thử sang `/en`. |
+| Nội dung          | Hai từ điển có lời chào, giới thiệu ngắn, nhãn cho Home và thông báo 404.                               | Đủ nội dung, nhãn, mô tả ảnh và metadata cho cả hai ngôn ngữ.                             |
+| Điều hướng        | Bộ chuyển ngôn ngữ luôn dẫn về Home.                                                                    | Giữ trang, tham số truy vấn, mục đang xem và dự án đang chọn.                             |
+| Giao diện         | [Token](./src/styles/tokens.css) và [Tailwind](./src/app/globals.css) dùng chung cho Home và trang 404. | Một hệ màu sáng, kiểu chữ và khoảng cách theo thiết kế.                                   |
+| Tài nguyên        | Home dùng minh họa SVG trong lúc chờ ảnh chính thức.                                                    | Ảnh thật, CV và các liên kết đã xác minh.                                                 |
 
 ## 3. Lộ trình triển khai
 
@@ -50,13 +50,15 @@ Ba trang chính dùng chung điều hướng và phần liên hệ cuối trang.
 
 ### Giai đoạn 2 — Hệ thống thiết kế
 
-- [ ] Xây dựng [design token](./docs/design-tokens.md) theo các lớp Seed → Primitive → Semantic và [ánh xạ sang Tailwind v4](./docs/tailwind-v4.md). Bắt đầu từ các vai trò cần cho trang đầu tiên.
-- [ ] Dùng [bảng màu sáng 60-30-10](./DESIGN.md#color) trên mọi trang, kể cả khi hệ điều hành dùng chế độ tối. Tím dành cho hành động chính và viền focus. Xanh lime kèm dấu chọn màu than biểu thị lựa chọn. Hai màu nhấn dùng chung 10%.
-- [ ] Dùng Inter cho văn bản, JetBrains Mono cho thông tin kỹ thuật và Patrick Hand cho ghi chú viết tay ngắn. Chuyển thang chữ tại `48rem`. Kiểm tra chiều cao dòng tiêu đề tiếng Việt khi đứng yên và khi chuyển động.
-- [ ] Chỉ giới hạn **vùng chữ** ở chiều rộng tối đa 1440px. Căn giữa vùng chữ với lề ngang tối thiểu 16/24/48px tùy màn hình theo [quy tắc bố cục](./DESIGN.md#spatial-guardrails-shape-and-depth).
-- [ ] Bố trí ảnh độc lập với vùng chữ. Ảnh chân dung có thể mở rộng về một phía, bộ ảnh và ảnh dự án có thể trải hết chiều ngang màn hình. Giữ đúng tỷ lệ và phần quan trọng của ảnh khi thu nhỏ.
+- [x] Xây dựng [design token](./docs/design-tokens.md) theo các lớp Seed → Primitive → Semantic và [ánh xạ sang Tailwind v4](./docs/tailwind-v4.md). Bắt đầu từ các vai trò cần cho trang đầu tiên.
+- [x] Dùng [bảng màu sáng 60-30-10](./DESIGN.md#color) trên mọi trang, kể cả khi hệ điều hành dùng chế độ tối. Tím dành cho hành động chính và viền focus. Xanh lime kèm dấu chọn màu than biểu thị lựa chọn. Hai màu nhấn dùng chung 10%.
+- [x] Dùng Inter cho văn bản, JetBrains Mono cho thông tin kỹ thuật và Patrick Hand cho ghi chú viết tay ngắn. Chuyển thang chữ tại `48rem`. Kiểm tra chiều cao dòng tiêu đề tiếng Việt khi đứng yên và khi chuyển động.
+- [x] Chỉ giới hạn **vùng chữ** ở chiều rộng tối đa 1440px. Căn giữa vùng chữ với lề ngang tối thiểu 16/24/48px tùy màn hình theo [quy tắc bố cục](./DESIGN.md#spatial-guardrails-shape-and-depth).
+- [x] Bố trí ảnh độc lập với vùng chữ. Ảnh chân dung có thể mở rộng về một phía, bộ ảnh và ảnh dự án có thể trải hết chiều ngang màn hình. Giữ đúng tỷ lệ và phần quan trọng của ảnh khi thu nhỏ.
 
 **Nghiệm thu** — Tiêu đề tiếng Việt không bị cắt dấu. Người dùng phân biệt được mục đang chọn và vị trí focus ngay cả khi xem ở thang xám.
+
+**Phạm vi đã kiểm tra** — [Playwright](./tests/e2e/design-system.spec.ts) kiểm tra hai ngôn ngữ từ 320 đến 1920px, gồm hai phía của mốc đổi cỡ chữ và lề. Ở 1920px, vùng chữ rộng 1440px và ảnh thử 16:9 rộng 1920px. Khi có ảnh chân dung và ảnh dự án chính thức, kiểm tra lại chủ thể và chi tiết theo [hướng dẫn đánh giá giao diện](./docs/ui-review.md).
 
 ### Giai đoạn 3 — Điều hướng và liên hệ cuối trang
 

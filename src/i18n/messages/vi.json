@@ -1,7 +1,15 @@
 {
     "Home": {
-        "language": "Ngôn ngữ",
+        "language": "Chuyển đổi ngôn ngữ",
+        "name": "Trần Trọng Nguyên",
+        "role": "Kỹ sư Phần mềm",
         "greeting": "Xin chào.",
-        "description": "Mình sẽ sớm chia sẻ các dự án tại đây."
+        "description": "Tôi là {name}, sinh viên Công nghệ thông tin tại UTC2, TP. Hồ Chí Minh. Tôi phát triển ứng dụng web và desktop với C++ và TypeScript.",
+        "email": "Gửi email",
+        "note": "Góc lập trình của tôi"
+    },
+    "NotFound": {
+        "title": "Không tìm thấy trang",
+        "home": "Về trang chủ"
     }
 }

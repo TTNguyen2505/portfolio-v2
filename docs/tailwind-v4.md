@@ -25,7 +25,7 @@ description: Use this guide to expose light surfaces, action and selection color
 | Pressed selection                  | `--color-selection-pressed`                           | `--bg-selection-pressed`                         | `active:bg-selection-pressed`           |
 | Error message                      | `--color-error`, `--color-on-error`                   | `--bg-error`, `--text-on-error`                  | `bg-error text-on-error`                |
 | Primary font                       | `--font-sans`                                         | `--type-family-sans`                             | `font-sans`                             |
-| Font size with line height         | `--text-display-lg`, `--text-display-lg--line-height` | `--type-hero`, `--leading-display`               | `text-display-lg`                       |
+| Font size with line height         | `--text-display-lg`, `--text-display-lg--line-height` | `--type-display-lg`, `--leading-display`         | `text-display-lg`                       |
 | Spacing scale                      | `--spacing`                                           | `--seed-space-unit`                              | `gap-4`, `p-6`                          |
 | Semantic spacing                   | `--spacing-card`, `--spacing-section`                 | `--card-padding`, `--section-gap-y`              | `p-card`, `py-section`                  |
 | Outer and inner radii              | `--radius-card`, `--radius-card-inner`                | `--card-radius`, `--card-inner-radius`           | `rounded-card`, `rounded-card-inner`    |
@@ -66,14 +66,14 @@ type PreviewProps = {
 
 export function SelectedProject({title, selectedLabel, sourceUrl, action}: PreviewProps) {
     return (
-        <section className="bg-panel p-card text-ink flex flex-col items-start gap-4">
+        <section className="flex flex-col items-start gap-4 bg-panel p-card text-ink">
             <h2>{title}</h2>
-            <span className="bg-selection text-on-selection px-2 py-1">
+            <span className="bg-selection px-2 py-1 text-on-selection">
                 <span aria-hidden="true">✓</span> {selectedLabel}
             </span>
             <a
                 href={sourceUrl}
-                className="bg-accent text-on-accent focus-visible:outline-accent-ink active:bg-accent-pressed px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2">
+                className="bg-accent px-4 py-2 text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink active:bg-accent-pressed">
                 {action}
             </a>
         </section>
@@ -87,6 +87,21 @@ Keep the selected badge visible when focus moves to the link. Give each control 
 5. When a group of properties recurs, encapsulate it in a shared component or with `@utility`. If the project deliberately restricts the default color utilities, inventory the classes in use, then place `--color-*: initial;` before the theme's color mappings.
 
 Type utilities map to semantic sizes derived from the mobile or tablet/desktop modular ratio. Their line-height mappings use unitless multipliers so they scale with the element's font size. See [DESIGN.md](../DESIGN.md) for role assignments and the breakpoint.
+
+## Compose text and images
+
+Use `grid-page` on a full-width section. Place text in `col-text` and constrain long paragraphs with `max-w-prose`. The grid supplies the gutters. On a split layout, pair `col-text lg:col-intro` with `col-span-full lg:col-portrait` to let the visual extend to the right edge. The two items stack in reading order on smaller screens.
+
+For a gallery or a project screenshot, use `col-span-full` at every width. Apply `media-fit` to the image itself to preserve its intrinsic proportions. With a static import and `Image` from `next/image`, a full-width figure can use the following markup.
+
+```tsx
+<figure className="grid-page gap-y-4">
+    <Image src={preview} alt={alt} sizes="100vw" className="col-span-full media-fit" />
+    <figcaption className="col-text text-body-md text-muted">{caption}</figcaption>
+</figure>
+```
+
+Use `text-display-lg` for a page heading and add `leading-compact` for a compact hero. Pair `font-mono text-mono-sm` for technical labels and `font-hand text-annotation` for short notes. The shared document sets the language and loads all three font families.
 
 ## Trace an incorrect utility value
 

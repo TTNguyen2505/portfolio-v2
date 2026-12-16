@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     cacheComponents: true,
     partialPrefetching: true,
     reactCompiler: true,
+    experimental: {globalNotFound: true},
     redirects() {
         return [{source: '/', destination: '/vi', permanent: false}]
     },
