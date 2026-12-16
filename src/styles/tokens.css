@@ -1,0 +1,149 @@
+:root {
+    color-scheme: light;
+
+    --seed-charcoal: #1f1e1c;
+    --seed-violet: #6840ff;
+    --seed-lime: #a1ff61;
+    --seed-type-base: 1rem;
+    --seed-type-ratio: 1.25;
+    --seed-space-unit: 0.25rem;
+    --seed-radius-base: 0.5rem;
+    --seed-duration-unit: 20ms;
+    --seed-stagger-unit: 40ms;
+
+    --neutral-white: #ffffff;
+    --neutral-off-white: #f4f4f4;
+    --neutral-100: #eaeaea;
+    --neutral-200: #d8d6d2;
+    --neutral-400: #797774;
+    --neutral-500: #605e5b;
+    --neutral-charcoal: var(--seed-charcoal);
+    --violet-500: var(--seed-violet);
+    --violet-600: #5e32f5;
+    --lime-500: var(--seed-lime);
+    --lime-600: #9cfa5d;
+    --red-600: #ba1a1a;
+
+    --size-step-0: var(--seed-type-base);
+    --size-step-1: calc(var(--size-step-0) * var(--seed-type-ratio));
+    --size-step-2: calc(var(--size-step-1) * var(--seed-type-ratio));
+    --size-step-3: calc(var(--size-step-2) * var(--seed-type-ratio));
+    --size-step-4: calc(var(--size-step-3) * var(--seed-type-ratio));
+    --size-step-5: calc(var(--size-step-4) * var(--seed-type-ratio));
+    --weight-regular: 400;
+    --weight-medium: 500;
+
+    --space-1: var(--seed-space-unit);
+    --space-2: calc(var(--seed-space-unit) * 2);
+    --space-4: calc(var(--seed-space-unit) * 4);
+    --space-6: calc(var(--seed-space-unit) * 6);
+    --space-8: calc(var(--seed-space-unit) * 8);
+    --space-12: calc(var(--seed-space-unit) * 12);
+    --space-16: calc(var(--seed-space-unit) * 16);
+    --space-24: calc(var(--seed-space-unit) * 24);
+    --shape-sm: calc(var(--seed-radius-base) * 0.5);
+    --shape-default: var(--seed-radius-base);
+    --shape-md: calc(var(--seed-radius-base) * 1.5);
+    --shape-lg: calc(var(--seed-radius-base) * 2);
+    --shape-xl: calc(var(--seed-radius-base) * 3);
+    --shape-arch: calc(var(--seed-radius-base) * 6);
+    --shape-pill: 9999px;
+
+    --time-6: calc(var(--seed-duration-unit) * 6);
+    --time-10: calc(var(--seed-duration-unit) * 10);
+    --time-11: calc(var(--seed-duration-unit) * 11);
+    --time-15: calc(var(--seed-duration-unit) * 15);
+
+    --bg-page: var(--neutral-off-white);
+    --bg-container: var(--neutral-100);
+    --bg-container-high: var(--neutral-white);
+    --text-primary: var(--neutral-charcoal);
+    --text-secondary: var(--neutral-500);
+    --border-strong: var(--neutral-400);
+    --border-subtle: var(--neutral-200);
+    --bg-accent: var(--violet-500);
+    --bg-accent-pressed: var(--violet-600);
+    --text-on-accent: var(--neutral-white);
+    --text-accent: var(--violet-600);
+    --bg-selection: var(--lime-500);
+    --bg-selection-pressed: var(--lime-600);
+    --text-on-selection: var(--neutral-charcoal);
+    --bg-error: var(--red-600);
+    --text-on-error: var(--neutral-white);
+
+    --type-family-sans: var(--font-inter), system-ui, sans-serif;
+    --type-family-mono: var(--font-jetbrains), ui-monospace, monospace;
+    --type-family-hand: var(--font-patrick), cursive;
+    --type-display-lg: var(--size-step-5);
+    --type-headline-lg: var(--size-step-4);
+    --type-headline-md: var(--size-step-3);
+    --type-title-lg: var(--size-step-2);
+    --type-body-lg: var(--size-step-1);
+    --type-body-md: var(--size-step-0);
+    --type-label: var(--size-step-0);
+    --type-mono-sm: var(--size-step-0);
+    --type-annotation: var(--size-step-1);
+    --leading-display: 1.2;
+    --leading-hero: 1.2;
+    --leading-headline: 1.2;
+    --leading-title: 1.3;
+    --leading-body: 1.5;
+    --leading-label: 1.4;
+    --leading-annotation: 1.3;
+    --weight-heading: var(--weight-medium);
+    --weight-label: var(--weight-medium);
+    --weight-body: var(--weight-regular);
+    --tracking-display: -0.025em;
+    --tracking-headline-lg: -0.02em;
+    --tracking-headline-md: -0.046875rem;
+    --tracking-title-lg: -0.01875rem;
+    --tracking-label-sm: 0.2px;
+    --tracking-mono-sm: 0.5px;
+
+    --layout-text-max: 1440px;
+    --layout-gutter: var(--space-4);
+    --layout-prose-max: 42rem;
+    --section-gap-y: var(--space-16);
+    --card-padding: var(--space-6);
+    --card-radius: var(--shape-lg);
+    --control-radius: var(--shape-pill);
+    --panel-radius: var(--shape-arch);
+
+    --motion-state-duration: var(--time-6);
+    --motion-accordion-duration: var(--time-10);
+    --motion-lift-duration: var(--time-11);
+    --motion-enter-duration: var(--time-15);
+    --motion-sequence-step: var(--seed-stagger-unit);
+    --motion-ease-state: cubic-bezier(0.2, 0, 0, 1);
+    --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[lang='vi'] {
+    --leading-display: 1.6;
+    --leading-hero: 1.4;
+    --leading-headline: 1.6;
+    --leading-title: 1.6;
+}
+
+@media (width >= 48rem) {
+    :root {
+        --seed-type-base: 1.25rem;
+        --seed-type-ratio: 1.414;
+        --layout-gutter: var(--space-6);
+        --layout-prose-max: 52.5rem;
+        --section-gap-y: var(--space-24);
+    }
+}
+
+@media (width >= 75rem) {
+    :root {
+        --layout-gutter: var(--space-12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --seed-duration-unit: 0ms;
+        --seed-stagger-unit: 0ms;
+    }
+}

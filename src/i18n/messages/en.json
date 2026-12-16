@@ -1,7 +1,15 @@
 {
     "Home": {
-        "language": "Language",
+        "language": "Switch language",
+        "name": "Nathan Tran",
+        "role": "Software Engineer",
         "greeting": "Hello.",
-        "description": "I’ll be sharing my projects here soon."
+        "description": "I’m {name}, an Information Technology student at UTC2 in Ho Chi Minh City. I build web and desktop apps with C++ and TypeScript.",
+        "email": "Email me",
+        "note": "My coding corner"
+    },
+    "NotFound": {
+        "title": "Page not found",
+        "home": "Back to home"
     }
 }
