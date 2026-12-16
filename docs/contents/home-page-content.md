@@ -130,6 +130,14 @@ All visible copy, button labels, and accessibility texts for the **Home** page, 
     - **Summary Paragraph — VI:** Ứng dụng game luyện từ vựng tiếng Anh ngoại tuyến trên Windows, kết hợp lõi xử lý C++20/Qt 6 với giao diện React cho các thử thách giải đố tính giờ chuẩn CEFR.
     - **Card Link Label — EN:** `Inspect architecture & role →`
     - **Card Link Label — VI:** `Xem kiến trúc & vai trò →`
+- **Project Card 3 — Personal Portfolio**
+    - **Title:** `Personal Portfolio`
+    - **Tag — EN:** `Next.js · TypeScript · Tailwind CSS`
+    - **Tag — VI:** `Next.js · TypeScript · Tailwind CSS`
+    - **Summary Paragraph — EN:** An English-first bilingual portfolio engineered with strict separation between structured domain content, localized interface dictionaries, and semantic design tokens.
+    - **Summary Paragraph — VI:** Website portfolio song ngữ ưu tiên tiếng Anh được tổ chức tách bạch giữa dữ liệu nội dung, từ điển giao diện đa ngôn ngữ và hệ thống biến thiết kế.
+    - **Card Link Label — EN:** `Inspect architecture & role →`
+    - **Card Link Label — VI:** `Xem kiến trúc & vai trò →`
 - **Section Action Link**
     - **EN:** `View all projects →`
     - **VI:** `Xem tất cả dự án →`

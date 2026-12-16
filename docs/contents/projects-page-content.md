@@ -123,18 +123,15 @@ All visible copy, project entries, button labels, and image alt texts for the **
 
 ## 6. Call to Action
 
-- **Eyebrow**
-    - **EN:** `Next Step`
-    - **VI:** `Bước tiếp theo`
 - **Section Heading**
-    - **EN:** `Interested in How I Work?`
-    - **VI:** `Quan tâm đến quy trình làm việc của tôi?`
+    - **EN:** `Let's Connect`
+    - **VI:** `Cùng kết nối`
 - **Prompt Paragraph**
-    - **EN:** Explore my team collaboration principles and engineering roadmap, or reach out directly to discuss internships and research opportunities.
-    - **VI:** Tìm hiểu thêm về nguyên tắc phối hợp nhóm và lộ trình phát triển của tôi, hoặc liên hệ trực tiếp để trao đổi về cơ hội thực tập và nghiên cứu.
+    - **EN:** If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.
+    - **VI:** Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.
 - **Primary Action Button**
-    - **EN:** `Explore my workflow →`
-    - **VI:** `Xem quy trình & lộ trình →`
+    - **EN:** `Contact me →`
+    - **VI:** `Liên hệ với tôi →`
 - **Secondary Action Link**
-    - **EN:** `Contact me ↓`
-    - **VI:** `Liên hệ với tôi ↓`
+    - **EN:** `Explore my projects →`
+    - **VI:** `Xem các dự án →`
