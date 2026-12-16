@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+pnpm-lock.yaml text -diff linguist-generated=true
+
+*.avif binary
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.otf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.mp4 binary
+*.webm binary
+*.pdf binary
+*.zip binary

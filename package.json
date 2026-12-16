@@ -1,0 +1,47 @@
+{
+    "name": "portfolio",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint . --max-warnings=0",
+        "lint:fix": "eslint . --fix --max-warnings=0",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "next typegen && tsc --noEmit",
+        "test:e2e": "playwright test",
+        "test:e2e:ui": "playwright test --ui"
+    },
+    "dependencies": {
+        "clsx": "^2.1.1",
+        "lenis": "^1.3.30",
+        "lucide-react": "1.92.0",
+        "motion": "15.0.3",
+        "next": "16.5.2",
+        "next-intl": "^4.17.3",
+        "ogl": "^1.0.11",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "tailwind-merge": "^3.7.3"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@playwright/test": "^1.66.0",
+        "@tailwindcss/turbopack": "4.3.5",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "babel-plugin-react-compiler": "1.0.0",
+        "eslint": "^10.17.0",
+        "eslint-config-next": "16.5.2",
+        "eslint-config-prettier": "^10.2.0",
+        "prettier": "^3.10.3",
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "tailwindcss": "4.3.5",
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "typescript7": "npm:typescript@^7.0.2"
+    },
+    "packageManager": "pnpm@12.29.0"
+}

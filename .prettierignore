@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+next-env.d.ts
+pnpm-lock.yaml
+AGENTS.md
+init_nextjs_project.md

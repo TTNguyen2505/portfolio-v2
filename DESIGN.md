@@ -1,0 +1,92 @@
+# Portfolio design guidelines
+
+A portfolio page should tell readers what problem a project solves, show the result, and give them a clear next step. Open a project entry with a clear heading and an outcome visual. Give each section one focal point and one primary action.
+
+## Color
+
+Portfolio uses **one light palette** throughout the site, including the hero, navigation, footer, menus, and transitions. Keep it consistent across languages and system appearance settings. Separate sections with space and changes in surface tone.
+
+### The 60-30-10 rule
+
+Judge the balance across a page at each viewport size. The percentages describe the approximate area of the interface. Exclude photographs and project screenshots. A small component can use just the colors it needs.
+
+| Share         | Role                | Where it belongs                                                                                                                                                               |
+| ------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **60%**       | Base                | Use the off-white canvas for the page, reading areas, and open space.                                                                                                          |
+| **30%**       | Supporting neutrals | Use pale gray panels and white cards to group content. Neutral text, icons, and borders give these groups structure.                                                           |
+| **10% total** | Two accents         | Use electric violet for actions and keyboard focus. Use lime for a selected item or a single key highlight. Both accents share this allowance, including their state variants. |
+
+For example, on Projects, leave the introduction on the canvas, set the preview in a gray panel, and use white for the cards. Give the main action a violet fill and the selected project a small lime badge with a charcoal check. Keep secondary actions neutral. A page without a selection can use less lime.
+
+### Palette and contrast
+
+| Role                                | Color                 | Use                                                                                |
+| ----------------------------------- | --------------------- | ---------------------------------------------------------------------------------- |
+| `surface`                           | `#F4F4F4`             | Page canvas                                                                        |
+| `surface-container`                 | `#EAEAEA`             | Panels and image frames                                                            |
+| `surface-container-high`            | `#FFFFFF`             | Cards, menus, and overlays                                                         |
+| `on-surface` / `on-surface-variant` | `#1F1E1C` / `#605E5B` | Primary text and supporting text                                                   |
+| `outline` / `outline-variant`       | `#797774` / `#D8D6D2` | Essential boundaries and decorative dividers, respectively                         |
+| `primary` / `on-primary`            | `#6840FF` / `#FFFFFF` | Violet action with a white label                                                   |
+| `primary-pressed` / `primary-ink`   | `#5E32F5`             | Pressed action, links, icons, and focus outlines on light surfaces                 |
+| `secondary` / `on-secondary`        | `#A1FF61` / `#1F1E1C` | Lime selection with a charcoal label or check                                      |
+| `secondary-pressed`                 | `#9CFA5D`             | Pressed selection with the same charcoal foreground                                |
+| `error` / `on-error`                | `#BA1A1A` / `#FFFFFF` | Reserve red for actual errors with a message. It has no decorative or action role. |
+
+- Keep text at **4.5:1** contrast or higher. White on violet measures **5.58:1** and charcoal on lime **13.48:1**. Recheck hover, pressed, and focus states on the actual surface.
+- Keep essential icons, control boundaries, and focus indicators at **3:1** or higher against adjacent colors. Lime against the canvas is only **1.12:1**. Use a charcoal check or label and a strong boundary where needed. Keep lime out of text and outline roles.
+- Give keyboard focus its own violet outer outline with a light gap so it stays visible on a selected control or a filled button. Underline links in body copy. Preserve system accessibility overrides.
+
+## Typography
+
+- Use **Inter** with full Vietnamese glyph support for headings, body text, and UI labels. Use **JetBrains Mono** for index numbers, code, and technical metadata. Reserve **Patrick Hand** for short handwritten notes beside visuals.
+- **Scale (`base × ratioⁿ`):** Mobile below `48rem` uses a `1rem` (`16px`) base with Major Third (`1.250`); from `48rem` up uses a `1.25rem` (`20px`) base with Augmented Fourth (`1.414`). Step directly at the breakpoint without fluid interpolation, keeping the root `html` font size untouched.
+
+| Role          | Step | Mobile / Desktop (approx. px) | Line height | Weight | Letter spacing | Use                 |
+| ------------- | ---- | ----------------------------- | ----------- | ------ | -------------- | ------------------- |
+| `display-lg`  | 5    | 48.83 / 113.05                | 1.2         | 500    | −0.025em       | Page heading        |
+| `headline-lg` | 4    | 39.06 / 79.95                 | 1.2         | 500    | −0.02em        | Section heading     |
+| `headline-md` | 3    | 31.25 / 56.54                 | 1.2         | 500    | −0.046875rem   | Major group heading |
+| `title-lg`    | 2    | 25 / 39.99                    | 1.3         | 500    | −0.01875rem    | Card title          |
+| `body-lg`     | 1    | 20 / 28.28                    | 1.5         | 400    | 0              | Lead paragraph      |
+| `body-md`     | 0    | 16 / 20                       | 1.5         | 400    | 0              | Body copy           |
+| `label-md`    | 0    | 16 / 20                       | 1.4         | 500    | 0              | Buttons and labels  |
+| `label-sm`    | 0    | 16 / 20                       | 1.4         | 500    | 0.2px          | Secondary label     |
+| `mono-sm`     | 0    | 16 / 20                       | 1.4         | 500    | 0.5px          | Technical index     |
+| `annotation`  | 1    | 20 / 28.28                    | 1.3         | 400    | 0              | Handwritten note    |
+
+**Vietnamese diacritics rule:** Increase heading line height to `1.6` under `html[lang="vi"]` (use `1.4` for compact hero display titles) so upper and lower marks on characters like “Ấ”, “Ồ”, “Ử”, and “ự” never clip at rest or inside animation containers.
+
+## Spatial guardrails, shape, and depth
+
+Layout compositions may evolve freely across sketches and iterations as long as they stay within these structural boundaries:
+
+- **Text width and gutters.** Center headings, paragraphs, and captions within a text area up to `1440px` wide. Keep minimum horizontal gutters of `16px` on mobile, `24px` on tablet, and `48px` from `75rem`. Apply this limit only to text.
+- **Images and backgrounds.** Size each visual to suit its subject. A portrait can extend past one edge of the text area, a gallery can span both edges, and a project screenshot can fill the viewport width. Preserve proportions and important details. On small screens, scale or reframe images to avoid horizontal page scrolling.
+- **Readable measure:** Cap long-form prose columns at `42rem` on narrow screens and `52.5rem` on wide screens.
+- **Spacing scale:** Derive all gaps and padding from `4, 8, 16, 24, 32, 48, 64, 96 px`. Keep more space between distinct groups than within them.
+- **Radius & surface separation:** Use `4px` (`sm`), `8px` (default), `12px` (`md`), `16px` (`lg`), `24px` (`xl`), `48px` (`arch`), and `9999px` (`full`). Separate surfaces with tonal shifts rather than heavy container borders; for nested rounded elements, compute inner radius as `max(0px, outer-radius - inset)`.
+- **Elevation & icons:** Keep content cards flat on their surface. Overlays needing separation may use a two-layer charcoal shadow (`0 2px 4px` at 6% and `0 4px 8px` at 3%). Use consistent stroke icons (`14, 16, 20, 24 px`) with accessible names on icon-only controls.
+- **Responsive layout and landmarks.** Stack columns in reading order on narrow screens and confine horizontal scrolling to intentional strips. Keep navigation, language switching, and the footer keyboard-accessible. Home, Projects, and About link to pages. Contact jumps to `#contact` in the current page’s footer.
+
+## Motion and interaction guardrails
+
+Choreography, timing curves, spring physics, and scroll-linked effects are intentionally open for bespoke motion direction, governed only by these technical guardrails:
+
+- **Compositor-friendly & non-blocking:** Favor GPU-composited properties (`transform`, `opacity`, `clip-path`) for smooth playback, and ensure interactive controls remain responsive without locking user input during transitions.
+- **Vietnamese text safety:** When using masked line reveals or `overflow: hidden` text wrappers, reserve enough vertical headroom for Vietnamese diacritics (`line-height: 1.6`) so marks never clip mid-animation.
+- **Reduced motion:** Under `prefers-reduced-motion: reduce`, bypass spatial movement, smooth scrolling, and decorative choreography so content and final states are usable immediately.
+- **Adaptive labels & ARIA:** Let buttons grow naturally to fit both Vietnamese and English labels. Keep ARIA states (`aria-expanded`, `aria-selected`) and keyboard focus management accurate throughout animated transitions.
+
+## Voice and copy
+
+Write directly and specifically in sentence case. Label actions with a **verb + object** (e.g., “View project”, “Book a consultation”) and place key context beside the trigger. Reflect system states accurately (e.g., show “Booking request sent” while pending, and “Booking confirmed” only after confirmation).
+
+## Where to go next
+
+| Need                                                    | Reference                                                 |
+| ------------------------------------------------------- | --------------------------------------------------------- |
+| Turn these values into CSS variables and utilities      | [Build and maintain design tokens](docs/design-tokens.md) |
+| Implement pages, routing, and localized data in Next.js | [Build the Next.js UI](docs/nextjs-ui.md)                 |
+| Verify typography, contrast, keyboard focus, and routes | [Review the UI](docs/ui-review.md)                        |
+| Follow a specific page sketch or motion choreography    | Provide the brief/sketch directly or check `docs/design/` |
