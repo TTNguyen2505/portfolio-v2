@@ -30,7 +30,12 @@ export function SiteHeader() {
                                 </Link>
                             </li>
                             <li>
-                                <ProjectsUnavailable label={t('projects')} />
+                                <Link
+                                    href="/projects"
+                                    aria-current={pathname === '/projects' ? 'page' : undefined}
+                                    className="rounded-control px-3 py-2 text-label-sm hover:underline">
+                                    {t('projects')}
+                                </Link>
                             </li>
                             <li>
                                 <Link
@@ -77,7 +82,13 @@ export function SiteHeader() {
                                 </Link>
                             </li>
                             <li>
-                                <ProjectsUnavailable label={t('projects')} mobile />
+                                <Link
+                                    href="/projects"
+                                    aria-current={pathname === '/projects' ? 'page' : undefined}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="block rounded-card px-4 py-3 text-label-sm hover:bg-panel">
+                                    {t('projects')}
+                                </Link>
                             </li>
                             <li>
                                 <Link
@@ -101,20 +112,5 @@ export function SiteHeader() {
                 </div>
             </div>
         </header>
-    )
-}
-
-function ProjectsUnavailable({label, mobile = false}: {label: string; mobile?: boolean}) {
-    // TODO: Link to /[locale]/projects when the Projects route exists.
-    return (
-        <span
-            aria-disabled="true"
-            className={
-                mobile
-                    ? 'block cursor-not-allowed rounded-card px-4 py-3 text-label-sm text-muted'
-                    : 'cursor-not-allowed rounded-control px-3 py-2 text-label-sm text-muted'
-            }>
-            {label}
-        </span>
     )
 }

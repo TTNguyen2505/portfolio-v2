@@ -74,10 +74,9 @@ export async function SiteFooter() {
                                     </Link>
                                 </li>
                                 <li>
-                                    <span aria-disabled="true" className="text-muted">
+                                    <Link href="/projects" className="text-accent-ink underline underline-offset-4">
                                         {navigation('projects')}
-                                    </span>
-                                    {/* TODO: Link to /[locale]/projects when the Projects route exists. */}
+                                    </Link>
                                 </li>
                                 <li>
                                     <Link href="/about" className="text-accent-ink underline underline-offset-4">

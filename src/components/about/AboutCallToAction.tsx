@@ -1,5 +1,6 @@
 import {ArrowUpRight} from 'lucide-react'
 import {getTranslations} from 'next-intl/server'
+import {Link} from '@/i18n/navigation'
 
 export async function AboutCallToAction() {
     const t = await getTranslations('About.cta')
@@ -18,13 +19,11 @@ export async function AboutCallToAction() {
                         {t('contact')}
                         <ArrowUpRight aria-hidden="true" size={20} />
                     </a>
-                    {/* TODO: Link to /[locale]/projects when the Projects route exists. */}
-                    <button
-                        type="button"
-                        disabled
-                        className="inline-flex min-h-12 cursor-not-allowed items-center gap-2 rounded-control px-4 py-3 text-label-md text-muted underline underline-offset-4">
+                    <Link
+                        href="/projects"
+                        className="inline-flex min-h-12 items-center gap-2 rounded-control px-4 py-3 text-label-md text-accent-ink underline underline-offset-4 hover:text-accent-pressed">
                         {t('projects')}
-                    </button>
+                    </Link>
                 </div>
             </div>
         </section>

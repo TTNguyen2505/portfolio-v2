@@ -76,6 +76,68 @@
             "projects": "Explore my projects →"
         }
     },
+    "Projects": {
+        "eyebrow": "Projects",
+        "headline": "From Low-Level Systems to Modern Applications",
+        "intro": "A collection of academic and personal software projects demonstrating how computer science fundamentals translate into structured, maintainable systems.",
+        "architectureLabel": "Architecture Highlights",
+        "navigationLabel": "Project navigation",
+        "roleLabel": "My Role",
+        "actions": {
+            "sourceCode": "View source code →",
+            "desktopRelease": "Download release ↗",
+            "liveWebsite": "Visit live site ↗"
+        },
+        "bmp24Processor": {
+            "title": "BMP24 Processor",
+            "classification": "Command-Line 24-Bit Image Processing Tool · Academic Team Project",
+            "tag1": "C++17",
+            "tag2": "CMake",
+            "tag3": "Ninja",
+            "tag4": "Linear Algebra",
+            "tag5": "CLI",
+            "summary": "A zero-dependency command-line utility built from scratch to parse raw 24-bit BMP binary headers, apply pixel-level color filters, and execute matrix-based geometric transformations.",
+            "architecture1": "Separates public header interfaces from implementation files across independent math, geometry, and image I/O modules.",
+            "architecture2": "Performs binary memory mapping and bilinear pixel interpolation directly without external graphics libraries.",
+            "roleTechnical": "Implemented the core geometric transformation, matrix operation, and pixel interpolation modules from scratch.",
+            "roleOrganization": "Initiated the project scope, divided tasks across a five-member team, and standardized the modular build setup.",
+            "previewAlt": "Before and after comparison of BMP24 Processor geometric transformations alongside command-line output"
+        },
+        "wordSprint": {
+            "title": "WordSprint",
+            "classification": "Offline Windows Vocabulary Puzzle Game · Academic Team Project",
+            "tag1": "C++20",
+            "tag2": "Qt 6",
+            "tag3": "React 19",
+            "tag4": "TypeScript",
+            "tag5": "SQLite",
+            "summary": "An offline desktop vocabulary game pairing a native C++ backend with a modern web interface to turn CEFR word practice into timed puzzle challenges.",
+            "architecture1": "Bridges a native desktop shell and local relational database with an interactive web interface through bidirectional IPC channels.",
+            "architecture2": "Decouples game state, timed scoring rules, and dictionary queries from visual presentation components.",
+            "roleTechnical": "Selected the hybrid desktop-web architecture, designed the end-to-end interface, and built reusable frontend components wired to the native backend.",
+            "roleOrganization": "Established repository conventions, branching workflows, and integration guidelines for the development team.",
+            "previewAlt": "WordSprint gameplay screen showing vocabulary puzzle cards and stage timer"
+        },
+        "personalPortfolio": {
+            "title": "Portfolio",
+            "classification": "Bilingual Developer Portfolio Template · Personal Project",
+            "tag1": "Next.js",
+            "tag2": "TypeScript",
+            "tag3": "Tailwind CSS",
+            "summary": "An English-first bilingual portfolio engineered with strict separation between structured domain content, localized interface dictionaries, and semantic design tokens.",
+            "architecture1": "Layers profile, project, and roadmap content models separately from localized UI strings for effortless content updates.",
+            "architecture2": "Implements a multi-tier semantic token system to keep typography, spacing, and surface colors consistent across breakpoints.",
+            "roleTechnical": "Architected the bilingual routing, modular content layer, and semantic design token system.",
+            "roleOrganization": "Authored concise content specifications so the template can be reused cleanly across personal and team profiles.",
+            "previewAlt": "Portfolio homepage showcasing technical foundations and featured projects"
+        },
+        "cta": {
+            "heading": "Let's Connect",
+            "prompt": "If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.",
+            "contact": "Contact me →",
+            "explore": "Explore my projects →"
+        }
+    },
     "Home": {
         "language": "Switch language",
         "name": "Nathan Tran",

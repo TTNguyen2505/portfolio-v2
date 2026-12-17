@@ -76,6 +76,68 @@
             "projects": "Xem các dự án →"
         }
     },
+    "Projects": {
+        "eyebrow": "Dự án",
+        "headline": "Từ hệ thống tầng thấp đến ứng dụng hiện đại",
+        "intro": "Tổng hợp các dự án học thuật và cá nhân, minh họa quá trình chuyển hóa nền tảng khoa học máy tính thành những hệ thống phần mềm có cấu trúc rõ ràng và dễ bảo trì.",
+        "architectureLabel": "Điểm nhấn kiến trúc",
+        "navigationLabel": "Điều hướng dự án",
+        "roleLabel": "Vai trò của tôi",
+        "actions": {
+            "sourceCode": "Xem mã nguồn →",
+            "desktopRelease": "Tải bản phát hành ↗",
+            "liveWebsite": "Truy cập trang web ↗"
+        },
+        "bmp24Processor": {
+            "title": "BMP24 Processor",
+            "classification": "Công cụ xử lý ảnh BMP 24-bit dòng lệnh · Đồ án nhóm môn Cấu trúc dữ liệu & Giải thuật",
+            "tag1": "C++17",
+            "tag2": "CMake",
+            "tag3": "Ninja",
+            "tag4": "Linear Algebra",
+            "tag5": "CLI",
+            "summary": "Công cụ dòng lệnh viết thuần bằng C++17 từ đầu để đọc cấu trúc nhị phân ảnh BMP 24-bit, áp dụng bộ lọc màu từng điểm ảnh và thực hiện các phép biến đổi hình học bằng ma trận.",
+            "architecture1": "Tách biệt rõ ràng giao diện file tiêu đề khỏi mã nguồn cài đặt theo từng module độc lập về toán học, hình học và đọc ghi tệp ảnh.",
+            "architecture2": "Thao tác trực tiếp trên vùng nhớ nhị phân và nội suy song tuyến tính từng điểm ảnh mà không phụ thuộc thư viện đồ họa ngoài.",
+            "roleTechnical": "Trực tiếp cài đặt từ đầu các module biến đổi hình học, tính toán ma trận và nội suy điểm ảnh.",
+            "roleOrganization": "Khởi xướng ý tưởng đề tài, phân chia công việc cho nhóm năm thành viên và chuẩn hóa cấu trúc biên dịch theo module.",
+            "previewAlt": "So sánh kết quả biến đổi hình học của BMP24 Processor kèm giao diện dòng lệnh"
+        },
+        "wordSprint": {
+            "title": "WordSprint",
+            "classification": "Ứng dụng luyện từ vựng tiếng Anh trên Windows · Đồ án nhóm môn Lập trình hướng đối tượng",
+            "tag1": "C++20",
+            "tag2": "Qt 6",
+            "tag3": "React 19",
+            "tag4": "TypeScript",
+            "tag5": "SQLite",
+            "summary": "Ứng dụng luyện từ vựng tiếng Anh ngoại tuyến trên Windows, kết hợp lõi xử lý C++ thuần với giao diện web hiện đại để biến việc ôn tập từ vựng chuẩn CEFR thành thử thách giải đố tính giờ.",
+            "architecture1": "Kết nối lõi ứng dụng desktop và cơ sở dữ liệu cục bộ với tầng giao diện tương tác thông qua kênh giao tiếp hai chiều.",
+            "architecture2": "Tách bạch logic trạng thái trò chơi, quy tắc tính điểm và truy vấn từ điển khỏi các thành phần hiển thị giao diện.",
+            "roleTechnical": "Lựa chọn kiến trúc lai desktop-web, thiết kế toàn bộ giao diện người dùng và phát triển các thành phần hiển thị kết nối với lõi xử lý phía dưới.",
+            "roleOrganization": "Thiết lập quy ước tổ chức mã nguồn, luồng làm việc nhóm và quy chuẩn tích hợp cho các thành viên.",
+            "previewAlt": "Màn hình chơi WordSprint hiển thị thẻ giải đố từ vựng và đồng hồ đếm ngược"
+        },
+        "personalPortfolio": {
+            "title": "Portfolio",
+            "classification": "Mẫu Portfolio lập trình viên song ngữ · Dự án cá nhân",
+            "tag1": "Next.js",
+            "tag2": "TypeScript",
+            "tag3": "Tailwind CSS",
+            "summary": "Website portfolio song ngữ ưu tiên tiếng Anh được tổ chức tách bạch giữa dữ liệu nội dung, từ điển giao diện đa ngôn ngữ và hệ thống biến thiết kế.",
+            "architecture1": "Phân tách dữ liệu hồ sơ, dự án và lộ trình khỏi chuỗi văn bản giao diện để thuận tiện cập nhật và mở rộng.",
+            "architecture2": "Áp dụng hệ thống biến thiết kế phân tầng giúp đồng bộ kiểu chữ, khoảng cách và màu sắc trên mọi kích thước màn hình.",
+            "roleTechnical": "Thiết kế cấu trúc định tuyến đa ngôn ngữ, tầng dữ liệu tách lớp và hệ thống biến giao diện.",
+            "roleOrganization": "Xây dựng bộ tài liệu đặc tả nội dung gọn gàng để mẫu giao diện có thể tái sử dụng thuận tiện cho cá nhân và nhóm.",
+            "previewAlt": "Giao diện trang chủ Portfolio hiển thị nền tảng kỹ thuật và các dự án nổi bật"
+        },
+        "cta": {
+            "heading": "Cùng kết nối",
+            "prompt": "Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.",
+            "contact": "Liên hệ với tôi →",
+            "explore": "Xem các dự án →"
+        }
+    },
     "Home": {
         "language": "Chuyển đổi ngôn ngữ",
         "name": "Trần Trọng Nguyên",
