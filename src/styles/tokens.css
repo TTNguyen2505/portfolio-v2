@@ -57,6 +57,7 @@
     --bg-page: var(--neutral-off-white);
     --bg-container: var(--neutral-100);
     --bg-container-high: var(--neutral-white);
+    --bg-foundation-panel: #f8f8fa;
     --text-primary: var(--neutral-charcoal);
     --text-secondary: var(--neutral-500);
     --border-strong: var(--neutral-400);

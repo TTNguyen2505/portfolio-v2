@@ -6,7 +6,13 @@
         "greeting": "Xin chào.",
         "description": "Tôi là {name}, sinh viên Công nghệ thông tin tại UTC2, TP. Hồ Chí Minh. Tôi phát triển ứng dụng web và desktop với C++ và TypeScript.",
         "email": "Gửi email",
-        "note": "Góc lập trình của tôi"
+        "note": "Góc lập trình của tôi",
+        "foundationsEyebrow": "Nền tảng kỹ thuật",
+        "foundationsHeading": "Xây dựng từ gốc rễ khoa học máy tính",
+        "foundationsIntro": "Trước khi sử dụng các framework cấp cao, tôi tập trung nắm vững cách dữ liệu được tổ chức, cách bộ nhớ vận hành và cách các thành phần phần mềm giao tiếp mạch lạc.",
+        "foundationsFigureLabel": "[ HÌNH 01 · HỆ THỐNG & GIẢI THUẬT ]",
+        "foundationsPillarParagraph": "Đọc hiểu cấu trúc dữ liệu nhị phân, quản lý bộ nhớ và cài đặt các thuật toán biến đổi ma trận từ đầu bằng C++17 và C++20.",
+        "foundationsPillarHeading": "Hệ thống tầng thấp & Giải thuật"
     },
     "NotFound": {
         "title": "Không tìm thấy trang",

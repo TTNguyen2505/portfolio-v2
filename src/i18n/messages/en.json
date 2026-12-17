@@ -6,7 +6,13 @@
         "greeting": "Hello.",
         "description": "I’m {name}, an Information Technology student at UTC2 in Ho Chi Minh City. I build web and desktop apps with C++ and TypeScript.",
         "email": "Email me",
-        "note": "My coding corner"
+        "note": "My coding corner",
+        "foundationsEyebrow": "Technical Foundations",
+        "foundationsHeading": "Built from Core Principles",
+        "foundationsIntro": "Before reaching for high-level frameworks, I focus on understanding how data is structured, how memory is managed, and how software modules communicate cleanly.",
+        "foundationsFigureLabel": "[ FIGURE 01 · SYSTEMS & ALGORITHMS ]",
+        "foundationsPillarParagraph": "Parsing raw binary formats, managing memory manually, and implementing matrix transformations from scratch in C++17 and C++20.",
+        "foundationsPillarHeading": "Low-Level Systems & Algorithms"
     },
     "NotFound": {
         "title": "Page not found",
