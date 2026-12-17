@@ -1,4 +1,81 @@
 {
+    "Navigation": {
+        "brand": "Trần Trọng Nguyên",
+        "home": "Trang chủ",
+        "projects": "Dự án",
+        "about": "Giới thiệu",
+        "contact": "Liên hệ",
+        "language": "Chuyển đổi ngôn ngữ",
+        "primary": "Điều hướng chính",
+        "openMenu": "Mở menu",
+        "closeMenu": "Đóng menu"
+    },
+    "Footer": {
+        "eyebrow": "Liên hệ",
+        "heading": "Cảm ơn bạn đã ghé xem. Hãy cùng kết nối.",
+        "invitation": "Tôi sẵn sàng cho các cơ hội thực tập Kỹ thuật phần mềm, vị trí Fresher và hợp tác nghiên cứu học thuật. Vui lòng liên hệ trực tiếp qua email hoặc Telegram.",
+        "backToTop": "Lên đầu trang ↑",
+        "email": "Email",
+        "telegram": "Telegram",
+        "resume": "Hồ sơ CV",
+        "telegramAction": "Nhắn tin qua Telegram ↗",
+        "resumeAction": "Xem CV ↗",
+        "name": "Trần Trọng Nguyên",
+        "role": "Kỹ sư Phần mềm",
+        "affiliation": "UTC2 · Công nghệ thông tin",
+        "location": "TP. Hồ Chí Minh, Việt Nam",
+        "navigation": "Điều hướng",
+        "profiles": "Liên kết",
+        "github": "GitHub",
+        "wordmark": "nathan tran",
+        "copyright": "© 2026 Trần Trọng Nguyên",
+        "localTime": "Múi giờ · UTC +7"
+    },
+    "About": {
+        "eyebrow": "Giới thiệu",
+        "headline": "Chuyển hóa bài toán phức tạp thành phần mềm dễ bảo trì",
+        "storyParagraph1": "Điều khiến tôi gắn bó với Kỹ thuật phần mềm là quá trình biến những yêu cầu phức tạp thành các hệ thống vận hành tin cậy—từ việc phân tích dữ liệu nhị phân tầng thấp bằng C++ cho đến thiết kế giao diện web và desktop trực quan.",
+        "storyParagraph2": "Là sinh viên ngành Công nghệ thông tin tại UTC2, tôi luôn muốn tìm hiểu sâu bản chất đằng sau mỗi lớp trừu tượng để nắm rõ lý do một quyết định thiết kế phát huy hiệu quả, từ đó tạo ra những công cụ thực tế.",
+        "portraitAlt": "Trần Trọng Nguyên tại góc học tập và phát triển phần mềm",
+        "workflow": {
+            "eyebrow": "Quy trình & Phối hợp",
+            "heading": "Cách tôi làm việc nhóm",
+            "intro": "Phần mềm tin cậy bắt nguồn từ sự thống nhất mạch lạc giữa các thành viên. Trong các dự án nhóm, tôi tập trung tháo gỡ sớm các vướng mắc khi tích hợp để mọi người có thể phát triển tự tin.",
+            "principle1Heading": "Thống nhất quy chuẩn từ đầu",
+            "principle1Copy": "Thiết lập cấu trúc thư mục, quy tắc đặt tên và luồng làm việc Git trước khi viết tính năng giúp hạn chế xung đột mã nguồn về sau.",
+            "principle2Heading": "Phân tách ranh giới module độc lập",
+            "principle2Copy": "Xác định giao tiếp rõ ràng giữa các thành phần cho phép các thành viên phát triển và kiểm thử song song mà không phụ thuộc lẫn nhau.",
+            "principle3Heading": "Đánh giá mã nguồn & Tài liệu hóa",
+            "principle3Copy": "Duy trì tài liệu hướng dẫn ngắn gọn và góp ý mã nguồn tập trung vào tính dễ đọc cùng các trường hợp biên giúp cả nhóm cùng tiến bộ.",
+            "diagramAlt": "Sơ đồ luồng làm việc nhóm và cấu trúc mã nguồn theo module"
+        },
+        "roadmap": {
+            "eyebrow": "Định hướng phát triển",
+            "heading": "Lộ trình nghề nghiệp",
+            "subtitle": "Từ nền tảng khoa học máy tính đến kỹ thuật phát triển sản phẩm thực tế.",
+            "context": "Khi AI đẩy nhanh tốc độ sinh mã lặp lại, giá trị cốt lõi của kỹ sư phần mềm nằm ở khả năng phân tích bài toán, thiết kế hệ thống, kiểm chứng và đưa ra quyết định kỹ thuật đúng đắn.",
+            "milestone1Period": "2026 – 2027",
+            "milestone1Title": "Nền tảng Khoa học Máy tính & Thực tập Kỹ thuật",
+            "milestone1Copy": "Hoàn thiện chương trình Công nghệ thông tin tại UTC2 và gia nhập đội ngũ kỹ thuật ở vị trí Intern hoặc Fresher. Đào sâu cấu trúc dữ liệu, giải thuật, hệ điều hành và mạng máy tính, đồng thời tận dụng AI để tăng tốc đọc hiểu tài liệu và kiểm chứng mã nguồn.",
+            "milestone2Period": "2027 – 2028",
+            "milestone2Title": "Làm chủ Quy trình Sản xuất Phần mềm",
+            "milestone2Copy": "Chuyển dịch từ đồ án học thuật sang hệ thống vận hành thực tế. Đảm nhận trọn vẹn từ thiết kế API phía máy chủ, cơ sở dữ liệu quan hệ đến giao diện người dùng kèm kiểm thử tự động.",
+            "milestone3Period": "2028 – 2029",
+            "milestone3Title": "Kiến trúc Hệ thống & Tích hợp Quy trình AI",
+            "milestone3Copy": "Tập trung tối ưu hiệu năng hệ thống, kiến trúc phân tán và tích hợp các luồng xử lý mô hình ngôn ngữ lớn cùng tìm kiếm ngữ nghĩa vào sản phẩm thực tế."
+        },
+        "beyond": {
+            "eyebrow": "Góc cá nhân",
+            "heading": "Ngoài giờ viết mã",
+            "paragraph": "Ngoài giờ học và lập trình, tôi thích hệ thống hóa các khái niệm toán học và kỹ thuật khó thành những ghi chép mạch lạc để người khác dễ theo dõi. Tôi cũng quan tâm đến thiết kế giao diện tối giản và các trò giải đố tư duy, giúp rèn luyện cách tổ chức luồng người dùng và truy vết lỗi logic."
+        },
+        "cta": {
+            "heading": "Cùng kết nối",
+            "prompt": "Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.",
+            "contact": "Liên hệ với tôi →",
+            "projects": "Xem các dự án →"
+        }
+    },
     "Home": {
         "language": "Chuyển đổi ngôn ngữ",
         "name": "Trần Trọng Nguyên",

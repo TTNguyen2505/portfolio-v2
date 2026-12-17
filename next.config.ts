@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     reactCompiler: true,
     experimental: {globalNotFound: true},
     redirects() {
-        return [{source: '/', destination: '/vi', permanent: false}]
+        return [{source: '/', destination: '/en', permanent: false}]
     },
     turbopack: {
         rules: {

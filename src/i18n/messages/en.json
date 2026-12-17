@@ -1,4 +1,81 @@
 {
+    "Navigation": {
+        "brand": "Nathan Tran",
+        "home": "Home",
+        "projects": "Projects",
+        "about": "About",
+        "contact": "Contact",
+        "language": "Switch language",
+        "primary": "Primary navigation",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu"
+    },
+    "Footer": {
+        "eyebrow": "Contact",
+        "heading": "Thanks for stopping by. Let's get in touch.",
+        "invitation": "Open to Software Engineering internships, fresher positions, and academic research collaborations. Feel free to reach out directly via email or Telegram.",
+        "backToTop": "Back to top ↑",
+        "email": "Email",
+        "telegram": "Telegram",
+        "resume": "Resume",
+        "telegramAction": "Message on Telegram ↗",
+        "resumeAction": "View CV ↗",
+        "name": "Nathan Tran",
+        "role": "Software Engineer",
+        "affiliation": "UTC2 · Information Technology",
+        "location": "Ho Chi Minh City, Vietnam",
+        "navigation": "Navigation",
+        "profiles": "Profiles",
+        "github": "GitHub",
+        "wordmark": "nathan tran",
+        "copyright": "© 2026 Nathan Tran",
+        "localTime": "Local time · UTC +7"
+    },
+    "About": {
+        "eyebrow": "About",
+        "headline": "Turning Complex Problems into Maintainable Software",
+        "storyParagraph1": "What draws me to Software Engineering is the craft of transforming ambiguous requirements into dependable systems—whether parsing raw binary image structures in C++ or designing responsive web and desktop interfaces.",
+        "storyParagraph2": "Studying Information Technology at UTC2, I enjoy digging beneath abstractions to understand why a design decision works, then applying that clarity to build practical tools.",
+        "portraitAlt": "Nathan Tran at his software engineering workspace",
+        "workflow": {
+            "eyebrow": "Workflow & Collaboration",
+            "heading": "How I Work in a Team",
+            "intro": "Reliable software comes from clear communication among teammates. In group projects, I focus on removing integration friction early so everyone can build with confidence.",
+            "principle1Heading": "Shared Conventions Early",
+            "principle1Copy": "Establishing folder structures, naming rules, and Git workflows before writing feature code prevents merge conflicts later.",
+            "principle2Heading": "Independent Module Boundaries",
+            "principle2Copy": "Defining clean interfaces between components allows teammates to develop and test their parts in parallel without blocking one another.",
+            "principle3Heading": "Constructive Reviews & Documentation",
+            "principle3Copy": "Keeping setup guides concise and reviewing pull requests around readability and edge cases helps the whole team improve together.",
+            "diagramAlt": "Modular team workflow and repository structure diagram"
+        },
+        "roadmap": {
+            "eyebrow": "Roadmap",
+            "heading": "My Plan",
+            "subtitle": "From computer science fundamentals to production engineering.",
+            "context": "As AI accelerates routine code generation, an engineer's real value lies in problem framing, system design, verification, and sound technical judgment.",
+            "milestone1Period": "2026 – 2027",
+            "milestone1Title": "CS Fundamentals & Engineering Internship",
+            "milestone1Copy": "Complete my Information Technology degree at UTC2 and join an engineering team as an Intern or Fresher. Deepen data structures, algorithms, operating systems, and networking while using AI to speed up documentation reading and code verification.",
+            "milestone2Period": "2027 – 2028",
+            "milestone2Title": "Production Ownership & Full-Stack Execution",
+            "milestone2Copy": "Transition from academic prototypes to live production systems. Take end-to-end responsibility across backend APIs, relational databases, and frontend interfaces backed by automated tests.",
+            "milestone3Period": "2028 – 2029",
+            "milestone3Title": "System Architecture & AI-Integrated Workflows",
+            "milestone3Copy": "Focus on backend performance, distributed system patterns, and integrating large language model workflows and semantic search into reliable user-facing products."
+        },
+        "beyond": {
+            "eyebrow": "Personal Note",
+            "heading": "Beyond Writing Code",
+            "paragraph": "Outside of coursework and coding, I enjoy distilling complex math and programming concepts into clear notes that others can follow easily. I also pay close attention to minimalist interface design and logic puzzles, which sharpen how I structure user flows and debug tricky edge cases."
+        },
+        "cta": {
+            "heading": "Let's Connect",
+            "prompt": "If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.",
+            "contact": "Contact me →",
+            "projects": "Explore my projects →"
+        }
+    },
     "Home": {
         "language": "Switch language",
         "name": "Nathan Tran",

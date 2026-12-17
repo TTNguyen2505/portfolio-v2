@@ -1,5 +1,7 @@
-import {hasLocale} from 'next-intl'
+import {hasLocale, NextIntlClientProvider} from 'next-intl'
 import {locales} from '@/i18n/config'
+import {SiteFooter} from '@/components/layout/SiteFooter'
+import {SiteHeader} from '@/components/layout/SiteHeader'
 import {SiteDocument} from '../SiteDocument'
 
 export function generateStaticParams() {
@@ -8,5 +10,13 @@ export function generateStaticParams() {
 
 export default async function RootLayout({children, params}: LayoutProps<'/[locale]'>) {
     const {locale} = await params
-    return <SiteDocument lang={hasLocale(locales, locale) ? locale : 'en'}>{children}</SiteDocument>
+    return (
+        <SiteDocument lang={hasLocale(locales, locale) ? locale : 'en'}>
+            <NextIntlClientProvider>
+                <SiteHeader />
+                {children}
+                <SiteFooter />
+            </NextIntlClientProvider>
+        </SiteDocument>
+    )
 }
