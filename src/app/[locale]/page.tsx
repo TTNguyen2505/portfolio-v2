@@ -1,37 +1,20 @@
-import {ArrowUpRight, CodeXml} from 'lucide-react'
 import type {Metadata} from 'next'
 import {getTranslations} from 'next-intl/server'
-import {WorkspaceIllustration} from '@/components/ui/WorkspaceIllustration'
-import {profile} from '@/content/profile'
+import {HomeFeaturedProjects} from '@/components/home/HomeFeaturedProjects'
+import {HomeFoundations} from '@/components/home/HomeFoundations'
+import {HomeHero} from '@/components/home/HomeHero'
 
 export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations('Home')
-    return {title: `${t('greeting')} | Portfolio`, description: t('description', {name: t('name')})}
+    const t = await getTranslations('Home.hero')
+    return {title: `${t('headline')} | Portfolio`, description: t('intro')}
 }
 
-export default async function Home() {
-    const t = await getTranslations('Home')
-
+export default function Home() {
     return (
-        <main className="grid-page flex-1 content-center items-center gap-y-12 pt-section lg:py-12">
-            <div className="col-text lg:col-intro">
-                <p className="flex items-center gap-2 font-mono text-mono-sm">
-                    <CodeXml aria-hidden="true" size={24} />
-                    {t('role')}
-                </p>
-                <h1 className="enter-heading py-4 text-display-lg leading-compact">{t('greeting')}</h1>
-                <p className="max-w-prose text-body-lg text-pretty text-muted lg:pr-8">
-                    {t('description', {name: t('name')})}
-                </p>
-                <a className="mt-8 action-primary" href={'mailto:' + profile.email}>
-                    {t('email')}
-                    <ArrowUpRight aria-hidden="true" size={24} />
-                </a>
-            </div>
-            <figure className="col-span-full flex flex-col items-center bg-panel px-4 py-8 lg:col-portrait lg:ml-4 lg:rounded-s-panel lg:py-12">
-                <WorkspaceIllustration />
-                <figcaption className="mt-4 -rotate-3 font-hand text-annotation">{t('note')}</figcaption>
-            </figure>
+        <main className="flex-1">
+            <HomeHero />
+            <HomeFoundations />
+            <HomeFeaturedProjects />
         </main>
     )
 }

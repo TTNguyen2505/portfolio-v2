@@ -55,7 +55,7 @@ export function SiteHeader() {
                     <LocaleSwitcher />
                 </div>
 
-                <div className="relative flex items-center gap-2 md:hidden">
+                <div className="relative ml-auto flex items-center gap-2 md:hidden">
                     <LocaleSwitcher />
                     <button
                         type="button"
@@ -70,7 +70,7 @@ export function SiteHeader() {
                         id="mobile-navigation"
                         aria-label={t('primary')}
                         hidden={!isMenuOpen}
-                        className="absolute top-full right-0 z-20 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-card bg-raised p-2 shadow-[0_2px_4px_rgb(31_30_28_/_6%),0_4px_8px_rgb(31_30_28_/_3%)]">
+                        className="absolute top-full right-0 z-20 mt-2 w-[min(18rem,calc(100vw-3rem))] rounded-card bg-raised p-2 shadow-[0_2px_4px_rgb(31_30_28_/_6%),0_4px_8px_rgb(31_30_28_/_3%)]">
                         <ul className="flex flex-col gap-1">
                             <li>
                                 <Link

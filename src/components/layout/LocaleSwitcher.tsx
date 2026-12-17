@@ -27,8 +27,16 @@ export function LocaleSwitcher() {
                         type="button"
                         aria-pressed={isCurrentLocale}
                         onClick={() => switchLocale(locale)}
-                        className="inline-flex min-h-10 items-center gap-1 rounded-control px-3 py-2 text-label-sm transition-colors hover:underline active:bg-selection-pressed aria-pressed:bg-selection aria-pressed:text-on-selection">
-                        {isCurrentLocale && <Check aria-hidden="true" size={16} strokeWidth={3} />}
+                        className="group inline-flex min-h-10 items-center gap-1 rounded-control px-3 py-2 text-label-sm transition-colors hover:bg-panel hover:underline active:bg-panel">
+                        <span
+                            aria-hidden="true"
+                            className={
+                                isCurrentLocale
+                                    ? 'inline-flex size-4 items-center justify-center rounded-full border border-ink bg-selection text-on-selection group-active:bg-selection-pressed'
+                                    : 'inline-flex size-4 items-center justify-center rounded-full text-transparent'
+                            }>
+                            {isCurrentLocale && <Check aria-hidden="true" size={12} strokeWidth={3} />}
+                        </span>
                         {locale.toUpperCase()}
                         <span className="sr-only"> ({languages[locale]})</span>
                     </button>

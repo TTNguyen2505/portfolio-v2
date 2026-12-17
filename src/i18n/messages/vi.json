@@ -139,13 +139,56 @@
         }
     },
     "Home": {
-        "language": "Chuyển đổi ngôn ngữ",
-        "name": "Trần Trọng Nguyên",
-        "role": "Kỹ sư Phần mềm",
-        "greeting": "Xin chào.",
-        "description": "Tôi là {name}, sinh viên Công nghệ thông tin tại UTC2, TP. Hồ Chí Minh. Tôi phát triển ứng dụng web và desktop với C++ và TypeScript.",
-        "email": "Gửi email",
-        "note": "Góc lập trình của tôi"
+        "hero": {
+            "eyebrow": "Kỹ sư Phần mềm Intern & Fresher · TP. Hồ Chí Minh",
+            "headline": "Xin chào, tôi là Trần Trọng Nguyên",
+            "intro": "Tôi là sinh viên ngành Công nghệ thông tin tại Trường Đại học Giao thông Vận tải – Phân hiệu TP.HCM. Theo định hướng Kỹ thuật phần mềm, tôi kết nối nền tảng lập trình C++ cốt lõi với các ứng dụng web và desktop có cấu trúc rõ ràng.",
+            "scrollAction": "Cuộn xuống để xem tiếp ↓",
+            "resumeAction": "Xem CV ↗",
+            "universityTitle": "UTC2",
+            "universitySubtitle": "Công nghệ thông tin · TP.HCM",
+            "quoteLabel": "Nguyên tắc làm nghề",
+            "quote": "“Make it work, make it right, make it fast.” — Kent Beck",
+            "email": "Email",
+            "github": "GitHub",
+            "portraitAlt": "Ảnh chân dung của Trần Trọng Nguyên",
+            "workspaceAlt": "Góc học tập và phát triển phần mềm",
+            "campusAlt": "Khuôn viên trường UTC2 tại TP. Hồ Chí Minh"
+        },
+        "foundations": {
+            "eyebrow": "Nền tảng kỹ thuật",
+            "heading": "Xây dựng từ gốc rễ khoa học máy tính",
+            "intro": "Trước khi sử dụng các framework cấp cao, tôi tập trung nắm vững cách dữ liệu được tổ chức, cách bộ nhớ vận hành và cách các thành phần phần mềm giao tiếp mạch lạc.",
+            "pillar1Heading": "Hệ thống tầng thấp & Giải thuật",
+            "pillar1Copy": "Đọc hiểu cấu trúc dữ liệu nhị phân, quản lý bộ nhớ và cài đặt các thuật toán biến đổi ma trận từ đầu bằng C++17 và C++20.",
+            "pillar2Heading": "Kiến trúc Module & Lập trình hướng đối tượng",
+            "pillar2Copy": "Tách biệt giao diện lập trình khỏi phần cài đặt chi tiết và kết nối lõi xử lý C++ với tầng giao diện hiện đại.",
+            "pillar3Heading": "Ứng dụng Web & Desktop hiện đại",
+            "pillar3Copy": "Phát triển giao diện đa ngôn ngữ an toàn kiểu dữ liệu và luồng trạng thái rõ ràng với TypeScript, React, Next.js và cơ sở dữ liệu quan hệ.",
+            "action": "Tìm hiểu quy trình làm việc & lộ trình →"
+        },
+        "projects": {
+            "eyebrow": "Dự án tiêu biểu",
+            "heading": "Dự án nổi bật",
+            "subtitle": "Hiện thực hóa kiến thức nền tảng thành các hệ thống phần mềm hoàn chỉnh.",
+            "cardLink": "Xem kiến trúc & vai trò →",
+            "allProjectsAction": "Xem tất cả dự án →",
+            "bmp24": {
+                "title": "BMP24 Processor",
+                "tags": "C++17 · Dòng lệnh · Đại số tuyến tính",
+                "summary": "Công cụ dòng lệnh viết thuần bằng C++17 không dùng thư viện ngoài để phân tích cấu trúc nhị phân ảnh BMP 24-bit, lọc màu điểm ảnh và biến đổi hình học bằng ma trận."
+            },
+            "wordSprint": {
+                "title": "WordSprint",
+                "tags": "C++20 / Qt 6 · React 19 · SQLite",
+                "summary": "Ứng dụng game luyện từ vựng tiếng Anh ngoại tuyến trên Windows, kết hợp lõi xử lý C++20/Qt 6 với giao diện React cho các thử thách giải đố tính giờ chuẩn CEFR."
+            },
+            "personalPortfolio": {
+                "title": "Personal Portfolio",
+                "tags": "Next.js · TypeScript · Tailwind CSS",
+                "summary": "Website portfolio song ngữ ưu tiên tiếng Anh được tổ chức tách bạch giữa dữ liệu nội dung, từ điển giao diện đa ngôn ngữ và hệ thống biến thiết kế."
+            }
+        }
     },
     "NotFound": {
         "title": "Không tìm thấy trang",

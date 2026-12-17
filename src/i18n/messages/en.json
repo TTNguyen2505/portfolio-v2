@@ -139,13 +139,56 @@
         }
     },
     "Home": {
-        "language": "Switch language",
-        "name": "Nathan Tran",
-        "role": "Software Engineer",
-        "greeting": "Hello.",
-        "description": "I’m {name}, an Information Technology student at UTC2 in Ho Chi Minh City. I build web and desktop apps with C++ and TypeScript.",
-        "email": "Email me",
-        "note": "My coding corner"
+        "hero": {
+            "eyebrow": "Intern & Fresher Software Engineer · Ho Chi Minh City",
+            "headline": "Hi, I'm Nathan Tran",
+            "intro": "I am an Information Technology student at the University of Transport and Communications – Campus in Ho Chi Minh City. Focusing on Software Engineering, I bridge low-level C++ fundamentals with clean, responsive web and desktop applications.",
+            "scrollAction": "Scroll down to see more ↓",
+            "resumeAction": "View CV ↗",
+            "universityTitle": "UTC2",
+            "universitySubtitle": "Information Technology · HCMC",
+            "quoteLabel": "Guiding Principle",
+            "quote": "“Make it work, make it right, make it fast.” — Kent Beck",
+            "email": "Email",
+            "github": "GitHub",
+            "portraitAlt": "Portrait of Nathan Tran",
+            "workspaceAlt": "Software development workspace",
+            "campusAlt": "UTC2 campus in Ho Chi Minh City"
+        },
+        "foundations": {
+            "eyebrow": "Technical Foundations",
+            "heading": "Built from Core Principles",
+            "intro": "Before reaching for high-level frameworks, I focus on understanding how data is structured, how memory is managed, and how software modules communicate cleanly.",
+            "pillar1Heading": "Low-Level Systems & Algorithms",
+            "pillar1Copy": "Parsing raw binary formats, managing memory manually, and implementing matrix transformations from scratch in C++17 and C++20.",
+            "pillar2Heading": "Modular Architecture & OOP",
+            "pillar2Copy": "Separating public interfaces from implementation details and bridging native C++ cores with modern UI layers via IPC channels.",
+            "pillar3Heading": "Modern Web & Desktop Applications",
+            "pillar3Copy": "Building type-safe, bilingual interfaces and structured state flows using TypeScript, React, Next.js, and relational databases.",
+            "action": "More about my workflow & plan →"
+        },
+        "projects": {
+            "eyebrow": "Selected Work",
+            "heading": "Featured Projects",
+            "subtitle": "Applying computer science fundamentals to complete software systems.",
+            "cardLink": "Inspect architecture & role →",
+            "allProjectsAction": "View all projects →",
+            "bmp24": {
+                "title": "BMP24 Processor",
+                "tags": "C++17 · CLI · Linear Algebra",
+                "summary": "A zero-dependency command-line tool built from scratch to parse raw 24-bit BMP binary structures, apply pixel-level filters, and execute matrix-based geometric transformations."
+            },
+            "wordSprint": {
+                "title": "WordSprint",
+                "tags": "C++20 / Qt 6 · React 19 · SQLite",
+                "summary": "An offline Windows desktop vocabulary game pairing a native C++20/Qt 6 backend with a React interface to turn CEFR word practice into timed puzzle challenges."
+            },
+            "personalPortfolio": {
+                "title": "Personal Portfolio",
+                "tags": "Next.js · TypeScript · Tailwind CSS",
+                "summary": "An English-first bilingual portfolio engineered with strict separation between structured domain content, localized interface dictionaries, and semantic design tokens."
+            }
+        }
     },
     "NotFound": {
         "title": "Page not found",

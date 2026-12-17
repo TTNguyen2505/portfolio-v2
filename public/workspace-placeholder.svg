@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" fill="none" viewBox="0 0 1200 800">
+    <path fill="#EAEAEA" d="M0 0h1200v800H0z" />
+    <rect x="112" y="92" width="976" height="616" rx="32" fill="#F4F4F4" />
+    <path fill="#D8D6D2" d="M112 168h976v16H112z" />
+    <circle cx="156" cy="140" r="12" fill="#605E5B" fill-opacity=".5" />
+    <circle cx="196" cy="140" r="12" fill="#605E5B" fill-opacity=".3" />
+    <rect x="218" y="238" width="496" height="316" rx="24" fill="#1F1E1C" />
+    <rect x="246" y="266" width="440" height="256" rx="14" fill="#FFFFFF" />
+    <path stroke="#6840FF" stroke-linecap="round" stroke-width="16" d="M292 324h188m-188 56h284m-284 56h228" />
+    <path fill="#D8D6D2" d="M178 598q0-22 22-22h532q22 0 22 22v20H178z" />
+    <path fill="#605E5B" d="M92 650h650l62 38q10 6 1 14H144q-14 0-26-8l-32-22q-9-7 6-22Z" />
+    <rect x="804" y="258" width="188" height="270" rx="22" fill="#FFFFFF" />
+    <rect x="828" y="286" width="140" height="140" rx="70" fill="#EAEAEA" />
+    <path fill="#605E5B" fill-opacity=".5" d="M854 398c5-38 20-58 44-58s39 20 44 58h-88Z" />
+    <path fill="#D8D6D2" d="M876 314a22 22 0 1 1 44 0 22 22 0 0 1-44 0Z" />
+    <rect x="830" y="450" width="136" height="14" rx="7" fill="#D8D6D2" />
+    <rect x="830" y="480" width="104" height="14" rx="7" fill="#EAEAEA" />
+</svg>

@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
     const t = await getTranslations('Projects')
     const projectCards: ProjectCardContent[] = [
         {
-            id: 'bmp24-processor',
+            id: projectResources.bmp24Processor.id,
             title: t('bmp24Processor.title'),
             classification: t('bmp24Processor.classification'),
             tags: [
@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
             ].filter(hasProjectAction)
         },
         {
-            id: 'wordsprint',
+            id: projectResources.wordSprint.id,
             title: t('wordSprint.title'),
             classification: t('wordSprint.classification'),
             tags: [
@@ -76,7 +76,7 @@ export default async function ProjectsPage() {
             ].filter(hasProjectAction)
         },
         {
-            id: 'personal-portfolio',
+            id: projectResources.personalPortfolio.id,
             title: t('personalPortfolio.title'),
             classification: t('personalPortfolio.classification'),
             tags: [t('personalPortfolio.tag1'), t('personalPortfolio.tag2'), t('personalPortfolio.tag3')],
