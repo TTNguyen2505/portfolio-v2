@@ -2,6 +2,7 @@ import {ArrowUpRight, Check, CodeXml} from 'lucide-react'
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {getLocale, getTranslations} from 'next-intl/server'
+import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
 import {WorkspaceIllustration} from '@/components/ui/WorkspaceIllustration'
 import {profile} from '@/content/profile'
 import {languages} from '@/i18n/config'
@@ -80,6 +81,16 @@ export default async function Home() {
                     <figcaption className="mt-4 -rotate-3 font-hand text-annotation">{t('note')}</figcaption>
                 </figure>
             </main>
+            <TechnicalFoundations
+                content={{
+                    eyebrow: t('foundationsEyebrow'),
+                    heading: t('foundationsHeading'),
+                    intro: t('foundationsIntro'),
+                    figureLabel: t('foundationsFigureLabel'),
+                    pillarParagraph: t('foundationsPillarParagraph'),
+                    pillarHeading: t('foundationsPillarHeading')
+                }}
+            />
         </>
     )
 }
