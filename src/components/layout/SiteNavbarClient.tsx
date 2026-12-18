@@ -80,7 +80,7 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     const drawerRef = useRef<HTMLDivElement>(null)
     const localizedHomePath = `/${locale}`
     const isHomePage = pathname === localizedHomePath || pathname === `${localizedHomePath}/`
-    const isProjectsPage = pathname === `${localizedHomePath}/projects`
+    const isProjectsPage = pathname.startsWith(`${localizedHomePath}/projects`)
     const isAboutPage = pathname === `${localizedHomePath}/about`
     const navigationItems: NavigationItem[] = [
         {id: 'home', label: labels.home, href: localizedHomePath},
@@ -181,9 +181,13 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
                 <li key={item.id}>
                     <Link
                         href={item.href}
+                        lang={locale}
                         aria-current={getCurrentPage(item)}
                         onClick={() => handleNavigationClick(item)}
                         className={`flex min-h-11 items-center rounded-control px-4 text-label-sm text-muted no-underline transition-colors hover:bg-panel hover:text-ink aria-[current]:bg-selection aria-[current]:text-on-selection motion-reduce:transition-none md:px-3 md:text-[0.875rem] ${mobile ? 'w-full justify-between' : ''}`}>
+                        {getCurrentPage(item) && (
+                            <Check aria-hidden="true" className="mr-2 inline size-4" strokeWidth={3} />
+                        )}
                         {item.label}
                     </Link>
                 </li>
