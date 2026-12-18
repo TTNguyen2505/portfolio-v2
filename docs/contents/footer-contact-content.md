@@ -19,8 +19,8 @@ All visible copy, direct contact channels, navigation links, and copyright texts
     - **EN:** `Thanks for stopping by. Let's get in touch.`
     - **VI:** `Cảm ơn bạn đã ghé xem. Hãy cùng kết nối.`
 - **Invitation Paragraph**
-    - **EN:** Open to Software Engineering internships, fresher positions, and academic research collaborations. Feel free to reach out directly via email or Telegram.
-    - **VI:** Tôi sẵn sàng cho các cơ hội thực tập Kỹ thuật phần mềm, vị trí Fresher và hợp tác nghiên cứu học thuật. Vui lòng liên hệ trực tiếp qua email hoặc Telegram.
+    - **EN:** I’m open to Software Engineering internships, fresher positions, and academic research collaborations. Reach out using the contact links below.
+    - **VI:** Tôi sẵn sàng cho các cơ hội thực tập Kỹ thuật phần mềm, vị trí Fresher và hợp tác nghiên cứu học thuật. Bạn có thể liên hệ qua các liên kết bên dưới.
 - **Back to Top Control**
     - **Label — EN:** `Back to top ↑`
     - **Label — VI:** `Lên đầu trang ↑`
@@ -61,8 +61,8 @@ All visible copy, direct contact channels, navigation links, and copyright texts
     - **Heading — EN:** `Navigation`
     - **Heading — VI:** `Điều hướng`
     - **Link 1 — EN:** `Home` | **VI:** `Trang chủ`
-    - **Link 2 — EN:** `Projects` | **VI:** `Dự án`
-    - **Link 3 — EN:** `About` | **VI:** `Giới thiệu`
+    - **Link 2 — EN:** `Technical Foundations` | **VI:** `Nền tảng kỹ thuật`
+    - **Link 3 — EN:** `Contact` | **VI:** `Liên hệ`
 - **Profiles Column**
     - **Heading — EN:** `Profiles`
     - **Heading — VI:** `Liên kết`
@@ -70,6 +70,9 @@ All visible copy, direct contact channels, navigation links, and copyright texts
     - **Link 2:** `Telegram`
     - **Link 3:** `Email`
     - **Link 4 — EN:** `Resume` | **VI:** `Hồ sơ CV`
+
+> Show Telegram and Resume links only after their destination URLs are configured in `src/content/profile.ts`.
+> Link to Projects and About after those routes exist; the current app includes Home and Technical Foundations.
 
 ---
 
