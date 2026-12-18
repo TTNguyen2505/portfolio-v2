@@ -22,16 +22,23 @@
         "nav": {
             "brand": "Nathan Tran",
             "home": "Home",
+            "projects": "Projects",
             "about": "About",
+            "contact": "Contact",
             "language": "Switch language",
-            "primaryNav": "Primary navigation"
+            "primaryNav": "Primary navigation",
+            "openMenu": "Open menu",
+            "closeMenu": "Close menu"
         },
         "story": {
             "eyebrow": "About",
             "headline": "Turning Complex Problems into Maintainable Software",
             "paragraph1": "What draws me to Software Engineering is the craft of transforming ambiguous requirements into dependable systems—whether parsing raw binary image structures in C++ or designing responsive web and desktop interfaces.",
             "paragraph2": "Studying Information Technology at UTC2, I enjoy digging beneath abstractions to understand why a design decision works, then applying that clarity to build practical tools.",
+            "signaturePrimary": "By Nathan Tran",
+            "signatureSecondary": "(Trần Trọng Nguyên)",
             "portraitAlt": "Nathan Tran at his software engineering workspace",
+            "portraitFrameLabel": "[ WORKSPACE PORTRAIT · NATHAN TRAN ]",
             "portraitCaption": "UTC2 · Software Engineering"
         },
         "workflow": {
@@ -64,11 +71,6 @@
             "subtitle": "From computer science fundamentals to production engineering.",
             "contextNote": "As AI accelerates routine code generation, an engineer's real value lies in problem framing, system design, verification, and sound technical judgment.",
             "currentFocus": "Current focus"
-        },
-        "beyond": {
-            "eyebrow": "Personal Note",
-            "heading": "Beyond Writing Code",
-            "paragraph": "Outside of coursework and coding, I enjoy distilling complex math and programming concepts into clear notes that others can follow easily. I also pay close attention to minimalist interface design and logic puzzles, which sharpen how I structure user flows and debug tricky edge cases."
         },
         "cta": {
             "heading": "Let's Connect",

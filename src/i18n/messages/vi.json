@@ -22,16 +22,23 @@
         "nav": {
             "brand": "Trần Trọng Nguyên",
             "home": "Trang chủ",
+            "projects": "Dự án",
             "about": "Giới thiệu",
+            "contact": "Liên hệ",
             "language": "Chuyển đổi ngôn ngữ",
-            "primaryNav": "Điều hướng chính"
+            "primaryNav": "Điều hướng chính",
+            "openMenu": "Mở menu",
+            "closeMenu": "Đóng menu"
         },
         "story": {
             "eyebrow": "Giới thiệu",
             "headline": "Chuyển hóa bài toán phức tạp thành phần mềm dễ bảo trì",
             "paragraph1": "Điều khiến tôi gắn bó với Kỹ thuật phần mềm là quá trình biến những yêu cầu phức tạp thành các hệ thống vận hành tin cậy—từ việc phân tích dữ liệu nhị phân tầng thấp bằng C++ cho đến thiết kế giao diện web và desktop trực quan.",
             "paragraph2": "Là sinh viên ngành Công nghệ thông tin tại UTC2, tôi luôn muốn tìm hiểu sâu bản chất đằng sau mỗi lớp trừu tượng để nắm rõ lý do một quyết định thiết kế phát huy hiệu quả, từ đó tạo ra những công cụ thực tế.",
+            "signaturePrimary": "Bởi Trần Trọng Nguyên",
+            "signatureSecondary": "(Nathan Tran)",
             "portraitAlt": "Trần Trọng Nguyên tại góc học tập và phát triển phần mềm",
+            "portraitFrameLabel": "[ CHÂN DUNG GÓC LÀM VIỆC · TRẦN TRỌNG NGUYÊN ]",
             "portraitCaption": "UTC2 · Kỹ thuật phần mềm"
         },
         "workflow": {
@@ -64,11 +71,6 @@
             "subtitle": "Từ nền tảng khoa học máy tính đến kỹ thuật phát triển sản phẩm thực tế.",
             "contextNote": "Khi AI đẩy nhanh tốc độ sinh mã lặp lại, giá trị cốt lõi của kỹ sư phần mềm nằm ở khả năng phân tích bài toán, thiết kế hệ thống, kiểm chứng và đưa ra quyết định kỹ thuật đúng đắn.",
             "currentFocus": "Giai đoạn hiện tại"
-        },
-        "beyond": {
-            "eyebrow": "Góc cá nhân",
-            "heading": "Ngoài giờ viết mã",
-            "paragraph": "Ngoài giờ học và lập trình, tôi thích hệ thống hóa các khái niệm toán học và kỹ thuật khó thành những ghi chép mạch lạc để người khác dễ theo dõi. Tôi cũng quan tâm đến thiết kế giao diện tối giản và các trò giải đố tư duy, giúp rèn luyện cách tổ chức luồng người dùng và truy vết lỗi logic."
         },
         "cta": {
             "heading": "Cùng kết nối",
