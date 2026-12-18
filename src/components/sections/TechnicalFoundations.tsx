@@ -12,7 +12,7 @@ export function TechnicalFoundations({content}: {content: TechnicalFoundationsCo
         <section
             id="foundations"
             aria-label={content.eyebrow}
-            className="grid-page w-full flex-1 items-center py-section">
+            className="grid-page w-full flex-1 scroll-mt-24 items-center py-section">
             <div className="col-text flex w-full flex-col items-center gap-8 md:gap-12">
                 <div className="mx-auto flex max-w-prose flex-col items-center gap-4 text-center">
                     <div className="inline-flex items-center rounded-control bg-raised px-4 py-1">

@@ -1,11 +1,9 @@
-import {ArrowUpRight, Check, CodeXml} from 'lucide-react'
+import {ArrowUpRight, CodeXml} from 'lucide-react'
 import type {Metadata} from 'next'
-import Link from 'next/link'
-import {getLocale, getTranslations} from 'next-intl/server'
+import {getTranslations} from 'next-intl/server'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
 import {WorkspaceIllustration} from '@/components/ui/WorkspaceIllustration'
 import {profile} from '@/content/profile'
-import {languages} from '@/i18n/config'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('Home')
@@ -13,54 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-    const [locale, t] = await Promise.all([getLocale(), getTranslations('Home')])
+    const t = await getTranslations('Home')
 
     return (
         <>
-            <header className="grid-page">
-                <div className="col-text flex flex-wrap items-center justify-between gap-2 border-b border-line py-4 md:py-6">
-                    <span className="flex items-center gap-2 text-label-md">
-                        <svg
-                            aria-hidden="true"
-                            viewBox="0 0 100 100"
-                            className="size-8 -rotate-12 fill-current md:size-12">
-                            {[0, 30, 60, 90, 120, 150].map((angle) => (
-                                <rect
-                                    key={angle}
-                                    x="40"
-                                    width="20"
-                                    height="100"
-                                    rx="10"
-                                    transform={`rotate(${angle} 50 50)`}
-                                />
-                            ))}
-                            <path
-                                d="M42 39v7m16-7v7M36 55a15 15 0 0 0 28 0"
-                                fill="none"
-                                className="stroke-canvas"
-                                strokeWidth="4"
-                                strokeLinecap="round"
-                            />
-                        </svg>
-                        Portfolio
-                    </span>
-                    <nav aria-label={t('language')} className="flex gap-2 rounded-control bg-raised p-1">
-                        {Object.entries(languages).map(([code, name]) => (
-                            <Link
-                                key={code}
-                                href={`/${code}`}
-                                hrefLang={code}
-                                lang={code}
-                                aria-current={locale === code ? 'page' : undefined}
-                                className="inline-flex items-center gap-1 rounded-control px-4 py-2 text-label-sm hover:underline aria-[current=page]:bg-selection aria-[current=page]:text-on-selection aria-[current=page]:active:bg-selection-pressed">
-                                {locale === code && <Check aria-hidden="true" size={16} strokeWidth={3} />}
-                                {code.toUpperCase()}
-                                <span className="sr-only"> ({name})</span>
-                            </Link>
-                        ))}
-                    </nav>
-                </div>
-            </header>
             <main className="grid-page flex-1 content-center items-center gap-y-12 pt-section lg:py-12">
                 <div className="col-text lg:col-intro">
                     <p className="flex items-center gap-2 font-mono text-mono-sm">

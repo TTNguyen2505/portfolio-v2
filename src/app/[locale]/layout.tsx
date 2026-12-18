@@ -1,4 +1,5 @@
 import {hasLocale} from 'next-intl'
+import {SiteNavbar} from '@/components/layout/SiteNavbar'
 import {SiteFooter} from '@/components/layout/SiteFooter'
 import {locales} from '@/i18n/config'
 import {SiteDocument} from '../SiteDocument'
@@ -11,6 +12,7 @@ export default async function RootLayout({children, params}: LayoutProps<'/[loca
     const {locale} = await params
     return (
         <SiteDocument lang={hasLocale(locales, locale) ? locale : 'en'}>
+            <SiteNavbar />
             {children}
             <SiteFooter />
         </SiteDocument>
