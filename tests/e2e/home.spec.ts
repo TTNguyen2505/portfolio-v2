@@ -43,17 +43,36 @@ test('renders the Foundations section in both languages and at mobile size', asy
     }
 })
 
-test('keeps the Foundations pillar heading at the Stitch type size', async ({page}) => {
+test('applies design-system type scale, Vietnamese leading, and panel surface to Foundations', async ({page}) => {
     await page.goto('/en')
+    await expect(page.locator('#foundations article')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
 
-    await page.setViewportSize({width: 390, height: 884})
-    const mobileHeading = page.getByRole('heading', {level: 3, name: 'Low-Level Systems & Algorithms'})
-    await expect(mobileHeading).toHaveCSS('font-size', '26px')
-    await expect(mobileHeading).toHaveCSS('line-height', '34px')
+    for (const [width, base, ratio] of [
+        [390, 16, 1.25],
+        [1280, 20, 1.414]
+    ] as const) {
+        await page.setViewportSize({width, height: 900})
+        for (const [level, step, expectedLeading] of [
+            [2, 4, 1.2],
+            [3, 2, 1.3]
+        ] as const) {
+            const metrics = await page.locator(`#foundations h${level}`).evaluate((element) => {
+                const style = getComputedStyle(element)
+                return {size: parseFloat(style.fontSize), height: parseFloat(style.lineHeight)}
+            })
+            expect(metrics.size).toBeCloseTo(base * ratio ** step, 2)
+            expect(metrics.height / metrics.size).toBeCloseTo(expectedLeading, 2)
+        }
+    }
 
-    await page.setViewportSize({width: 1280, height: 1024})
-    await expect(mobileHeading).toHaveCSS('font-size', '36px')
-    await expect(mobileHeading).toHaveCSS('line-height', '44px')
+    await page.goto('/vi')
+    for (const level of [2, 3] as const) {
+        const leading = await page.locator(`#foundations h${level}`).evaluate((element) => {
+            const style = getComputedStyle(element)
+            return parseFloat(style.lineHeight) / parseFloat(style.fontSize)
+        })
+        expect(leading).toBeCloseTo(1.6, 2)
+    }
 })
 
 test('returns 404 for an unsupported locale', async ({request}) => {
