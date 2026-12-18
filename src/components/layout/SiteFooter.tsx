@@ -108,7 +108,6 @@ export async function SiteFooter() {
             <div className="relative z-10 col-text mt-12">
                 <Link
                     href={`/${locale}`}
-                    aria-label={t('home')}
                     className="block text-center text-[2rem] leading-[1.2] font-medium tracking-[-0.025em] text-ink lowercase md:text-[clamp(2rem,4vw,3rem)] lg:text-[clamp(3rem,5vw,5rem)]">
                     nathan tran
                 </Link>

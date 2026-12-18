@@ -19,11 +19,15 @@ test('opens in Vietnamese and switches languages in both directions', async ({pa
     await page.goto('/')
     await expect(page).toHaveURL('/vi')
 
-    await page.getByRole('link', {name: 'English'}).click()
+    const openMenu = page.getByRole('button', {name: 'Mở menu'})
+    if (await openMenu.isVisible()) await openMenu.click()
+    await page.locator('button:visible').filter({hasText: /^EN$/}).click()
     await expect(page).toHaveURL('/en')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 
-    await page.getByRole('link', {name: 'Tiếng Việt'}).click()
+    const openEnglishMenu = page.getByRole('button', {name: 'Open menu'})
+    if (await openEnglishMenu.isVisible()) await openEnglishMenu.click()
+    await page.locator('button:visible').filter({hasText: /^VI$/}).click()
     await expect(page).toHaveURL('/vi')
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
 })
@@ -41,6 +45,33 @@ test('renders the Foundations section in both languages and at mobile size', asy
         await expect(page.getByRole('heading', {level: 3, name: pillarHeading})).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     }
+})
+
+test('renders Featured Projects in both languages and navigates to the matching detail', async ({page}) => {
+    for (const [locale, eyebrow, heading, inspectLabel] of [
+        ['en', 'Selected Work', 'Featured Projects', 'Inspect architecture & role'],
+        ['vi', 'Dự án tiêu biểu', 'Dự án nổi bật', 'Xem kiến trúc & vai trò']
+    ] as const) {
+        await page.setViewportSize({width: 390, height: 884})
+        await page.goto(`/${locale}`)
+
+        await expect(page.locator('#featured-projects')).toBeVisible()
+        await expect(page.getByRole('heading', {level: 2, name: heading})).toBeVisible()
+        await expect(page.locator('#featured-projects').getByText(eyebrow)).toBeVisible()
+        await expect(page.getByRole('heading', {level: 3, name: 'BMP24 Processor'})).toBeVisible()
+        await expect(page.locator('#featured-projects button').filter({hasText: 'WordSprint'})).toBeVisible()
+        await expect(page.locator('#featured-projects button').filter({hasText: 'Portfolio'})).toBeVisible()
+        await expect(page.locator('#featured-projects').getByRole('link', {name: inspectLabel})).toHaveAttribute(
+            'href',
+            `/${locale}/projects/bmp24-processor`
+        )
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+    }
+
+    await page.goto('/en')
+    await page.locator('#featured-projects').getByRole('link', {name: 'Inspect architecture & role'}).click()
+    await expect(page).toHaveURL('/en/projects/bmp24-processor')
+    await expect(page.getByRole('heading', {level: 1, name: 'BMP24 Processor'})).toBeVisible()
 })
 
 test('applies design-system type scale, Vietnamese leading, and panel surface to Foundations', async ({page}) => {
