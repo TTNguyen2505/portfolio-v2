@@ -49,7 +49,8 @@ export function FeaturedProjects({
                     <button
                         type="button"
                         onClick={() => setActiveIndex(previousIndex)}
-                        className="absolute left-[calc(50%-160px)] z-10 flex h-60 w-28 -rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-left text-ink transition-colors hover:bg-raised md:left-0 md:h-72 md:w-52 md:p-6 lg:left-[2%]">
+                        aria-label={projects[previousIndex].title}
+                        className="absolute -left-14 z-10 flex h-60 w-28 -rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-left text-ink transition-colors hover:bg-raised md:left-0 md:h-72 md:w-52 md:p-6 lg:left-[2%]">
                         <span className="font-mono text-mono-sm text-muted uppercase">
                             {activeIndex === 0 ? '03' : String(activeIndex).padStart(2, '0')}
                         </span>
@@ -116,7 +117,8 @@ export function FeaturedProjects({
                     <button
                         type="button"
                         onClick={() => setActiveIndex(nextIndex)}
-                        className="absolute right-[calc(50%-160px)] z-10 flex h-60 w-28 rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-right text-ink transition-colors hover:bg-raised md:right-0 md:h-72 md:w-52 md:p-6 lg:right-[2%]">
+                        aria-label={projects[nextIndex].title}
+                        className="absolute -right-14 z-10 flex h-60 w-28 rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-right text-ink transition-colors hover:bg-raised md:right-0 md:h-72 md:w-52 md:p-6 lg:right-[2%]">
                         <span className="font-mono text-mono-sm text-muted uppercase">
                             {String(nextIndex + 1).padStart(2, '0')}
                         </span>
