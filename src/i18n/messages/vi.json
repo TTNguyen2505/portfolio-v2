@@ -1,4 +1,16 @@
 {
+    "Navigation": {
+        "brand": "Trần Trọng Nguyên",
+        "home": "Trang chủ",
+        "projects": "Dự án",
+        "about": "Giới thiệu",
+        "foundations": "Nền tảng kỹ thuật",
+        "contact": "Liên hệ",
+        "language": "Chuyển đổi ngôn ngữ",
+        "openMenu": "Mở menu",
+        "closeMenu": "Đóng menu",
+        "navigation": "Điều hướng chính"
+    },
     "Home": {
         "language": "Chuyển đổi ngôn ngữ",
         "name": "Trần Trọng Nguyên",

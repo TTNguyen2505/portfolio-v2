@@ -1,4 +1,16 @@
 {
+    "Navigation": {
+        "brand": "Nathan Tran",
+        "home": "Home",
+        "projects": "Projects",
+        "about": "About",
+        "foundations": "Technical Foundations",
+        "contact": "Contact",
+        "language": "Switch language",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "navigation": "Primary navigation"
+    },
     "Home": {
         "language": "Switch language",
         "name": "Nathan Tran",

@@ -19,7 +19,7 @@ export async function SiteFooter() {
         <footer
             id="contact"
             aria-labelledby="footer-heading"
-            className="relative isolate grid-page overflow-hidden bg-panel wireframe-hatch py-12 md:py-20 lg:py-24">
+            className="relative isolate grid-page scroll-mt-24 overflow-hidden bg-panel wireframe-hatch py-12 md:py-20 lg:py-24">
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-1/2 z-0 size-[34rem] -translate-x-1/2 -translate-y-1/4 rounded-full border border-dashed border-outline/30 md:size-[44rem] lg:size-[56rem]"
