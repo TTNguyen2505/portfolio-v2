@@ -49,7 +49,7 @@ export function FeaturedProjects({
                     <button
                         type="button"
                         onClick={() => setActiveIndex(previousIndex)}
-                        className="absolute left-[calc(50%-188px)] z-10 flex h-60 w-28 -rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-left text-ink transition-colors hover:bg-raised md:left-0 md:h-72 md:w-52 md:p-6 lg:left-[2%]">
+                        className="absolute left-[calc(50%-160px)] z-10 flex h-60 w-28 -rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-left text-ink transition-colors hover:bg-raised md:left-0 md:h-72 md:w-52 md:p-6 lg:left-[2%]">
                         <span className="font-mono text-mono-sm text-muted uppercase">
                             {activeIndex === 0 ? '03' : String(activeIndex).padStart(2, '0')}
                         </span>
@@ -58,7 +58,7 @@ export function FeaturedProjects({
 
                     <article
                         key={activeProject.id}
-                        className="relative z-20 flex w-[264px] shrink-0 flex-col gap-2 rounded-xl bg-raised p-2 shadow-[0_2px_4px_rgb(31_30_28_/_0.06),0_4px_8px_rgb(31_30_28_/_0.03)] md:w-full md:max-w-3xl md:p-3">
+                        className="relative z-20 flex w-[280px] shrink-0 flex-col gap-2 rounded-xl bg-raised p-2 shadow-[0_2px_4px_rgb(31_30_28_/_0.06),0_4px_8px_rgb(31_30_28_/_0.03)] md:w-full md:max-w-3xl md:p-3">
                         <div
                             role="img"
                             aria-label={activeProject.previewAlt[locale]}
@@ -116,7 +116,7 @@ export function FeaturedProjects({
                     <button
                         type="button"
                         onClick={() => setActiveIndex(nextIndex)}
-                        className="absolute right-[calc(50%-188px)] z-10 flex h-60 w-28 rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-right text-ink transition-colors hover:bg-raised md:right-0 md:h-72 md:w-52 md:p-6 lg:right-[2%]">
+                        className="absolute right-[calc(50%-160px)] z-10 flex h-60 w-28 rotate-6 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-right text-ink transition-colors hover:bg-raised md:right-0 md:h-72 md:w-52 md:p-6 lg:right-[2%]">
                         <span className="font-mono text-mono-sm text-muted uppercase">
                             {String(nextIndex + 1).padStart(2, '0')}
                         </span>

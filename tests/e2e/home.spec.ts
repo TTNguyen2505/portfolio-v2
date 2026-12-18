@@ -61,6 +61,8 @@ test('renders Featured Projects in both languages and navigates to the matching 
         await expect(page.getByRole('heading', {level: 3, name: 'BMP24 Processor'})).toBeVisible()
         await expect(page.locator('#featured-projects button').filter({hasText: 'WordSprint'})).toBeVisible()
         await expect(page.locator('#featured-projects button').filter({hasText: 'Portfolio'})).toBeVisible()
+        const mainCard = await page.locator('#featured-projects article').boundingBox()
+        expect(mainCard?.width).toBe(280)
         await expect(page.locator('#featured-projects').getByRole('link', {name: inspectLabel})).toHaveAttribute(
             'href',
             `/${locale}/projects/bmp24-processor`
