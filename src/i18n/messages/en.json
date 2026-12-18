@@ -14,6 +14,69 @@
         "foundationsPillarParagraph": "Parsing raw binary formats, managing memory manually, and implementing matrix transformations from scratch in C++17 and C++20.",
         "foundationsPillarHeading": "Low-Level Systems & Algorithms"
     },
+    "About": {
+        "meta": {
+            "title": "About | Portfolio",
+            "description": "What draws me to Software Engineering is the craft of transforming ambiguous requirements into dependable systems."
+        },
+        "nav": {
+            "brand": "Nathan Tran",
+            "home": "Home",
+            "about": "About",
+            "language": "Switch language",
+            "primaryNav": "Primary navigation"
+        },
+        "story": {
+            "eyebrow": "About",
+            "headline": "Turning Complex Problems into Maintainable Software",
+            "paragraph1": "What draws me to Software Engineering is the craft of transforming ambiguous requirements into dependable systems—whether parsing raw binary image structures in C++ or designing responsive web and desktop interfaces.",
+            "paragraph2": "Studying Information Technology at UTC2, I enjoy digging beneath abstractions to understand why a design decision works, then applying that clarity to build practical tools.",
+            "portraitAlt": "Nathan Tran at his software engineering workspace",
+            "portraitCaption": "UTC2 · Software Engineering"
+        },
+        "workflow": {
+            "eyebrow": "Workflow & Collaboration",
+            "heading": "How I Work in a Team",
+            "intro": "Reliable software comes from clear communication among teammates. In group projects, I focus on removing integration friction early so everyone can build with confidence.",
+            "principles": [
+                {
+                    "index": "01",
+                    "heading": "Shared Conventions Early",
+                    "description": "Establishing folder structures, naming rules, and Git workflows before writing feature code prevents merge conflicts later."
+                },
+                {
+                    "index": "02",
+                    "heading": "Independent Module Boundaries",
+                    "description": "Defining clean interfaces between components allows teammates to develop and test their parts in parallel without blocking one another."
+                },
+                {
+                    "index": "03",
+                    "heading": "Constructive Reviews & Documentation",
+                    "description": "Keeping setup guides concise and reviewing pull requests around readability and edge cases helps the whole team improve together."
+                }
+            ],
+            "diagramAlt": "Modular team workflow and repository structure diagram",
+            "diagramCaption": "Shared conventions -> Independent module boundaries -> Constructive reviews & docs"
+        },
+        "roadmap": {
+            "eyebrow": "Roadmap",
+            "heading": "My Plan",
+            "subtitle": "From computer science fundamentals to production engineering.",
+            "contextNote": "As AI accelerates routine code generation, an engineer's real value lies in problem framing, system design, verification, and sound technical judgment.",
+            "currentFocus": "Current focus"
+        },
+        "beyond": {
+            "eyebrow": "Personal Note",
+            "heading": "Beyond Writing Code",
+            "paragraph": "Outside of coursework and coding, I enjoy distilling complex math and programming concepts into clear notes that others can follow easily. I also pay close attention to minimalist interface design and logic puzzles, which sharpen how I structure user flows and debug tricky edge cases."
+        },
+        "cta": {
+            "heading": "Let's Connect",
+            "prompt": "If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.",
+            "contact": "Contact me",
+            "projects": "Explore my projects"
+        }
+    },
     "NotFound": {
         "title": "Page not found",
         "home": "Back to home"

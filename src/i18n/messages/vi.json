@@ -14,6 +14,69 @@
         "foundationsPillarParagraph": "Đọc hiểu cấu trúc dữ liệu nhị phân, quản lý bộ nhớ và cài đặt các thuật toán biến đổi ma trận từ đầu bằng C++17 và C++20.",
         "foundationsPillarHeading": "Hệ thống tầng thấp & Giải thuật"
     },
+    "About": {
+        "meta": {
+            "title": "Giới thiệu | Portfolio",
+            "description": "Điều khiến tôi gắn bó với Kỹ thuật phần mềm là quá trình biến những yêu cầu phức tạp thành các hệ thống vận hành tin cậy."
+        },
+        "nav": {
+            "brand": "Trần Trọng Nguyên",
+            "home": "Trang chủ",
+            "about": "Giới thiệu",
+            "language": "Chuyển đổi ngôn ngữ",
+            "primaryNav": "Điều hướng chính"
+        },
+        "story": {
+            "eyebrow": "Giới thiệu",
+            "headline": "Chuyển hóa bài toán phức tạp thành phần mềm dễ bảo trì",
+            "paragraph1": "Điều khiến tôi gắn bó với Kỹ thuật phần mềm là quá trình biến những yêu cầu phức tạp thành các hệ thống vận hành tin cậy—từ việc phân tích dữ liệu nhị phân tầng thấp bằng C++ cho đến thiết kế giao diện web và desktop trực quan.",
+            "paragraph2": "Là sinh viên ngành Công nghệ thông tin tại UTC2, tôi luôn muốn tìm hiểu sâu bản chất đằng sau mỗi lớp trừu tượng để nắm rõ lý do một quyết định thiết kế phát huy hiệu quả, từ đó tạo ra những công cụ thực tế.",
+            "portraitAlt": "Trần Trọng Nguyên tại góc học tập và phát triển phần mềm",
+            "portraitCaption": "UTC2 · Kỹ thuật phần mềm"
+        },
+        "workflow": {
+            "eyebrow": "Quy trình & Phối hợp",
+            "heading": "Cách tôi làm việc nhóm",
+            "intro": "Phần mềm tin cậy bắt nguồn từ sự thống nhất mạch lạc giữa các thành viên. Trong các dự án nhóm, tôi tập trung tháo gỡ sớm các vướng mắc khi tích hợp để mọi người có thể phát triển tự tin.",
+            "principles": [
+                {
+                    "index": "01",
+                    "heading": "Thống nhất quy chuẩn từ đầu",
+                    "description": "Thiết lập cấu trúc thư mục, quy tắc đặt tên và luồng làm việc Git trước khi viết tính năng giúp hạn chế xung đột mã nguồn về sau."
+                },
+                {
+                    "index": "02",
+                    "heading": "Phân tách ranh giới module độc lập",
+                    "description": "Xác định giao tiếp rõ ràng giữa các thành phần cho phép các thành viên phát triển và kiểm thử song song mà không phụ thuộc lẫn nhau."
+                },
+                {
+                    "index": "03",
+                    "heading": "Đánh giá mã nguồn & Tài liệu hóa",
+                    "description": "Duy trì tài liệu hướng dẫn ngắn gọn và góp ý mã nguồn tập trung vào tính dễ đọc cùng các trường hợp biên giúp cả nhóm cùng tiến bộ."
+                }
+            ],
+            "diagramAlt": "Sơ đồ luồng làm việc nhóm và cấu trúc mã nguồn theo module",
+            "diagramCaption": "Thống nhất quy chuẩn -> Tách module độc lập -> Đánh giá mã nguồn & Tài liệu hóa"
+        },
+        "roadmap": {
+            "eyebrow": "Định hướng phát triển",
+            "heading": "Lộ trình nghề nghiệp",
+            "subtitle": "Từ nền tảng khoa học máy tính đến kỹ thuật phát triển sản phẩm thực tế.",
+            "contextNote": "Khi AI đẩy nhanh tốc độ sinh mã lặp lại, giá trị cốt lõi của kỹ sư phần mềm nằm ở khả năng phân tích bài toán, thiết kế hệ thống, kiểm chứng và đưa ra quyết định kỹ thuật đúng đắn.",
+            "currentFocus": "Giai đoạn hiện tại"
+        },
+        "beyond": {
+            "eyebrow": "Góc cá nhân",
+            "heading": "Ngoài giờ viết mã",
+            "paragraph": "Ngoài giờ học và lập trình, tôi thích hệ thống hóa các khái niệm toán học và kỹ thuật khó thành những ghi chép mạch lạc để người khác dễ theo dõi. Tôi cũng quan tâm đến thiết kế giao diện tối giản và các trò giải đố tư duy, giúp rèn luyện cách tổ chức luồng người dùng và truy vết lỗi logic."
+        },
+        "cta": {
+            "heading": "Cùng kết nối",
+            "prompt": "Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.",
+            "contact": "Liên hệ với tôi",
+            "projects": "Xem các dự án"
+        }
+    },
     "NotFound": {
         "title": "Không tìm thấy trang",
         "home": "Về trang chủ"
