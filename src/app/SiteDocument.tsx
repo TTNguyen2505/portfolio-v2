@@ -14,7 +14,7 @@ const patrick = Patrick_Hand({
 export function SiteDocument({lang, children}: {lang: string; children: ReactNode}) {
     return (
         <html lang={lang} className={`${inter.variable} ${jetBrains.variable} ${patrick.variable}`}>
-            <body className="flex min-h-dvh flex-col bg-canvas font-sans text-body-md text-ink antialiased">
+            <body id="top" className="flex min-h-dvh flex-col bg-canvas font-sans text-body-md text-ink antialiased">
                 {children}
             </body>
         </html>

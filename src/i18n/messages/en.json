@@ -17,5 +17,26 @@
     "NotFound": {
         "title": "Page not found",
         "home": "Back to home"
+    },
+    "Footer": {
+        "contact": "Contact",
+        "headline": "Thanks for stopping by. Let's get in touch.",
+        "invitation": "I’m open to Software Engineering internships, fresher positions, and academic research collaborations. Reach out using the contact links below.",
+        "backToTop": "Back to top",
+        "identity": "Nathan Tran",
+        "role": "Software Engineer",
+        "affiliation": "UTC2 · Information Technology",
+        "location": "Ho Chi Minh City, Vietnam",
+        "navigation": "Navigation",
+        "home": "Home",
+        "foundations": "Technical Foundations",
+        "contactLink": "Contact",
+        "profiles": "Profiles",
+        "github": "GitHub",
+        "telegram": "Telegram",
+        "email": "Email",
+        "resume": "Resume",
+        "localTime": "Local time · UTC +7",
+        "copyright": "© {year} Nathan Tran"
     }
 }
