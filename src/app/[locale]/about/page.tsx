@@ -2,11 +2,12 @@ import {Check} from 'lucide-react'
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {getLocale, getTranslations} from 'next-intl/server'
-import {AboutBeyondCode} from '@/components/about/AboutBeyondCode'
 import {AboutCallToAction} from '@/components/about/AboutCallToAction'
 import {AboutRoadmap} from '@/components/about/AboutRoadmap'
 import {AboutStory} from '@/components/about/AboutStory'
 import {AboutWorkflow, type WorkflowPrinciple} from '@/components/about/AboutWorkflow'
+import {NavMenu} from '@/components/layout/NavMenu'
+import {profile} from '@/content/profile'
 import {getLocalizedRoadmap} from '@/content/roadmap'
 import {languages} from '@/i18n/config'
 
@@ -36,27 +37,7 @@ export default async function AboutPage() {
     return (
         <>
             <header id="top" className="grid-page">
-                <div className="col-text flex flex-wrap items-center justify-between gap-4 border-b border-line py-4 md:py-6">
-                    <div className="flex flex-wrap items-center gap-6">
-                        <Link href={`/${locale}`} className="text-label-md text-ink hover:underline">
-                            {t('nav.brand')}
-                        </Link>
-                        <nav aria-label={t('nav.primaryNav')} className="flex items-center gap-4">
-                            <Link
-                                href={`/${locale}`}
-                                className="text-label-sm text-muted hover:text-ink hover:underline">
-                                {t('nav.home')}
-                            </Link>
-                            <Link
-                                href={`/${locale}/about`}
-                                aria-current="page"
-                                className="inline-flex items-center gap-1 rounded-control border border-outline bg-selection px-3 py-1 text-label-sm text-on-selection">
-                                <Check aria-hidden="true" size={14} strokeWidth={2.5} />
-                                {t('nav.about')}
-                            </Link>
-                        </nav>
-                    </div>
-
+                <div className="col-text flex items-center justify-between gap-4 py-4 md:py-6">
                     <nav aria-label={t('nav.language')} className="flex gap-2 rounded-control bg-raised p-1">
                         {Object.entries(languages).map(([code, name]) => (
                             <Link
@@ -72,6 +53,18 @@ export default async function AboutPage() {
                             </Link>
                         ))}
                     </nav>
+
+                    <NavMenu
+                        primaryNavLabel={t('nav.primaryNav')}
+                        openLabel={t('nav.openMenu')}
+                        closeLabel={t('nav.closeMenu')}
+                        items={[
+                            {label: t('nav.home'), href: `/${locale}`},
+                            {label: t('nav.projects'), href: `/${locale}/projects`},
+                            {label: t('nav.about'), href: `/${locale}/about`, isCurrent: true},
+                            {label: t('nav.contact'), href: '#contact'}
+                        ]}
+                    />
                 </div>
             </header>
 
@@ -82,8 +75,10 @@ export default async function AboutPage() {
                         headline: t('story.headline'),
                         paragraph1: t('story.paragraph1'),
                         paragraph2: t('story.paragraph2'),
+                        signaturePrimary: t('story.signaturePrimary'),
+                        signatureSecondary: t('story.signatureSecondary'),
                         portraitAlt: t('story.portraitAlt'),
-                        portraitCaption: t('story.portraitCaption')
+                        portraitFrameLabel: t('story.portraitFrameLabel')
                     }}
                 />
                 <AboutWorkflow
@@ -102,16 +97,10 @@ export default async function AboutPage() {
                         heading: t('roadmap.heading'),
                         subtitle: t('roadmap.subtitle'),
                         contextNote: t('roadmap.contextNote'),
-                        currentFocus: t('roadmap.currentFocus')
+                        currentFocus: t('roadmap.currentFocus'),
+                        contact: t('cta.contact')
                     }}
                     milestones={milestones}
-                />
-                <AboutBeyondCode
-                    content={{
-                        eyebrow: t('beyond.eyebrow'),
-                        heading: t('beyond.heading'),
-                        paragraph: t('beyond.paragraph')
-                    }}
                 />
                 <AboutCallToAction
                     content={{
@@ -121,6 +110,7 @@ export default async function AboutPage() {
                         projects: t('cta.projects')
                     }}
                     projectsHref={`/${locale}/projects`}
+                    email={profile.email}
                 />
             </main>
         </>

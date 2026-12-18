@@ -4,10 +4,14 @@ import {expect, test} from '@playwright/test'
 const localesCopy = [
     {
         locale: 'en',
+        openMenu: 'Open menu',
+        closeMenu: 'Close menu',
+        aboutNav: 'About',
         headline: 'Turning Complex Problems into Maintainable Software',
+        signature: 'By Nathan Tran',
+        portraitAlt: 'Nathan Tran at his software engineering workspace',
         workflowHeading: 'How I Work in a Team',
         roadmapHeading: 'My Plan',
-        beyondHeading: 'Beyond Writing Code',
         ctaHeading: "Let's Connect",
         milestoneTitles: [
             'CS Fundamentals & Engineering Internship',
@@ -17,10 +21,14 @@ const localesCopy = [
     },
     {
         locale: 'vi',
+        openMenu: 'Mở menu',
+        closeMenu: 'Đóng menu',
+        aboutNav: 'Giới thiệu',
         headline: 'Chuyển hóa bài toán phức tạp thành phần mềm dễ bảo trì',
+        signature: 'Bởi Trần Trọng Nguyên',
+        portraitAlt: 'Trần Trọng Nguyên tại góc học tập và phát triển phần mềm',
         workflowHeading: 'Cách tôi làm việc nhóm',
         roadmapHeading: 'Lộ trình nghề nghiệp',
-        beyondHeading: 'Ngoài giờ viết mã',
         ctaHeading: 'Cùng kết nối',
         milestoneTitles: [
             'Nền tảng Khoa học Máy tính & Thực tập Kỹ thuật',
@@ -31,20 +39,41 @@ const localesCopy = [
 ] as const
 
 for (const copy of localesCopy) {
-    test(`/${copy.locale}/about renders all five sections in order without WCAG violations`, async ({page}) => {
+    test(`/${copy.locale}/about renders all four sections in order without WCAG violations`, async ({page}) => {
         await page.goto(`/${copy.locale}/about`)
         await expect(page.locator('html')).toHaveAttribute('lang', copy.locale)
 
         await expect(page.getByRole('heading', {level: 1, name: copy.headline})).toBeVisible()
+        await expect(page.locator('#engineering-story').getByText(copy.signature)).toBeVisible()
+        await expect(page.locator('#engineering-story figure')).toHaveAttribute('aria-label', copy.portraitAlt)
         await expect(page.getByRole('heading', {level: 2, name: copy.workflowHeading})).toBeVisible()
         await expect(page.getByRole('heading', {level: 2, name: copy.roadmapHeading})).toBeVisible()
-        await expect(page.getByRole('heading', {level: 2, name: copy.beyondHeading})).toBeVisible()
         await expect(page.getByRole('heading', {level: 2, name: copy.ctaHeading})).toBeVisible()
+
+        const menuButton = page.getByRole('button', {name: copy.openMenu})
+        await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+        await menuButton.click()
+        await expect(page.getByRole('button', {name: copy.closeMenu})).toHaveAttribute('aria-expanded', 'true')
+
+        const currentMenuLink = page.locator('header nav[aria-label] ul a[aria-current="page"]')
+        await expect(currentMenuLink).toContainText(copy.aboutNav)
+        await expect(currentMenuLink).toHaveCSS('background-color', 'rgb(161, 255, 97)')
+        await expect(currentMenuLink).toHaveCSS('color', 'rgb(31, 30, 28)')
+        await expect(currentMenuLink).toHaveCSS('text-decoration-line', 'none')
+
+        const {violations: openMenuViolations} = await new AxeBuilder({page})
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze()
+        expect(openMenuViolations).toEqual([])
+
+        await page.keyboard.press('Escape')
+        await expect(menuButton).toBeFocused()
+        await expect(menuButton).toHaveAttribute('aria-expanded', 'false')
 
         const sectionIds = await page
             .locator('main > section')
             .evaluateAll((sections) => sections.map((section) => section.id))
-        expect(sectionIds).toEqual(['engineering-story', 'workflow', 'roadmap', 'beyond-code', 'cta'])
+        expect(sectionIds).toEqual(['engineering-story', 'workflow', 'roadmap', 'cta'])
 
         const roadmapTitles = await page
             .locator('#roadmap ol > li h3')
