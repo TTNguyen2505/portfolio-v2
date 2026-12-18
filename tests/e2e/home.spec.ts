@@ -62,10 +62,13 @@ test('renders Featured Projects in both languages and navigates to the matching 
         await expect(page.locator('#featured-projects button').filter({hasText: 'WordSprint'})).toBeVisible()
         await expect(page.locator('#featured-projects button').filter({hasText: 'Portfolio'})).toBeVisible()
         const mainCard = await page.locator('#featured-projects article').boundingBox()
-        expect(mainCard?.width).toBe(280)
+        expect(mainCard?.width).toBe(264)
+        await expect(page.locator('#featured-projects article')).toHaveCSS('background-color', 'rgb(216, 214, 210)')
         const deckButtons = page.locator('#featured-projects button')
         const leftCard = await deckButtons.nth(0).boundingBox()
         const rightCard = await deckButtons.nth(1).boundingBox()
+        expect(leftCard?.width).toBeGreaterThan(120)
+        expect(rightCard?.width).toBeGreaterThan(120)
         expect(leftCard?.x).toBeLessThan(16)
         expect((rightCard?.x ?? 0) + (rightCard?.width ?? 0)).toBeGreaterThan(374)
         await expect(page.locator('#featured-projects').getByRole('link', {name: inspectLabel})).toHaveAttribute(
@@ -74,6 +77,12 @@ test('renders Featured Projects in both languages and navigates to the matching 
         )
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     }
+
+    await page.setViewportSize({width: 320, height: 884})
+    await page.goto('/vi')
+    const narrowMainCard = await page.locator('#featured-projects article').boundingBox()
+    expect(narrowMainCard?.width).toBe(264)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
     await page.goto('/en')
     await page.locator('#featured-projects').getByRole('link', {name: 'Inspect architecture & role'}).click()
