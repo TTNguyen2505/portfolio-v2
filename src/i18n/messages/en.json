@@ -43,7 +43,12 @@
         "foundationsIntro": "Before reaching for high-level frameworks, I focus on understanding how data is structured, how memory is managed, and how software modules communicate cleanly.",
         "foundationsFigureLabel": "Systems and algorithms diagram showing binary memory layouts and matrix transformations",
         "foundationsPillarParagraph": "Parsing raw binary formats, managing memory manually, and implementing matrix transformations from scratch in C++17 and C++20.",
-        "foundationsPillarHeading": "Low-Level Systems & Algorithms"
+        "foundationsPillarHeading": "Low-Level Systems & Algorithms",
+        "featuredEyebrow": "Selected Work",
+        "featuredHeading": "Featured Projects",
+        "featuredSubtitle": "Applying computer science fundamentals to complete software systems.",
+        "featuredInspect": "Inspect architecture & role",
+        "featuredViewAll": "View all projects"
     },
     "NotFound": {
         "title": "Page not found",
@@ -69,5 +74,18 @@
         "resume": "Resume",
         "localTime": "Local time · UTC +7",
         "copyright": "© {year} Nathan Tran"
+    },
+    "Projects": {
+        "eyebrow": "Projects",
+        "heading": "From Low-Level Systems to Modern Applications",
+        "intro": "A collection of academic and personal software projects demonstrating how computer science fundamentals translate into structured, maintainable systems.",
+        "backToProjects": "Back to projects",
+        "architecture": "Architecture Highlights",
+        "role": "My Role",
+        "technical": "Technical",
+        "organization": "Organization",
+        "source": "View source code",
+        "release": "Download release",
+        "live": "Visit live site"
     }
 }

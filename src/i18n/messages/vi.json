@@ -43,7 +43,12 @@
         "foundationsIntro": "Trước khi sử dụng các framework cấp cao, tôi tập trung nắm vững cách dữ liệu được tổ chức, cách bộ nhớ vận hành và cách các thành phần phần mềm giao tiếp mạch lạc.",
         "foundationsFigureLabel": "Sơ đồ hệ thống và giải thuật minh họa cấu trúc bộ nhớ nhị phân và biến đổi ma trận",
         "foundationsPillarParagraph": "Đọc hiểu cấu trúc dữ liệu nhị phân, quản lý bộ nhớ và cài đặt các thuật toán biến đổi ma trận từ đầu bằng C++17 và C++20.",
-        "foundationsPillarHeading": "Hệ thống tầng thấp & Giải thuật"
+        "foundationsPillarHeading": "Hệ thống tầng thấp & Giải thuật",
+        "featuredEyebrow": "Dự án tiêu biểu",
+        "featuredHeading": "Dự án nổi bật",
+        "featuredSubtitle": "Hiện thực hóa kiến thức nền tảng thành các hệ thống phần mềm hoàn chỉnh.",
+        "featuredInspect": "Xem kiến trúc & vai trò",
+        "featuredViewAll": "Xem tất cả dự án"
     },
     "NotFound": {
         "title": "Không tìm thấy trang",
@@ -69,5 +74,18 @@
         "resume": "Hồ sơ CV",
         "localTime": "Múi giờ · UTC +7",
         "copyright": "© {year} Trần Trọng Nguyên"
+    },
+    "Projects": {
+        "eyebrow": "Dự án",
+        "heading": "Từ hệ thống tầng thấp đến ứng dụng hiện đại",
+        "intro": "Tổng hợp các dự án học thuật và cá nhân, minh họa quá trình chuyển hóa nền tảng khoa học máy tính thành những hệ thống phần mềm có cấu trúc rõ ràng và dễ bảo trì.",
+        "backToProjects": "Quay lại danh sách dự án",
+        "architecture": "Điểm nhấn kiến trúc",
+        "role": "Vai trò của tôi",
+        "technical": "Kỹ thuật",
+        "organization": "Tổ chức",
+        "source": "Xem mã nguồn",
+        "release": "Tải bản phát hành",
+        "live": "Truy cập trang web"
     }
 }

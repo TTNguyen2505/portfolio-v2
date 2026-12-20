@@ -3,7 +3,11 @@ import type {Metadata} from 'next'
 import {getTranslations} from 'next-intl/server'
 import {HeroShowcaseGallery} from '@/components/sections/HeroShowcaseGallery'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
+import {FeaturedProjects} from '@/components/sections/FeaturedProjects'
+import {WorkspaceIllustration} from '@/components/ui/WorkspaceIllustration'
 import {profile} from '@/content/profile'
+import {projects, type Locale} from '@/content/projects'
+import {getLocale} from 'next-intl/server'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('Home')
@@ -110,6 +114,15 @@ export default async function Home() {
                     pillarParagraph: t('foundationsPillarParagraph'),
                     pillarHeading: t('foundationsPillarHeading')
                 }}
+            />
+            <FeaturedProjects
+                locale={locale as Locale}
+                eyebrow={t('featuredEyebrow')}
+                heading={t('featuredHeading')}
+                subtitle={t('featuredSubtitle')}
+                inspectLabel={t('featuredInspect')}
+                viewAllLabel={t('featuredViewAll')}
+                projects={projects}
             />
         </>
     )

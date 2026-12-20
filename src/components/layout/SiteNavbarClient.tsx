@@ -159,6 +159,26 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
         return undefined
     }
 
+    const navigationLinks = (mobile = false) => (
+        <ul className={mobile ? 'grid gap-2' : 'flex items-center gap-1'}>
+            {navigationItems.map((item) => (
+                <li key={item.id}>
+                    <Link
+                        href={item.href}
+                        lang={locale}
+                        aria-current={getCurrentPage(item)}
+                        onClick={() => handleNavigationClick(item)}
+                        className={`flex min-h-11 items-center rounded-control px-4 text-label-sm text-muted no-underline transition-colors hover:bg-panel hover:text-ink aria-[current]:bg-selection aria-[current]:text-on-selection motion-reduce:transition-none md:px-3 md:text-[0.875rem] ${mobile ? 'w-full justify-between' : ''}`}>
+                        {getCurrentPage(item) && (
+                            <Check aria-hidden="true" className="mr-2 inline size-4" strokeWidth={3} />
+                        )}
+                        {item.label}
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    )
+
     return (
         <header className="site-header sticky top-0 z-50 w-full bg-canvas/90 backdrop-blur-sm">
             <div className="site-header-inner mx-auto flex w-full max-w-md items-center justify-between gap-2 px-4 pt-4 pb-2 md:max-w-4xl md:gap-4 md:px-6 md:pt-6 md:pb-2 lg:max-w-6xl lg:pb-4">
