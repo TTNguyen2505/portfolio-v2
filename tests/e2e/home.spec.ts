@@ -93,6 +93,42 @@ test('renders Featured Projects in both languages and navigates to the matching 
     await expect(page.getByRole('heading', {level: 1, name: 'BMP24 Processor'})).toBeVisible()
 })
 
+test('matches Featured Projects wireframe dimensions at mobile, tablet, and desktop widths', async ({page}) => {
+    await page.goto('/vi')
+
+    for (const [width, cardWidth, previewHeight, sideWidth, sideHeight] of [
+        [390, 264, 160, 112, 240],
+        [768, 576, 260, 160, 300],
+        [1280, 768, 300, 256, 340]
+    ]) {
+        await page.setViewportSize({width, height: 1024})
+
+        const dimensions = await page.locator('#featured-projects').evaluate((section) => {
+            const article = section.querySelector('article')
+            const preview = article?.querySelector<HTMLElement>('[role="img"]')
+            const sideCards = section.querySelectorAll('button')
+
+            return {
+                cardWidth: article?.offsetWidth,
+                previewHeight: preview?.offsetHeight,
+                sideCards: Array.from(sideCards, (card) => ({
+                    width: card.offsetWidth,
+                    height: card.offsetHeight,
+                    writingMode: getComputedStyle(card.querySelector('span:last-child')!).writingMode
+                }))
+            }
+        })
+
+        expect(dimensions.cardWidth).toBe(cardWidth)
+        expect(dimensions.previewHeight).toBe(previewHeight)
+        expect(dimensions.sideCards).toEqual([
+            {width: sideWidth, height: sideHeight, writingMode: 'horizontal-tb'},
+            {width: sideWidth, height: sideHeight, writingMode: 'horizontal-tb'}
+        ])
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    }
+})
+
 test('applies design-system type scale, Vietnamese leading, and panel surface to Foundations', async ({page}) => {
     await page.goto('/en')
     await expect(page.locator('#foundations article')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
