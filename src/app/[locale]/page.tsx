@@ -2,8 +2,11 @@ import {ArrowUpRight, CodeXml} from 'lucide-react'
 import type {Metadata} from 'next'
 import {getTranslations} from 'next-intl/server'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
+import {FeaturedProjects} from '@/components/sections/FeaturedProjects'
 import {WorkspaceIllustration} from '@/components/ui/WorkspaceIllustration'
 import {profile} from '@/content/profile'
+import {projects, type Locale} from '@/content/projects'
+import {getLocale} from 'next-intl/server'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('Home')
@@ -11,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-    const t = await getTranslations('Home')
+    const [locale, t] = await Promise.all([getLocale(), getTranslations('Home')])
 
     return (
         <>
@@ -44,6 +47,15 @@ export default async function Home() {
                     pillarParagraph: t('foundationsPillarParagraph'),
                     pillarHeading: t('foundationsPillarHeading')
                 }}
+            />
+            <FeaturedProjects
+                locale={locale as Locale}
+                eyebrow={t('featuredEyebrow')}
+                heading={t('featuredHeading')}
+                subtitle={t('featuredSubtitle')}
+                inspectLabel={t('featuredInspect')}
+                viewAllLabel={t('featuredViewAll')}
+                projects={projects}
             />
         </>
     )
