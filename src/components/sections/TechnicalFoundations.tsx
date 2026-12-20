@@ -1,8 +1,11 @@
+import Image from 'next/image'
+
 export type TechnicalFoundationsContent = {
     eyebrow: string
     heading: string
     intro: string
     figureLabel: string
+    figureSrc: string
     pillarParagraph: string
     pillarHeading: string
 }
@@ -22,39 +25,18 @@ export function TechnicalFoundations({content}: {content: TechnicalFoundationsCo
                     <p className="max-w-prose text-body-md text-pretty text-muted md:text-body-lg">{content.intro}</p>
                 </div>
 
-                <article className="relative flex min-h-90 w-full flex-col justify-between overflow-hidden rounded-xl bg-panel wireframe-hatch md:min-h-105 lg:min-h-120">
-                    <svg
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 h-full w-full text-line"
-                        preserveAspectRatio="none"
-                        viewBox="0 0 100 100">
-                        <line
-                            x1="0"
-                            y1="0"
-                            x2="100"
-                            y2="100"
-                            stroke="currentColor"
-                            strokeWidth="0.4"
-                            strokeDasharray="2 2"
+                <article className="foundations-figure-card relative flex w-full flex-col overflow-hidden rounded-xl bg-panel">
+                    <div className="foundations-figure-media relative aspect-video w-full overflow-hidden bg-[#e5e6e8]">
+                        <Image
+                            src={content.figureSrc}
+                            alt={content.figureLabel}
+                            fill
+                            sizes="(max-width: 767px) 100vw, (max-width: 1440px) 92vw, 1440px"
+                            className="foundations-figure-image object-contain"
                         />
-                        <line
-                            x1="100"
-                            y1="0"
-                            x2="0"
-                            y2="100"
-                            stroke="currentColor"
-                            strokeWidth="0.4"
-                            strokeDasharray="2 2"
-                        />
-                    </svg>
-
-                    <div className="relative z-10 flex flex-1 items-center justify-center px-4 pt-6 md:pt-8">
-                        <div className="inline-flex items-center rounded-sm bg-raised px-4 py-2">
-                            <span className="font-mono text-mono-sm text-muted uppercase">{content.figureLabel}</span>
-                        </div>
                     </div>
 
-                    <div className="relative z-10 flex max-w-prose flex-col gap-2 p-card pt-2 md:pt-4">
+                    <div className="relative z-10 flex max-w-prose flex-col gap-2 p-card">
                         <p className="text-body-md text-pretty text-muted">{content.pillarParagraph}</p>
                         <h3 className="text-title-lg text-balance">{content.pillarHeading}</h3>
                     </div>

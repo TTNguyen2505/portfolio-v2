@@ -3,8 +3,7 @@
 import {Check, Menu, X} from 'lucide-react'
 import Link from 'next/link'
 import {usePathname, useRouter} from 'next/navigation'
-import {useEffect, useRef, useState} from 'react'
-import {createPortal} from 'react-dom'
+import {useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent} from 'react'
 import {locales} from '@/i18n/config'
 
 type NavigationLabels = {
@@ -30,9 +29,10 @@ type NavigationItem = {
     href: string
 }
 
-function LanguageSwitcher({locale, label, onSelect}: {locale: string; label: string; onSelect?: () => void}) {
+function LanguageSwitcher({locale, label}: {locale: string; label: string}) {
     const pathname = usePathname() ?? `/${locale}`
     const router = useRouter()
+    const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
     function switchLanguage(nextLocale: string) {
         if (nextLocale === locale) return
@@ -44,65 +44,79 @@ function LanguageSwitcher({locale, label, onSelect}: {locale: string; label: str
         const nextPath = `/${nextLocale}${unlocalizedPath}`
         const destination = `${nextPath}${window.location.search}${window.location.hash}`
 
-        onSelect?.()
         router.push(destination)
     }
 
+    function handleTabKeyDown(event: ReactKeyboardEvent<HTMLButtonElement>, currentIndex: number) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+
+        event.preventDefault()
+        const direction = event.key === 'ArrowRight' ? 1 : -1
+        const nextIndex = (currentIndex + direction + locales.length) % locales.length
+        tabRefs.current[nextIndex]?.focus()
+    }
+
     return (
-        <div role="group" aria-label={label} className="inline-flex shrink-0 gap-1 rounded-control bg-panel p-1">
-            {locales.map((code) => (
-                <button
-                    key={code}
-                    type="button"
-                    lang={code}
-                    aria-pressed={locale === code}
-                    onClick={() => switchLanguage(code)}
-                    className="inline-flex min-h-10 min-w-12 items-center justify-center gap-2 rounded-control px-3 text-label-sm text-muted transition-colors hover:text-ink aria-pressed:text-ink motion-reduce:transition-none md:text-[0.875rem]">
-                    {locale === code && (
-                        <span className="grid size-5 place-items-center rounded-full bg-selection text-on-selection">
-                            <Check aria-hidden="true" size={12} strokeWidth={3} />
-                        </span>
-                    )}
-                    {code.toUpperCase()}
-                </button>
-            ))}
+        <div
+            role="tablist"
+            aria-label={label}
+            className="language-switcher inline-flex shrink-0 items-center gap-1 rounded-control bg-panel p-1">
+            {locales.map((code, index) => {
+                const isSelected = locale === code
+
+                return (
+                    <button
+                        key={code}
+                        ref={(element) => {
+                            tabRefs.current[index] = element
+                        }}
+                        id={`language-tab-${code}`}
+                        type="button"
+                        role="tab"
+                        lang={code}
+                        aria-selected={isSelected}
+                        tabIndex={isSelected ? 0 : -1}
+                        onClick={() => switchLanguage(code)}
+                        onKeyDown={(event) => handleTabKeyDown(event, index)}
+                        className="language-switcher-tab inline-flex min-h-9 min-w-12 items-center justify-center gap-1.5 rounded-control px-3 py-1.5 text-label-sm text-muted transition-colors duration-(--motion-state-duration) ease-state hover:bg-raised hover:text-ink aria-selected:bg-raised aria-selected:text-ink motion-reduce:transition-none">
+                        {isSelected && (
+                            <span className="language-switcher-check grid size-4 place-items-center rounded-full bg-selection text-on-selection">
+                                <Check aria-hidden="true" size={11} strokeWidth={3} />
+                            </span>
+                        )}
+                        {code.toUpperCase()}
+                    </button>
+                )
+            })}
         </div>
     )
 }
 
 export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     const pathname = usePathname() ?? `/${locale}`
-    const [isScrolled, setIsScrolled] = useState(false)
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [currentHash, setCurrentHash] = useState('')
+    const navRef = useRef<HTMLElement>(null)
     const menuButtonRef = useRef<HTMLButtonElement>(null)
-    const closeButtonRef = useRef<HTMLButtonElement>(null)
-    const drawerRef = useRef<HTMLDivElement>(null)
     const localizedHomePath = `/${locale}`
     const isHomePage = pathname === localizedHomePath || pathname === `${localizedHomePath}/`
-    const isProjectsPage = pathname.startsWith(`${localizedHomePath}/projects`)
-    const isAboutPage = pathname === `${localizedHomePath}/about`
+
     const navigationItems: NavigationItem[] = [
-        {id: 'home', label: labels.home, href: localizedHomePath},
-        {id: 'projects', label: labels.projects, href: `${localizedHomePath}/projects`},
-        {id: 'about', label: labels.about, href: `${localizedHomePath}/about`},
+        {id: 'home', label: labels.home, href: '#top'},
+        {id: 'projects', label: labels.projects, href: '#projects'},
+        {id: 'about', label: labels.about, href: '#about'},
         {id: 'contact', label: labels.contact, href: '#contact'}
     ]
-    const activeItemId =
-        currentHash === '#contact' ? 'contact' : isProjectsPage ? 'projects' : isAboutPage ? 'about' : 'home'
+
+    const activeItemId = currentHash === '#contact' ? 'contact' : isHomePage ? 'home' : 'home'
 
     useEffect(() => {
-        const updateScrollState = () => setIsScrolled(window.scrollY > 8)
         const updateHash = () => setCurrentHash(window.location.hash)
-
-        updateScrollState()
         updateHash()
-        window.addEventListener('scroll', updateScrollState, {passive: true})
         window.addEventListener('hashchange', updateHash)
         window.addEventListener('popstate', updateHash)
 
         return () => {
-            window.removeEventListener('scroll', updateScrollState)
             window.removeEventListener('hashchange', updateHash)
             window.removeEventListener('popstate', updateHash)
         }
@@ -111,68 +125,38 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     useEffect(() => {
         if (!isMenuOpen) return
 
-        const previousBodyOverflow = document.body.style.overflow
-        const previousRootOverflow = document.documentElement.style.overflow
-        document.body.style.overflow = 'hidden'
-        document.documentElement.style.overflow = 'hidden'
-        closeButtonRef.current?.focus()
-
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 event.preventDefault()
-                closeMenu()
-                return
-            }
-
-            if (event.key !== 'Tab' || !drawerRef.current) return
-
-            const focusableElements = Array.from(
-                drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-            )
-            const firstElement = focusableElements[0]
-            const lastElement = focusableElements[focusableElements.length - 1]
-
-            if (event.shiftKey && document.activeElement === firstElement) {
-                event.preventDefault()
-                lastElement?.focus()
-            } else if (!event.shiftKey && document.activeElement === lastElement) {
-                event.preventDefault()
-                firstElement?.focus()
+                setIsMenuOpen(false)
+                menuButtonRef.current?.focus()
             }
         }
 
-        const handleResize = () => {
-            if (window.matchMedia('(min-width: 48rem)').matches) closeMenu(false)
+        const handlePointerDown = (event: PointerEvent) => {
+            if (!navRef.current?.contains(event.target as Node)) {
+                setIsMenuOpen(false)
+            }
         }
 
         document.addEventListener('keydown', handleKeyDown)
-        window.addEventListener('resize', handleResize)
+        document.addEventListener('pointerdown', handlePointerDown)
 
         return () => {
-            document.body.style.overflow = previousBodyOverflow
-            document.documentElement.style.overflow = previousRootOverflow
             document.removeEventListener('keydown', handleKeyDown)
-            window.removeEventListener('resize', handleResize)
+            document.removeEventListener('pointerdown', handlePointerDown)
         }
     }, [isMenuOpen])
 
-    function closeMenu(restoreFocus = true) {
-        setIsMenuOpen(false)
-        if (restoreFocus && window.matchMedia('(max-width: 47.999rem)').matches) {
-            window.requestAnimationFrame(() => menuButtonRef.current?.focus())
-        }
-    }
-
     function handleNavigationClick(item: NavigationItem) {
         setCurrentHash(item.id === 'contact' ? '#contact' : '')
-        closeMenu()
+        setIsMenuOpen(false)
     }
 
-    function getCurrentPage(item: NavigationItem) {
+    function getAriaCurrent(item: NavigationItem) {
         if (item.id === 'home') return isHomePage && activeItemId === 'home' ? 'page' : undefined
         if (item.id === 'contact') return activeItemId === 'contact' ? 'location' : undefined
-        if (item.id === 'projects') return isProjectsPage ? 'page' : undefined
-        return isAboutPage ? 'page' : undefined
+        return undefined
     }
 
     const navigationLinks = (mobile = false) => (
@@ -196,89 +180,44 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     )
 
     return (
-        <header
-            className={`sticky top-0 z-50 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-300 motion-reduce:transition-none ${isScrolled || isMenuOpen ? 'border-line/70 bg-canvas/90 shadow-[0_2px_8px_rgb(31_30_28_/_0.04)] backdrop-blur-md' : 'border-transparent bg-canvas/80 backdrop-blur-sm'}`}>
-            <div className="grid-page">
-                <div className="col-text flex min-h-16 items-center justify-between gap-4 md:min-h-20">
-                    <Link
-                        href={localizedHomePath}
-                        aria-current={isHomePage ? 'page' : undefined}
-                        onClick={() => setCurrentHash('')}
-                        className="shrink-0 rounded-control text-label-md font-medium tracking-[-0.02em] text-ink hover:text-accent-ink">
-                        {labels.brand}
-                    </Link>
+        <header className="site-header sticky top-0 z-50 w-full bg-canvas/90 backdrop-blur-sm">
+            <div className="site-header-inner mx-auto flex w-full max-w-md items-center justify-between gap-2 px-4 pt-4 pb-2 md:max-w-4xl md:gap-4 md:px-6 md:pt-6 md:pb-2 lg:max-w-6xl lg:pb-4">
+                <LanguageSwitcher locale={locale} label={labels.language} />
 
-                    <div className="hidden items-center gap-3 md:flex">
-                        <nav aria-label={labels.navigation} className="rounded-control bg-raised p-1">
-                            {navigationLinks()}
-                        </nav>
-                        <LanguageSwitcher locale={locale} label={labels.language} />
-                    </div>
-
+                <nav ref={navRef} aria-label={labels.navigation} className="site-navigation relative flex items-center">
                     <button
                         ref={menuButtonRef}
+                        id="nav-menu-toggle"
                         type="button"
                         aria-label={isMenuOpen ? labels.closeMenu : labels.openMenu}
                         aria-expanded={isMenuOpen}
-                        aria-controls={isMenuOpen ? 'mobile-navigation-drawer' : undefined}
+                        aria-controls="nav-dropdown-menu"
                         onClick={() => setIsMenuOpen((open) => !open)}
-                        className="grid size-11 shrink-0 place-items-center rounded-control bg-raised text-ink transition-colors hover:bg-panel focus-visible:outline-offset-2 md:hidden">
-                        {isMenuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+                        className="nav-menu-toggle inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-panel text-ink transition-colors duration-(--motion-state-duration) ease-state hover:bg-raised motion-reduce:transition-none lg:size-10">
+                        {isMenuOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
                     </button>
-                </div>
-            </div>
 
-            {isMenuOpen &&
-                typeof document !== 'undefined' &&
-                createPortal(
-                    <div className="fixed inset-0 z-[60] md:hidden">
-                        <button
-                            type="button"
-                            aria-label={labels.closeMenu}
-                            tabIndex={-1}
-                            onClick={() => closeMenu()}
-                            className="absolute inset-0 cursor-default bg-ink/35 backdrop-blur-[2px]"
-                        />
+                    {isMenuOpen && (
                         <div
-                            id="mobile-navigation-drawer"
-                            ref={drawerRef}
-                            role="dialog"
-                            aria-modal="true"
-                            aria-label={labels.navigation}
-                            className="absolute inset-y-0 right-0 flex w-[min(22rem,calc(100vw-1rem))] flex-col gap-8 bg-raised p-6 shadow-[0_2px_4px_rgb(31_30_28_/_0.06),0_4px_8px_rgb(31_30_28_/_0.03)] sm:w-[min(26rem,calc(100vw-2rem))]">
-                            <div className="flex items-center justify-between gap-4">
-                                <Link
-                                    href={localizedHomePath}
-                                    onClick={() => handleNavigationClick(navigationItems[0])}
-                                    className="text-label-md font-medium text-ink">
-                                    {labels.brand}
-                                </Link>
-                                <button
-                                    ref={closeButtonRef}
-                                    type="button"
-                                    aria-label={labels.closeMenu}
-                                    onClick={() => closeMenu()}
-                                    className="grid size-11 shrink-0 place-items-center rounded-control bg-panel text-ink hover:bg-canvas">
-                                    <X aria-hidden="true" size={22} />
-                                </button>
-                            </div>
-
-                            <nav aria-label={labels.navigation}>{navigationLinks(true)}</nav>
-
-                            <div className="mt-auto border-t border-line pt-6">
-                                <p className="mb-3 font-mono text-[0.75rem] leading-5 tracking-[0.04em] text-muted uppercase">
-                                    {labels.language}
-                                </p>
-                                <LanguageSwitcher
-                                    locale={locale}
-                                    label={labels.language}
-                                    onSelect={() => closeMenu(false)}
-                                />
-                            </div>
+                            id="nav-dropdown-menu"
+                            className="nav-dropdown-menu absolute top-full right-0 z-30 mt-2 w-48 rounded-lg bg-raised p-2 shadow-overlay">
+                            <ul className="nav-dropdown-list flex flex-col gap-1">
+                                {navigationItems.map((item) => (
+                                    <li key={item.id}>
+                                        <Link
+                                            href={item.id === 'home' ? localizedHomePath : item.href}
+                                            aria-current={getAriaCurrent(item)}
+                                            onClick={() => handleNavigationClick(item)}
+                                            className="nav-dropdown-link flex min-h-10 w-full items-center justify-between rounded-sm px-4 py-2 text-label-md text-muted no-underline transition-colors duration-(--motion-state-duration) ease-state hover:bg-panel hover:text-ink aria-[current]:bg-selection aria-[current]:text-on-selection motion-reduce:transition-none">
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                    </div>,
-                    document.body
-                )}
+                    )}
+                </nav>
+            </div>
         </header>
     )
 }

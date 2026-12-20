@@ -71,6 +71,8 @@
     --radius-card: var(--card-radius);
     --radius-control: var(--control-radius);
     --radius-panel: var(--panel-radius);
+    --shadow-overlay:
+        0 2px 4px oklch(from var(--text-primary) l c h / 0.06), 0 4px 8px oklch(from var(--text-primary) l c h / 0.03);
     --ease-state: var(--motion-ease-state);
     --ease-enter: var(--motion-ease-enter);
 }
@@ -86,6 +88,12 @@
         color: var(--text-accent);
         text-decoration: underline;
         text-underline-offset: 0.15em;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
