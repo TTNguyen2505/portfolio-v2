@@ -27,15 +27,28 @@ test('projects detail navigation keeps the locale and supports back navigation',
     await page.goto('/en/projects/wordsprint')
     await expect(page.getByRole('heading', {level: 1, name: 'WordSprint'})).toBeVisible()
 
-    const openMenu = page.getByRole('button', {name: 'Open menu'})
-    if (await openMenu.isVisible()) await openMenu.click()
-    await page.locator('button:visible').filter({hasText: /^VI$/}).click()
-    await expect(page).toHaveURL('/vi/projects/wordsprint')
+    await page.getByRole('tab', {name: 'VI'}).first().click()
+    await expect(page).toHaveURL('/vi/projects/wordsprint', {timeout: 15000})
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
     await expect(page.getByRole('heading', {level: 1, name: 'WordSprint'})).toBeVisible()
 
     await page.getByRole('link', {name: 'Quay lại danh sách dự án'}).click()
-    await expect(page).toHaveURL('/vi/projects')
+    await expect(page).toHaveURL('/vi/projects#wordsprint')
+})
+
+test('projects sticky showcase syncs URL hash and dedicated preview pages render without WCAG violations', async ({
+    page
+}) => {
+    await page.goto('/en/projects#wordsprint')
+    await expect(page.locator('#wordsprint').getByText('Selected').first()).toBeVisible()
+
+    await page.goto('/en/projects/wordsprint/preview')
+    await expect(page.getByRole('heading', {level: 1, name: 'WordSprint'})).toBeVisible()
+
+    const {violations} = await new AxeBuilder({page})
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+    expect(violations).toEqual([])
 })
 
 test('unknown project slugs return 404 and project detail has no automated WCAG A/AA violations', async ({

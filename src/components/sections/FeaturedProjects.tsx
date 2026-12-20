@@ -3,6 +3,7 @@
 import {ArrowRight, ArrowUpRight} from 'lucide-react'
 import Link from 'next/link'
 import {useState} from 'react'
+import {ProjectPreviewFrame} from '@/components/ui/ProjectPreviewFrame'
 import type {Locale, Project} from '@/content/projects'
 
 type FeaturedProjectsProps = {
@@ -93,36 +94,12 @@ export function FeaturedProjects({
                     <article
                         key={activeProject.id}
                         className="relative z-20 flex w-66 shrink-0 flex-col gap-2 inset-frame bg-line md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl">
-                        <div
-                            role="img"
-                            aria-label={activeProject.previewAlt[locale]}
-                            className="relative flex h-40 items-center justify-center overflow-hidden rounded-(--inner-radius) bg-raised wireframe-hatch md:h-65 lg:h-75">
-                            <span className="preview-label bg-panel">{activeProject.previewLabel[locale]}</span>
-                            <svg
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 h-full w-full text-line"
-                                preserveAspectRatio="none"
-                                viewBox="0 0 100 100">
-                                <line
-                                    x1="0"
-                                    y1="0"
-                                    x2="100"
-                                    y2="100"
-                                    stroke="currentColor"
-                                    strokeWidth="0.4"
-                                    strokeDasharray="2 10"
-                                />
-                                <line
-                                    x1="100"
-                                    y1="0"
-                                    x2="0"
-                                    y2="100"
-                                    stroke="currentColor"
-                                    strokeWidth="0.4"
-                                    strokeDasharray="2 10"
-                                />
-                            </svg>
-                        </div>
+                        <ProjectPreviewFrame
+                            label={activeProject.previewLabel[locale]}
+                            alt={activeProject.previewAlt[locale]}
+                            labelSurfaceClassName="bg-panel"
+                            className="h-40 rounded-(--inner-radius) bg-raised md:h-65 lg:h-75"
+                        />
 
                         <div className="flex flex-col justify-between gap-2 rounded-(--inner-radius) bg-panel p-2 md:gap-4 md:p-card xl:flex-row xl:items-end xl:gap-6">
                             <div className="max-w-xl min-w-0">

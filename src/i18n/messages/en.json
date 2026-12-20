@@ -80,12 +80,22 @@
         "heading": "From Low-Level Systems to Modern Applications",
         "intro": "A collection of academic and personal software projects demonstrating how computer science fundamentals translate into structured, maintainable systems.",
         "backToProjects": "Back to projects",
+        "backToProject": "Back to project",
+        "selectedBadge": "Selected",
+        "selectProject": "Preview {title}",
+        "inspectDetail": "Inspect architecture & role",
+        "openPreview": "Open preview page",
+        "previewEyebrow": "Outcome Preview",
         "architecture": "Architecture Highlights",
         "role": "My Role",
         "technical": "Technical",
         "organization": "Organization",
         "source": "View source code",
         "release": "Download release",
-        "live": "Visit live site"
+        "live": "Visit live site",
+        "ctaHeading": "Let's Connect",
+        "ctaPrompt": "If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.",
+        "ctaPrimary": "Contact me",
+        "ctaSecondary": "Explore my projects"
     }
 }

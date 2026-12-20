@@ -80,12 +80,22 @@
         "heading": "Từ hệ thống tầng thấp đến ứng dụng hiện đại",
         "intro": "Tổng hợp các dự án học thuật và cá nhân, minh họa quá trình chuyển hóa nền tảng khoa học máy tính thành những hệ thống phần mềm có cấu trúc rõ ràng và dễ bảo trì.",
         "backToProjects": "Quay lại danh sách dự án",
+        "backToProject": "Quay lại dự án",
+        "selectedBadge": "Đang chọn",
+        "selectProject": "Xem trước {title}",
+        "inspectDetail": "Xem kiến trúc & vai trò",
+        "openPreview": "Mở trang xem trước",
+        "previewEyebrow": "Xem trước kết quả",
         "architecture": "Điểm nhấn kiến trúc",
         "role": "Vai trò của tôi",
         "technical": "Kỹ thuật",
         "organization": "Tổ chức",
         "source": "Xem mã nguồn",
         "release": "Tải bản phát hành",
-        "live": "Truy cập trang web"
+        "live": "Truy cập trang web",
+        "ctaHeading": "Cùng kết nối",
+        "ctaPrompt": "Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.",
+        "ctaPrimary": "Liên hệ với tôi",
+        "ctaSecondary": "Xem các dự án"
     }
 }

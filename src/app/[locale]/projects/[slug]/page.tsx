@@ -1,8 +1,14 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {ArrowLeft, ArrowUpRight} from 'lucide-react'
+import {ArrowLeft, Eye} from 'lucide-react'
 import {getLocale, getTranslations} from 'next-intl/server'
+import {ProjectActionLinks} from '@/components/composite/ProjectActionLinks'
+import {ProjectArchitecture} from '@/components/composite/ProjectArchitecture'
+import {ProjectCtaSection} from '@/components/composite/ProjectCtaSection'
+import {ProjectRoleCard} from '@/components/composite/ProjectRoleCard'
+import {ProjectPreviewFrame} from '@/components/ui/ProjectPreviewFrame'
+import {ProjectTagList} from '@/components/ui/ProjectTagList'
 import {getProjectBySlug, projects, type Locale} from '@/content/projects'
 
 export function generateStaticParams() {
@@ -34,10 +40,14 @@ export default async function ProjectDetailPage(props: PageProps<'/[locale]/proj
     return (
         <main className="grid-page w-full flex-1 py-section">
             <article className="col-text flex flex-col gap-6">
-                <div className="flex items-center justify-between gap-4">
-                    <Link href={`/${locale}/projects`} className="action-secondary">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <Link href={`/${locale}/projects#${project.slug}`} className="action-secondary">
                         <ArrowLeft aria-hidden="true" size={20} />
                         {t('backToProjects')}
+                    </Link>
+                    <Link href={`/${locale}/projects/${project.slug}/preview`} className="action-secondary">
+                        <Eye aria-hidden="true" size={20} />
+                        {t('openPreview')}
                     </Link>
                 </div>
 
@@ -46,94 +56,50 @@ export default async function ProjectDetailPage(props: PageProps<'/[locale]/proj
                     <h1 className="text-display-lg text-balance wrap-anywhere">{project.title}</h1>
                 </header>
 
-                <div
-                    role="img"
-                    aria-label={project.previewAlt[projectLocale]}
-                    className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-xl bg-panel wireframe-hatch md:min-h-96">
-                    <span className="preview-label bg-raised">{project.previewLabel[projectLocale]}</span>
-                    <svg
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 h-full w-full text-line"
-                        preserveAspectRatio="none"
-                        viewBox="0 0 100 100">
-                        <line
-                            x1="0"
-                            y1="0"
-                            x2="100"
-                            y2="100"
-                            stroke="currentColor"
-                            strokeWidth="0.4"
-                            strokeDasharray="2 10"
-                        />
-                        <line
-                            x1="100"
-                            y1="0"
-                            x2="0"
-                            y2="100"
-                            stroke="currentColor"
-                            strokeWidth="0.4"
-                            strokeDasharray="2 10"
-                        />
-                    </svg>
-                </div>
+                <ProjectPreviewFrame
+                    label={project.previewLabel[projectLocale]}
+                    alt={project.previewAlt[projectLocale]}
+                    className="min-h-64 rounded-xl md:min-h-96"
+                />
 
-                <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                        <span key={tag} className="meta-badge bg-raised">
-                            {tag}
-                        </span>
-                    ))}
-                </div>
+                <ProjectTagList tags={project.tags} />
 
                 <p className="max-w-prose text-body-lg text-pretty text-muted">{project.summary[projectLocale]}</p>
 
                 <div className="grid gap-4 border-t border-line pt-6 md:grid-cols-2">
-                    <section className="flex flex-col gap-4">
-                        <h2 className="font-mono text-mono-sm text-muted uppercase">{t('architecture')}</h2>
-                        <ul className="grid gap-4">
-                            {project.architecture.map((item) => (
-                                <li key={item.en} className="text-body-md text-pretty">
-                                    <span aria-hidden="true">• </span>
-                                    {item[projectLocale]}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                    <ProjectArchitecture
+                        heading={t('architecture')}
+                        items={project.architecture.map((item) => item[projectLocale])}
+                    />
 
-                    <section className="rounded-card bg-panel p-card">
-                        <h2 className="font-mono text-mono-sm text-muted uppercase">{t('role')}</h2>
-                        <p className="mt-4 text-body-md text-pretty">
-                            <strong>{t('technical')}:</strong> {project.role.technical[projectLocale]}
-                        </p>
-                        <p className="mt-4 text-body-md text-pretty text-muted">
-                            <strong className="text-ink">{t('organization')}:</strong>{' '}
-                            {project.role.organization[projectLocale]}
-                        </p>
-                    </section>
+                    <ProjectRoleCard
+                        heading={t('role')}
+                        technicalLabel={t('technical')}
+                        technicalRole={project.role.technical[projectLocale]}
+                        organizationLabel={t('organization')}
+                        organizationRole={project.role.organization[projectLocale]}
+                    />
                 </div>
 
-                {(project.sourceUrl || project.releaseUrl || project.liveUrl) && (
-                    <div className="flex flex-wrap justify-end gap-4">
-                        {project.releaseUrl && (
-                            <a href={project.releaseUrl} target="_blank" rel="noreferrer" className="action-secondary">
-                                {t('release')}
-                                <ArrowUpRight aria-hidden="true" size={20} />
-                            </a>
-                        )}
-                        {project.sourceUrl && (
-                            <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="action-primary">
-                                {t('source')}
-                                <ArrowUpRight aria-hidden="true" size={20} />
-                            </a>
-                        )}
-                        {project.liveUrl && (
-                            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="action-primary">
-                                {t('live')}
-                                <ArrowUpRight aria-hidden="true" size={20} />
-                            </a>
-                        )}
-                    </div>
-                )}
+                <ProjectActionLinks
+                    sourceUrl={project.sourceUrl}
+                    releaseUrl={project.releaseUrl}
+                    liveUrl={project.liveUrl}
+                    labels={{
+                        source: t('source'),
+                        release: t('release'),
+                        live: t('live')
+                    }}
+                />
+
+                <ProjectCtaSection
+                    heading={t('ctaHeading')}
+                    prompt={t('ctaPrompt')}
+                    primaryLabel={t('ctaPrimary')}
+                    primaryHref={`/${locale}/projects/${project.slug}#contact`}
+                    secondaryLabel={t('ctaSecondary')}
+                    secondaryHref={`/${locale}/projects`}
+                />
             </article>
         </main>
     )
