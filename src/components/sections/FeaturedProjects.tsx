@@ -16,21 +16,17 @@ type FeaturedProjectsProps = {
 }
 
 function ProjectSideCard({project, side, onSelect}: {project: Project; side: 'left' | 'right'; onSelect: () => void}) {
-    const position =
-        side === 'left' ? 'left-0 -rotate-3 justify-start md:-rotate-6' : 'right-0 rotate-3 justify-end md:rotate-6'
+    const position = side === 'left' ? 'left-0 -rotate-6 text-left' : 'right-0 rotate-6 text-right'
 
     return (
         <button
             type="button"
             onClick={onSelect}
-            className={`absolute z-10 flex h-60 w-28 items-center rounded-xl bg-panel wireframe-hatch px-1 text-ink state-colors hover:bg-raised md:h-85 md:w-64 md:px-card ${position}`}>
-            <span
-                className={`flex items-center gap-6 whitespace-nowrap [writing-mode:vertical-rl] ${side === 'left' ? 'rotate-180' : ''}`}>
-                <span className="hidden font-mono text-mono-sm text-muted uppercase md:inline">
-                    {project.id === 'personal-portfolio' ? 'Web App' : 'Desktop'}
-                </span>
-                <span className="text-label-md">{project.title}</span>
+            className={`absolute z-10 flex h-60 w-28 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-ink state-colors hover:bg-raised md:h-75 md:w-40 md:p-card lg:h-85 lg:w-64 ${position}`}>
+            <span className="hidden font-mono text-body-sm text-muted uppercase md:inline">
+                {project.id === 'personal-portfolio' ? 'Web App' : 'Desktop'}
             </span>
+            <span className="text-label-compact">{project.title}</span>
         </button>
     )
 }
@@ -86,7 +82,7 @@ export function FeaturedProjects({
 
                 <div
                     role="group"
-                    className="relative flex w-screen max-w-94 items-center justify-center md:w-full md:max-w-5xl"
+                    className="relative flex w-screen max-w-94 items-center justify-center md:w-full md:max-w-4xl lg:max-w-6xl"
                     aria-label={heading}>
                     <ProjectSideCard
                         project={projects[nextIndex]}
@@ -96,11 +92,11 @@ export function FeaturedProjects({
 
                     <article
                         key={activeProject.id}
-                        className="relative z-20 flex w-66 shrink-0 flex-col gap-2 inset-frame bg-line md:w-3/4 md:max-w-3xl">
+                        className="relative z-20 flex w-66 shrink-0 flex-col gap-2 inset-frame bg-line md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl">
                         <div
                             role="img"
                             aria-label={activeProject.previewAlt[locale]}
-                            className="relative flex h-40 items-center justify-center overflow-hidden rounded-(--inner-radius) bg-raised wireframe-hatch md:h-75">
+                            className="relative flex h-40 items-center justify-center overflow-hidden rounded-(--inner-radius) bg-raised wireframe-hatch md:h-65 lg:h-75">
                             <span className="preview-label bg-panel">{activeProject.previewLabel[locale]}</span>
                             <svg
                                 aria-hidden="true"
