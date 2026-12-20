@@ -100,15 +100,17 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     const menuButtonRef = useRef<HTMLButtonElement>(null)
     const localizedHomePath = `/${locale}`
     const isHomePage = pathname === localizedHomePath || pathname === `${localizedHomePath}/`
+    const isProjectsPage = pathname === `${localizedHomePath}/projects`
 
     const navigationItems: NavigationItem[] = [
-        {id: 'home', label: labels.home, href: '#top'},
-        {id: 'projects', label: labels.projects, href: '#projects'},
+        {id: 'home', label: labels.home, href: localizedHomePath},
+        {id: 'projects', label: labels.projects, href: `${localizedHomePath}/projects`},
         {id: 'about', label: labels.about, href: '#about'},
         {id: 'contact', label: labels.contact, href: '#contact'}
     ]
 
-    const activeItemId = currentHash === '#contact' ? 'contact' : isHomePage ? 'home' : 'home'
+    const activeItemId =
+        currentHash === '#contact' ? 'contact' : isProjectsPage ? 'projects' : isHomePage ? 'home' : 'home'
 
     useEffect(() => {
         const updateHash = () => setCurrentHash(window.location.hash)
@@ -155,6 +157,7 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
 
     function getAriaCurrent(item: NavigationItem) {
         if (item.id === 'home') return isHomePage && activeItemId === 'home' ? 'page' : undefined
+        if (item.id === 'projects') return isProjectsPage && activeItemId === 'projects' ? 'page' : undefined
         if (item.id === 'contact') return activeItemId === 'contact' ? 'location' : undefined
         return undefined
     }

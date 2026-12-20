@@ -1,9 +1,11 @@
 import {ArrowDown, ArrowUpRight} from 'lucide-react'
 import type {Metadata} from 'next'
-import {getTranslations} from 'next-intl/server'
+import {getLocale, getTranslations} from 'next-intl/server'
+import {FeaturedProjects} from '@/components/sections/FeaturedProjects'
 import {HeroShowcaseGallery} from '@/components/sections/HeroShowcaseGallery'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
 import {profile} from '@/content/profile'
+import {projects, type Locale} from '@/content/projects'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('Home')
@@ -11,7 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-    const t = await getTranslations('Home')
+    const [rawLocale, t] = await Promise.all([getLocale(), getTranslations('Home')])
+    const locale: Locale = rawLocale === 'vi' ? 'vi' : 'en'
     const resumeHref = profile.social.resume ?? '#cv'
     const isExternalResume = resumeHref.startsWith('http')
 
@@ -110,6 +113,18 @@ export default async function Home() {
                     pillarParagraph: t('foundationsPillarParagraph'),
                     pillarHeading: t('foundationsPillarHeading')
                 }}
+            />
+
+            <FeaturedProjects
+                locale={locale}
+                eyebrow={t('featuredEyebrow')}
+                heading={t('featuredHeading')}
+                subtitle={t('featuredSubtitle')}
+                inspectLabel={t('featuredInspect')}
+                viewAllLabel={t('featuredViewAll')}
+                previousLabel={t('featuredPrevious')}
+                nextLabel={t('featuredNext')}
+                projects={projects}
             />
         </>
     )
