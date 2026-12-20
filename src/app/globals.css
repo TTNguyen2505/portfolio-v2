@@ -45,6 +45,12 @@
     --text-body-md: var(--type-body-md);
     --text-body-md--line-height: var(--leading-body);
     --text-body-md--font-weight: var(--weight-body);
+    --text-body-sm: var(--type-body-sm);
+    --text-body-sm--line-height: var(--leading-body);
+    --text-body-sm--font-weight: var(--weight-body);
+    --text-label-compact: var(--type-label-compact);
+    --text-label-compact--line-height: var(--leading-label);
+    --text-label-compact--font-weight: var(--weight-label);
     --text-label-md: var(--type-label);
     --text-label-md--line-height: var(--leading-label);
     --text-label-md--font-weight: var(--weight-label);
@@ -66,13 +72,12 @@
     --spacing-section: var(--section-gap-y);
     --container-text: var(--layout-text-max);
     --container-prose: var(--layout-prose-max);
-    --radius-sm: var(--shape-sm);
-    --radius-xl: var(--shape-xl);
+    --radius-badge: var(--badge-radius);
+    --radius-xl: var(--frame-radius);
     --radius-card: var(--card-radius);
     --radius-control: var(--control-radius);
     --radius-panel: var(--panel-radius);
-    --shadow-overlay:
-        0 2px 4px oklch(from var(--text-primary) l c h / 0.06), 0 4px 8px oklch(from var(--text-primary) l c h / 0.03);
+    --shadow-overlay: var(--elevation-overlay);
     --ease-state: var(--motion-ease-state);
     --ease-enter: var(--motion-ease-enter);
 }
@@ -117,6 +122,10 @@
     min-width: 0;
 }
 
+@utility hero-frame {
+    @apply mx-auto w-full max-w-104 md:max-w-212 lg:max-w-276;
+}
+
 @utility col-intro {
     grid-column: text-start / middle;
 }
@@ -142,15 +151,44 @@
     );
 }
 
+@utility inset-frame {
+    --inner-radius: max(0px, var(--frame-radius) - var(--frame-inset));
+    padding: var(--frame-inset);
+    border-radius: var(--frame-radius);
+}
+
+@utility meta-badge {
+    @apply inline-flex items-center rounded-control px-4 py-1 font-mono text-mono-sm text-muted uppercase;
+}
+
+@utility preview-label {
+    @apply relative z-10 rounded-badge px-4 py-2 text-center font-mono text-mono-sm text-muted uppercase;
+}
+
+@utility state-colors {
+    @apply transition-colors duration-(--motion-state-duration) ease-state motion-reduce:transition-none;
+}
+
+@utility action-base {
+    @apply inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-control px-4 py-2 text-label-md no-underline state-colors;
+}
+
 @utility action-primary {
-    @apply inline-flex max-w-full items-center justify-center gap-4 rounded-control bg-accent px-6 py-4 text-label-md text-on-accent hover:bg-accent-pressed active:bg-accent-pressed;
-    transition: background-color var(--motion-state-duration) var(--motion-ease-state);
+    @apply action-base bg-accent text-on-accent hover:bg-accent-pressed active:bg-accent-pressed;
+}
+
+@utility action-secondary {
+    @apply action-base bg-raised text-ink hover:bg-panel active:bg-panel;
+}
+
+@utility hero-action {
+    @apply min-h-8 py-1 pr-2 pl-4 text-label-compact md:min-h-11 md:gap-4 md:py-2 md:pl-6 lg:gap-2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     @keyframes enter-heading {
         from {
-            transform: translateY(var(--space-2));
+            transform: translateY(var(--motion-enter-offset));
         }
     }
 

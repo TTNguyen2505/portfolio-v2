@@ -8,6 +8,9 @@
     --seed-type-ratio: 1.25;
     --seed-space-unit: 0.25rem;
     --seed-radius-base: 0.5rem;
+    --seed-shadow-y: 2px;
+    --seed-shadow-blur: 4px;
+    --seed-shadow-alpha: 0.06;
     --seed-duration-unit: 20ms;
     --seed-stagger-unit: 40ms;
 
@@ -25,6 +28,7 @@
     --red-600: #ba1a1a;
 
     --size-step-0: var(--seed-type-base);
+    --size-step-minus-1: calc(var(--size-step-0) / var(--seed-type-ratio));
     --size-step-1: calc(var(--size-step-0) * var(--seed-type-ratio));
     --size-step-2: calc(var(--size-step-1) * var(--seed-type-ratio));
     --size-step-3: calc(var(--size-step-2) * var(--seed-type-ratio));
@@ -48,6 +52,10 @@
     --shape-xl: calc(var(--seed-radius-base) * 3);
     --shape-arch: calc(var(--seed-radius-base) * 6);
     --shape-pill: 9999px;
+    --shadow-layer-near: 0 var(--seed-shadow-y) var(--seed-shadow-blur)
+        oklch(from var(--neutral-charcoal) l c h / var(--seed-shadow-alpha));
+    --shadow-layer-far: 0 calc(var(--seed-shadow-y) * 2) calc(var(--seed-shadow-blur) * 2)
+        oklch(from var(--neutral-charcoal) l c h / calc(var(--seed-shadow-alpha) * 0.5));
 
     --time-6: calc(var(--seed-duration-unit) * 6);
     --time-10: calc(var(--seed-duration-unit) * 10);
@@ -80,7 +88,9 @@
     --type-title-lg: var(--size-step-2);
     --type-body-lg: var(--size-step-1);
     --type-body-md: var(--size-step-0);
+    --type-body-sm: var(--size-step-minus-1);
     --type-label: var(--size-step-0);
+    --type-label-compact: var(--size-step-minus-1);
     --type-mono-sm: var(--size-step-0);
     --type-annotation: var(--size-step-1);
     --leading-display: 1.2;
@@ -106,13 +116,18 @@
     --section-gap-y: var(--space-16);
     --card-padding: var(--space-6);
     --card-radius: var(--shape-lg);
+    --badge-radius: var(--shape-sm);
+    --frame-radius: var(--shape-xl);
+    --frame-inset: var(--space-2);
     --control-radius: var(--shape-pill);
     --panel-radius: var(--shape-arch);
+    --elevation-overlay: var(--shadow-layer-near), var(--shadow-layer-far);
 
     --motion-state-duration: var(--time-6);
     --motion-accordion-duration: var(--time-10);
     --motion-lift-duration: var(--time-11);
     --motion-enter-duration: var(--time-15);
+    --motion-enter-offset: var(--space-2);
     --motion-sequence-step: var(--seed-stagger-unit);
     --motion-ease-state: cubic-bezier(0.2, 0, 0, 1);
     --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);

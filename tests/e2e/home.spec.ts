@@ -1,7 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import {expect, test} from '@playwright/test'
 
-for (const [locale, greeting] of Object.entries({vi: 'Xin chào.', en: 'Hello.'})) {
+for (const [locale, greeting] of Object.entries({
+    vi: 'Xin chào, tôi là Trần Trọng Nguyên',
+    en: "Hi, I'm Nathan Tran"
+})) {
     test(`/${locale} has the correct language and no automated WCAG A/AA violations`, async ({page}) => {
         await page.goto(`/${locale}`)
         await expect(page.locator('html')).toHaveAttribute('lang', locale)

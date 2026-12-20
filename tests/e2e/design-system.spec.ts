@@ -4,31 +4,35 @@ for (const locale of ['vi', 'en']) {
     test(`/${locale} keeps the light palette and separates selection from keyboard focus`, async ({page}) => {
         await page.emulateMedia({colorScheme: 'dark', reducedMotion: 'reduce'})
         await page.goto(`/${locale}`)
-        const selected = page.locator('header nav [aria-current="page"]')
-        const action = page.locator('main a[href^="mailto:"]')
+        const selected = page.getByRole('tab', {selected: true})
+        const action = page.locator('main a[href="#foundations"]')
 
         await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
         await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(244, 244, 244)')
-        await expect(page.locator('figure')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
-        await expect(page.locator('header nav')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+        await expect(page.locator('.hero-gallery-showcase')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
+        await expect(page.locator('footer')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
+        await expect(selected).toHaveAttribute('lang', locale)
+        await expect(selected).toHaveCSS('background-color', 'rgb(161, 255, 97)')
+        await expect(selected).toHaveCSS('color', 'rgb(31, 30, 28)')
+        await page.locator('#nav-menu-toggle').click()
+        await expect(page.locator('#nav-dropdown-menu')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+        await page.keyboard.press('Escape')
         await expect(page.locator('h1')).toHaveCSS('animation-name', 'none')
         await expect(action).toHaveCSS('transition-duration', '0s')
         await expect(action).toHaveCSS('background-color', 'rgb(104, 64, 255)')
         await expect(action).toHaveCSS('color', 'rgb(255, 255, 255)')
-        if ((page.viewportSize()?.width ?? 0) >= 768) {
-            await expect(selected).toHaveAttribute('lang', locale)
-        }
-
-        await action.focus()
+        await page.keyboard.press('Tab')
         await expect(action).toBeFocused()
+        await expect(action).toHaveCSS('outline-color', 'rgb(94, 50, 245)')
+        await expect(selected).toHaveCSS('background-color', 'rgb(161, 255, 97)')
     })
 
     test(`/${locale} scales type and keeps images independent of text gutters`, async ({page}) => {
         await page.goto(`/${locale}`)
         await page.evaluate(() => document.fonts.ready)
         await expect(page.locator('body')).toHaveCSS('font-family', /Inter/)
-        await expect(page.locator('main .font-mono')).toHaveCSS('font-family', /JetBrains Mono/)
-        await expect(page.locator('figcaption')).toHaveCSS('font-family', /Patrick Hand/)
+        await expect(page.locator('.hero-eyebrow-badge')).toHaveCSS('font-family', /JetBrains Mono/)
+        await expect(page.locator('.hero-quote-text')).toHaveCSS('font-family', /Patrick Hand/)
 
         await page.locator('main').evaluate(async (main) => {
             const preview = new Image()
@@ -41,18 +45,28 @@ for (const locale of ['vi', 'en']) {
         for (const width of [320, 390, 767, 768, 1024, 1199, 1200, 1280, 1440, 1920]) {
             await page.setViewportSize({width, height: 900})
             const gutter = width >= 1200 ? 48 : width >= 768 ? 24 : 16
-            const textWidth = Math.min(1440, width - 2 * gutter)
-            const headingSize = width >= 768 ? 20 * 1.414 ** 5 : 16 * 1.25 ** 5
+            const frameMax = width >= 1024 ? 1104 : width >= 768 ? 848 : 416
+            const frameWidth = Math.min(frameMax, width - 2 * gutter)
+            const headingSize = width >= 768 ? 20 * 1.414 ** 4 : 16 * 1.25 ** 3
             const heading = await page.locator('h1').evaluate((element) => {
                 const style = getComputedStyle(element)
                 return {size: parseFloat(style.fontSize), height: parseFloat(style.lineHeight)}
             })
             expect(heading.size).toBeCloseTo(headingSize, 2)
             expect(heading.height).toBeCloseTo(headingSize * (locale === 'vi' ? 1.4 : 1.2), 2)
-            expect(await page.locator('header .col-text').boundingBox()).toMatchObject({
-                x: (width - textWidth) / 2,
-                width: textWidth
-            })
+            const frame = {x: (width - frameWidth) / 2, width: frameWidth}
+            expect(await page.locator('.site-header-inner').boundingBox()).toMatchObject(frame)
+            expect(await page.locator('.hero-gallery-section').boundingBox()).toMatchObject(frame)
+            await expect(page.locator('.hero-gallery-viewport')).toHaveCSS(
+                'height',
+                width >= 1024 ? '520px' : width >= 768 ? '480px' : '240px'
+            )
+            await expect(page.locator('.hero-quote-card')).toHaveCSS('position', width >= 768 ? 'absolute' : 'static')
+            if (width >= 390) {
+                const primary = await page.locator('.hero-primary-cta').boundingBox()
+                const secondary = await page.locator('.hero-secondary-cta').boundingBox()
+                expect(primary?.y).toBe(secondary?.y)
+            }
             expect(await page.locator('main > img').boundingBox()).toMatchObject({
                 x: 0,
                 width,
