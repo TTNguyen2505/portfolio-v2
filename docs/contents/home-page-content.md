@@ -4,7 +4,7 @@ All visible copy, button labels, and accessibility texts for the **Home** page, 
 
 > **Presentation note** · [60-30-10 light palette](../../DESIGN.md#color)
 >
-> Give “Scroll down to see more” the primary violet fill. Keep “View CV” neutral. Mark the active language with a small lime badge and a charcoal check.
+> Give “Scroll down to see more” the primary violet fill. Keep “View CV” neutral. Show the active language as a charcoal label on a lime background.
 >
 > The hero gallery can extend beyond the [text area](../../DESIGN.md#spatial-guardrails-shape-and-depth). Keep the introduction, quote, and captions aligned with the text.
 

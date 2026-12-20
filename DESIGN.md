@@ -42,18 +42,22 @@ For example, on Projects, leave the introduction on the canvas, set the preview 
 - Use **Inter** with full Vietnamese glyph support for headings, body text, and UI labels. Use **JetBrains Mono** for index numbers, code, and technical metadata. Reserve **Patrick Hand** for short handwritten notes beside visuals.
 - **Scale (`base × ratioⁿ`):** Mobile below `48rem` uses a `1rem` (`16px`) base with Major Third (`1.250`); from `48rem` up uses a `1.25rem` (`20px`) base with Augmented Fourth (`1.414`). Step directly at the breakpoint without fluid interpolation, keeping the root `html` font size untouched.
 
-| Role          | Step | Mobile / Desktop (approx. px) | Line height | Weight | Letter spacing | Use                 |
-| ------------- | ---- | ----------------------------- | ----------- | ------ | -------------- | ------------------- |
-| `display-lg`  | 5    | 48.83 / 113.05                | 1.2         | 500    | −0.025em       | Page heading        |
-| `headline-lg` | 4    | 39.06 / 79.95                 | 1.2         | 500    | −0.02em        | Section heading     |
-| `headline-md` | 3    | 31.25 / 56.54                 | 1.2         | 500    | −0.046875rem   | Major group heading |
-| `title-lg`    | 2    | 25 / 39.99                    | 1.3         | 500    | −0.01875rem    | Card title          |
-| `body-lg`     | 1    | 20 / 28.28                    | 1.5         | 400    | 0              | Lead paragraph      |
-| `body-md`     | 0    | 16 / 20                       | 1.5         | 400    | 0              | Body copy           |
-| `label-md`    | 0    | 16 / 20                       | 1.4         | 500    | 0              | Buttons and labels  |
-| `label-sm`    | 0    | 16 / 20                       | 1.4         | 500    | 0.2px          | Secondary label     |
-| `mono-sm`     | 0    | 16 / 20                       | 1.4         | 500    | 0.5px          | Technical index     |
-| `annotation`  | 1    | 20 / 28.28                    | 1.3         | 400    | 0              | Handwritten note    |
+| Role            | Step | Mobile / Desktop (approx. px) | Line height | Weight | Letter spacing | Use                                         |
+| --------------- | ---- | ----------------------------- | ----------- | ------ | -------------- | ------------------------------------------- |
+| `display-lg`    | 5    | 48.83 / 113.05                | 1.2         | 500    | −0.025em       | Page heading                                |
+| `headline-lg`   | 4    | 39.06 / 79.95                 | 1.2         | 500    | −0.02em        | Section heading                             |
+| `headline-md`   | 3    | 31.25 / 56.54                 | 1.2         | 500    | −0.046875rem   | Major group heading                         |
+| `title-lg`      | 2    | 25 / 39.99                    | 1.3         | 500    | −0.01875rem    | Card title                                  |
+| `body-lg`       | 1    | 20 / 28.28                    | 1.5         | 400    | 0              | Lead paragraph                              |
+| `body-md`       | 0    | 16 / 20                       | 1.5         | 400    | 0              | Body copy                                   |
+| `label-md`      | 0    | 16 / 20                       | 1.4         | 500    | 0              | Buttons and labels                          |
+| `label-sm`      | 0    | 16 / 20                       | 1.4         | 500    | 0.2px          | Secondary label                             |
+| `mono-sm`       | 0    | 16 / 20                       | 1.4         | 500    | 0.5px          | Technical index                             |
+| `annotation`    | 1    | 20 / 28.28                    | 1.3         | 400    | 0              | Handwritten note                            |
+| `body-sm`       | −1   | 12.8 / 14.14                  | 1.5         | 400    | 0              | Compact captions and mobile hero copy       |
+| `label-compact` | −1   | 12.8 / 14.14                  | 1.4         | 500    | 0              | Language tabs, menu items, and hero actions |
+
+The compact Home hero uses the `headline-md` step on mobile and `headline-lg` from 48rem, with compact display leading. Use the compact label size with mono tracking for its eyebrow. For step −1, divide the current base by the current ratio.
 
 **Vietnamese diacritics rule:** Increase heading line height to `1.6` under `html[lang="vi"]` (use `1.4` for compact hero display titles) so upper and lower marks on characters like “Ấ”, “Ồ”, “Ử”, and “ự” never clip at rest or inside animation containers.
 
@@ -62,6 +66,7 @@ For example, on Projects, leave the introduction on the canvas, set the preview 
 Layout compositions may evolve freely across sketches and iterations as long as they stay within these structural boundaries:
 
 - **Text width and gutters.** Center headings, paragraphs, and captions within a text area up to `1440px` wide. Keep minimum horizontal gutters of `16px` on mobile, `24px` on tablet, and `48px` from `75rem`. Apply this limit only to text.
+- **Home hero and navigation.** Align the language tabs and menu button with the gallery edges. Center the intro above the gallery and let the two actions wrap together when space runs out. Stack the university and quote cards below the photo on mobile. From 48rem, place them over opposite corners of the gallery and center the contact links on its bottom edge.
 - **Images and backgrounds.** Size each visual to suit its subject. A portrait can extend past one edge of the text area, a gallery can span both edges, and a project screenshot can fill the viewport width. Preserve proportions and important details. On small screens, scale or reframe images to avoid horizontal page scrolling.
 - **Readable measure:** Cap long-form prose columns at `42rem` on narrow screens and `52.5rem` on wide screens.
 - **Spacing scale:** Derive all gaps and padding from `4, 8, 16, 24, 32, 48, 64, 96 px`. Keep more space between distinct groups than within them.

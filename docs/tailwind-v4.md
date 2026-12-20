@@ -101,7 +101,7 @@ For a gallery or a project screenshot, use `col-span-full` at every width. Apply
 </figure>
 ```
 
-Use `text-display-lg` for a page heading and add `leading-compact` for a compact hero. Pair `font-mono text-mono-sm` for technical labels and `font-hand text-annotation` for short notes. The shared document sets the language and loads all three font families.
+Use `text-display-lg` for a page heading. The [compact Home hero](../DESIGN.md#typography) uses `text-headline-md md:text-headline-lg leading-compact`. Pair `font-mono text-mono-sm` for technical labels and `font-hand text-annotation` for short notes. The shared document sets the language and loads all three font families.
 
 ## Trace an incorrect utility value
 
