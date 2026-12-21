@@ -105,10 +105,29 @@ export default async function Home() {
                     eyebrow: t('foundationsEyebrow'),
                     heading: t('foundationsHeading'),
                     intro: t('foundationsIntro'),
-                    figureLabel: t('foundationsFigureLabel'),
-                    figureSrc: '/Image/hero-systems.png',
-                    pillarParagraph: t('foundationsPillarParagraph'),
-                    pillarHeading: t('foundationsPillarHeading')
+                    pillars: [
+                        {
+                            id: 'systems',
+                            heading: t('foundationsPillars.systems.heading'),
+                            paragraph: t('foundationsPillars.systems.paragraph'),
+                            figureLabel: t('foundationsPillars.systems.figureLabel'),
+                            figureSrc: '/Image/hero-systems.png'
+                        },
+                        {
+                            id: 'architecture',
+                            heading: t('foundationsPillars.architecture.heading'),
+                            paragraph: t('foundationsPillars.architecture.paragraph'),
+                            figureLabel: t('foundationsPillars.architecture.figureLabel'),
+                            figureSrc: '/Image/hero-architecture.jpg'
+                        },
+                        {
+                            id: 'applications',
+                            heading: t('foundationsPillars.applications.heading'),
+                            paragraph: t('foundationsPillars.applications.paragraph'),
+                            figureLabel: t('foundationsPillars.applications.figureLabel'),
+                            figureSrc: '/Image/hero-applications.jpg'
+                        }
+                    ]
                 }}
             />
             <FeaturedProjects

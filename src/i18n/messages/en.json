@@ -48,6 +48,23 @@
         "foundationsFigureLabel": "Systems and algorithms diagram showing binary memory layouts and matrix transformations",
         "foundationsPillarParagraph": "Parsing raw binary formats, managing memory manually, and implementing matrix transformations from scratch in C++17 and C++20.",
         "foundationsPillarHeading": "Low-Level Systems & Algorithms",
+        "foundationsPillars": {
+            "systems": {
+                "heading": "Low-Level Systems & Algorithms",
+                "paragraph": "Parsing raw binary formats, managing memory manually, and implementing matrix transformations from scratch in C++17 and C++20.",
+                "figureLabel": "Systems and algorithms diagram showing binary memory layouts and matrix transformations"
+            },
+            "architecture": {
+                "heading": "Modular Architecture & OOP",
+                "paragraph": "Separating public interfaces from implementation details and bridging native C++ cores with modern UI layers via IPC channels.",
+                "figureLabel": "Modular architecture diagram showing decoupled interfaces, native core layers, and IPC bridge channels"
+            },
+            "applications": {
+                "heading": "Modern Web & Desktop Applications",
+                "paragraph": "Building type-safe, bilingual interfaces and structured state flows using TypeScript, React, Next.js, and relational databases.",
+                "figureLabel": "Modern applications diagram showing state flow graphs, relational database schemas, and responsive UI frames"
+            }
+        },
         "featuredEyebrow": "Selected Work",
         "featuredHeading": "Featured Projects",
         "featuredSubtitle": "Applying computer science fundamentals to complete software systems.",
