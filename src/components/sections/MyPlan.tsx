@@ -16,17 +16,15 @@ type MyPlanProps = {
 
 export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabel, milestones}: MyPlanProps) {
     return (
-        <section id="my-plan" aria-labelledby="my-plan-heading" className="grid-page scroll-mt-24 py-8 lg:py-12">
-            <div className="col-text hero-frame grid items-start gap-8 md:grid-cols-12 md:gap-6 lg:gap-8">
-                <header className="flex flex-col items-start gap-2 md:top-28 md:col-span-5 md:gap-4 lg:top-32 lg:col-span-4 md:[@media(min-height:44rem)]:sticky">
+        <section id="my-plan" aria-labelledby="my-plan-heading" className="page-section">
+            <div className="content-frame grid items-start gap-content md:grid-cols-12">
+                <header className="flex flex-col items-start gap-2 md:top-anchor md:col-span-5 md:gap-4 lg:col-span-4 md:[@media(min-height:44rem)]:sticky">
                     <p className="meta-badge bg-panel text-label-compact">{eyebrow}</p>
                     <div className="grid gap-1">
                         <h2 id="my-plan-heading" className="text-headline-md text-balance md:text-title-lg">
                             {heading}
                         </h2>
-                        <p className="text-label-md leading-(--leading-title) text-balance text-muted lg:text-body-lg">
-                            {subtitle}
-                        </p>
+                        <p className="text-title-compact text-balance text-muted lg:text-body-lg">{subtitle}</p>
                     </div>
                     <p className="text-body-sm text-pretty text-muted">{context}</p>
                     <Button href="#contact" icon={ArrowRight} className="mt-1">
@@ -44,15 +42,13 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
                                 className="absolute top-4 left-0 grid size-6 place-items-center rounded-control bg-ink font-mono text-label-compact text-raised tabular-nums md:top-6 md:size-7 lg:top-8">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
-                            <article className="grid gap-2 inset-frame bg-raised [--frame-inset:--spacing(4)] md:gap-4 lg:[--frame-inset:var(--card-padding)]">
-                                <div className="grid h-24 place-items-center rounded-(--inner-radius) bg-panel wireframe-hatch lg:h-28">
+                            <article className="grid gap-2 inset-frame bg-raised [--frame-inset:var(--card-padding-compact)] md:gap-4 lg:[--frame-inset:var(--card-padding)]">
+                                <div className="grid h-24 place-items-center rounded-frame-inner bg-panel wireframe-hatch lg:h-28">
                                     <MilestoneIllustration id={id} />
                                 </div>
                                 <div className="grid gap-1">
                                     <p className="font-mono text-label-compact text-muted tabular-nums">{period}</p>
-                                    <h3 className="text-label-md leading-(--leading-title) text-balance">
-                                        {title[locale]}
-                                    </h3>
+                                    <h3 className="text-title-compact text-balance">{title[locale]}</h3>
                                     <p className="text-body-sm text-pretty text-muted">{description[locale]}</p>
                                 </div>
                             </article>

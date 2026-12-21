@@ -34,8 +34,8 @@ export default async function ProjectDetailPage(props: PageProps<'/[locale]/proj
     const projectLocale = locale as Locale
 
     return (
-        <main className="grid-page w-full flex-1 py-section">
-            <article className="col-text flex flex-col gap-6">
+        <main className="grid-page w-full flex-1 pt-section pb-section-inset">
+            <article className="col-text flex flex-col gap-content">
                 <Button
                     href={`/${locale}/projects`}
                     variant="secondary"

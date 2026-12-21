@@ -56,7 +56,7 @@ export function ProjectDetails(props: ProjectDetailsProps) {
                 {project.tags.map((tag) => (
                     <li
                         key={tag}
-                        className={clsx('meta-badge', dialog ? 'bg-panel px-3 text-label-compact' : 'bg-raised')}>
+                        className={clsx('meta-badge', dialog ? 'bg-panel px-2 text-label-compact' : 'bg-raised')}>
                         {tag}
                     </li>
                 ))}
@@ -83,7 +83,7 @@ export function ProjectDetails(props: ProjectDetailsProps) {
                 <section
                     className={clsx(
                         'flex flex-col rounded-card bg-panel text-pretty',
-                        dialog ? 'gap-2 p-4 text-body-sm' : 'gap-4 p-card text-body-md'
+                        dialog ? 'gap-2 p-card-compact text-body-sm' : 'gap-4 p-card text-body-md'
                     )}>
                     <Heading className={headingClass}>{labels.role}</Heading>
                     <p className={dialog ? 'text-muted' : undefined}>

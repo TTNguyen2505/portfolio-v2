@@ -22,6 +22,7 @@
     --font-sans: var(--type-family-sans);
     --font-mono: var(--type-family-mono);
     --font-hand: var(--type-family-hand);
+    --font-weight-heading: var(--weight-heading);
     --text-display-lg: var(--type-display-lg);
     --text-display-lg--line-height: var(--leading-display);
     --text-display-lg--font-weight: var(--weight-heading);
@@ -39,6 +40,9 @@
     --text-title-lg--line-height: var(--leading-title);
     --text-title-lg--font-weight: var(--weight-heading);
     --text-title-lg--letter-spacing: var(--tracking-title-lg);
+    --text-title-compact: var(--type-label);
+    --text-title-compact--line-height: var(--leading-title);
+    --text-title-compact--font-weight: var(--weight-heading);
     --text-body-lg: var(--type-body-lg);
     --text-body-lg--line-height: var(--leading-body);
     --text-body-lg--font-weight: var(--weight-body);
@@ -68,12 +72,24 @@
 
     --spacing: var(--seed-space-unit);
     --spacing-gutter: var(--layout-gutter);
+    --spacing-anchor: var(--layout-anchor-offset);
+    --spacing-card-compact: var(--card-padding-compact);
     --spacing-card: var(--card-padding);
+    --spacing-frame-inset: var(--frame-inset);
     --spacing-section: var(--section-gap-y);
+    --spacing-section-inset: var(--section-inset-y);
+    --spacing-content: var(--section-content-gap);
+    --spacing-icon-compact: var(--icon-compact);
+    --spacing-icon-inline: var(--icon-inline);
+    --spacing-icon-control: var(--icon-control);
+    --spacing-icon-large: var(--icon-large);
+    --spacing-action-icon-frame: var(--action-icon-frame);
     --container-text: var(--layout-text-max);
-    --container-prose: var(--layout-prose-max);
+    --container-frame: var(--layout-frame-max);
+    --max-width-prose: var(--layout-prose-max);
     --radius-badge: var(--badge-radius);
-    --radius-xl: var(--frame-radius);
+    --radius-frame: var(--frame-radius);
+    --radius-frame-inner: var(--inner-radius);
     --radius-card: var(--card-radius);
     --radius-control: var(--control-radius);
     --radius-panel: var(--panel-radius);
@@ -122,8 +138,20 @@
     min-width: 0;
 }
 
-@utility hero-frame {
-    @apply mx-auto w-full max-w-104 md:max-w-212 lg:max-w-276;
+@utility content-frame {
+    @apply col-text mx-auto w-full max-w-frame;
+}
+
+@utility page-section {
+    @apply grid-page scroll-mt-anchor py-section-inset;
+}
+
+@utility section-copy {
+    @apply max-w-prose text-body-sm text-pretty text-muted lg:text-body-md;
+}
+
+@utility about-heading {
+    @apply text-headline-lg text-balance min-[22rem]:max-md:text-display-lg;
 }
 
 @utility col-intro {
@@ -181,7 +209,52 @@
     @apply action-base bg-raised text-ink hover:bg-panel active:bg-panel;
 }
 
+@utility story-track {
+    @media screen and (prefers-reduced-motion: no-preference) and (40rem <= height <= 75rem) {
+        @supports (animation-timeline: view()) and (animation-range: exit-crossing 1px) {
+            --story-top: 20svh;
+            --story-step: min(12rem, var(--story-top));
+            view-timeline: --story block;
+            view-timeline-inset: var(--story-top) 0;
+
+            &::after {
+                content: '';
+                display: block;
+                height: calc(2 * var(--story-step));
+            }
+
+            & > .story-scene {
+                position: sticky;
+                top: var(--story-top);
+            }
+
+            & .story-copy > p {
+                grid-area: 1 / 1;
+                animation: switch-story-paragraph step-end both;
+                animation-timeline: --story;
+                animation-range: exit-crossing 0px exit-crossing var(--story-step);
+
+                &:last-child {
+                    animation-direction: reverse;
+                    animation-timing-function: step-start;
+                }
+            }
+        }
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+    @keyframes switch-story-paragraph {
+        from {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        to {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
     @keyframes enter-heading {
         from {
             transform: translateY(var(--motion-enter-offset));

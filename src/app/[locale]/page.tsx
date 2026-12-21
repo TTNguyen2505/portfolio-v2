@@ -19,10 +19,10 @@ export default async function Home() {
 
     return (
         <>
-            <main className="hero-section grid-page w-full flex-1 gap-y-8 pt-4 pb-8 md:pt-6 lg:pt-8 lg:pb-12">
+            <main className="hero-section grid-page w-full flex-1 gap-y-content pt-4 pb-section-inset md:pt-6 lg:pt-8">
                 <section
                     id="about"
-                    className="hero-intro-section col-text hero-frame flex scroll-mt-24 flex-col items-center gap-4 text-center md:gap-2 lg:gap-1">
+                    className="hero-intro-section content-frame flex scroll-mt-anchor flex-col items-center gap-4 text-center md:gap-2 lg:gap-1">
                     <div className="hero-eyebrow-badge meta-badge bg-panel px-2 text-label-compact text-balance md:px-4 md:py-2 lg:py-1">
                         <span className="hero-eyebrow-text-mobile md:hidden">{t('eyebrowShort')}</span>
                         <span className="hero-eyebrow-text-desktop hidden md:inline">{t('eyebrow')}</span>
@@ -32,7 +32,7 @@ export default async function Home() {
                         {t('greeting')}
                     </h1>
 
-                    <p className="hero-intro-copy max-w-2xl text-body-sm text-pretty text-muted md:text-body-md">
+                    <p className="hero-intro-copy max-w-prose text-body-sm text-pretty text-muted md:text-body-md">
                         {t('description')}
                     </p>
 

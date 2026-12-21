@@ -41,8 +41,11 @@ export function Button({
             {Icon && (
                 <span
                     aria-hidden="true"
-                    className={clsx('grid size-5 shrink-0 place-items-center rounded-control md:size-6', style.icon)}>
-                    <Icon size={14} className="md:size-4" />
+                    className={clsx(
+                        'grid size-action-icon-frame shrink-0 place-items-center rounded-control',
+                        style.icon
+                    )}>
+                    <Icon className="size-icon-compact md:size-icon-inline" />
                 </span>
             )}
         </>

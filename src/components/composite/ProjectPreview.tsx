@@ -1,9 +1,9 @@
 import {clsx} from 'clsx'
 
 const frames = {
-    featured: 'h-40 rounded-(--inner-radius) bg-raised md:h-65 lg:h-75',
+    featured: 'h-40 rounded-frame-inner bg-raised md:h-65 lg:h-75',
     dialog: 'h-32 w-full shrink-0 rounded-card bg-panel md:h-40 lg:h-48',
-    page: 'min-h-64 rounded-xl bg-panel md:min-h-96'
+    page: 'min-h-64 rounded-frame bg-panel md:min-h-96'
 }
 
 type ProjectPreviewProps = {

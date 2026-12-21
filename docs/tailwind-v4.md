@@ -90,7 +90,11 @@ Type utilities map to semantic sizes derived from the mobile or tablet/desktop m
 
 ## Compose text and images
 
+Use `page-section` for adjacent sections. It combines the page grid, the anchor offset below the navigation and half the section gap on each edge. Use `content-frame` inside the grid to align with the gallery and navigation, and `gap-content` to separate groups within that frame. Use `p-card-compact` or `p-card` for card padding. For a nested preview, pair `inset-frame` on the parent with `rounded-frame-inner` on the child so the inner radius follows the actual inset.
+
 Use `grid-page` on a full-width section. Place text in `col-text` and constrain long paragraphs with `max-w-prose`. The grid supplies the gutters. On a split layout, pair `col-text lg:col-intro` with `col-span-full lg:col-portrait` to let the visual extend to the right edge. The two items stack in reading order on smaller screens.
+
+Map `max-w-prose` through `--max-width-prose` in `@theme inline`. Tailwind's built-in `65ch` value in that namespace takes precedence over `--container-prose`.
 
 For a gallery or a project screenshot, use `col-span-full` at every width. Apply `media-fit` to the image itself to preserve its intrinsic proportions. With a static import and `Image` from `next/image`, a full-width figure can use the following markup.
 
