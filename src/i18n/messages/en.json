@@ -19,7 +19,7 @@
         "eyebrowShort": "Intern & Fresher Software Engineer · HCMC",
         "greeting": "Hi, I'm Nathan Tran",
         "description": "I am an Information Technology student at the University of Transport and Communications – Campus in Ho Chi Minh City. Focusing on Software Engineering, I bridge low-level C++ fundamentals with clean, responsive web and desktop applications.",
-        "ctaPrimary": "Scroll down to see more",
+        "ctaPrimary": "Explore",
         "ctaSecondary": "View CV",
         "galleryLabel": "Hero showcase gallery",
         "galleryPreviousSlide": "Previous slide",
@@ -47,7 +47,7 @@
         "featuredEyebrow": "Selected Work",
         "featuredHeading": "Featured Projects",
         "featuredSubtitle": "Applying computer science fundamentals to complete software systems.",
-        "featuredInspect": "Inspect architecture & role",
+        "featuredInspect": "Inspect role",
         "featuredViewAll": "View all projects"
     },
     "About": {
