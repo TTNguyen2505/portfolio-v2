@@ -45,7 +45,10 @@
     --space-12: calc(var(--seed-space-unit) * 12);
     --space-14: calc(var(--seed-space-unit) * 14);
     --space-16: calc(var(--seed-space-unit) * 16);
+    --space-20: calc(var(--seed-space-unit) * 20);
     --space-24: calc(var(--seed-space-unit) * 24);
+    --space-32: calc(var(--seed-space-unit) * 32);
+    --space-40: calc(var(--seed-space-unit) * 40);
     --icon-14: 0.875rem;
     --icon-16: 1rem;
     --icon-20: 1.25rem;
@@ -109,10 +112,10 @@
     --type-label-compact: var(--size-step-minus-1);
     --type-mono-sm: var(--size-step-0);
     --type-annotation: var(--size-step-1);
-    --leading-display: 1.2;
-    --leading-hero: 1.2;
-    --leading-headline: 1.2;
-    --leading-title: 1.3;
+    --leading-display: 1.6;
+    --leading-hero: 1.4;
+    --leading-headline: 1.6;
+    --leading-title: 1.6;
     --leading-body: 1.5;
     --leading-label: 1.4;
     --leading-annotation: 1.3;
@@ -126,14 +129,14 @@
     --tracking-label-sm: 0.2px;
     --tracking-mono-sm: 0.5px;
 
-    --layout-text-max: 1440px;
-    --layout-frame-max: 26rem;
+    --layout-text-max: 1680px;
+    --layout-frame-max: 28rem;
     --layout-gutter: var(--space-4);
-    --layout-prose-max: 42rem;
+    --layout-prose-max: 46rem;
     --layout-anchor-offset: calc(var(--space-16) + var(--space-4));
-    --section-gap-y: var(--space-16);
+    --section-gap-y: var(--space-20);
     --section-inset-y: calc(var(--section-gap-y) / 2);
-    --section-content-gap: var(--space-6);
+    --section-content-gap: var(--space-8);
     --card-padding-compact: var(--space-4);
     --card-padding: var(--space-6);
     --card-radius: var(--shape-lg);
@@ -167,23 +170,16 @@
     --motion-ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-html[lang='vi'] {
-    --leading-display: 1.6;
-    --leading-hero: 1.4;
-    --leading-headline: 1.6;
-    --leading-title: 1.6;
-}
-
 @media (width >= 48rem) {
     :root {
         --seed-type-base: 1.25rem;
         --seed-type-ratio: 1.414;
         --layout-gutter: var(--space-6);
-        --layout-frame-max: 53rem;
-        --layout-prose-max: 52.5rem;
+        --layout-frame-max: 60rem;
+        --layout-prose-max: 60rem;
         --layout-anchor-offset: var(--space-24);
-        --section-gap-y: var(--space-24);
-        --section-content-gap: var(--space-8);
+        --section-gap-y: var(--space-32);
+        --section-content-gap: var(--space-12);
         --icon-nav: var(--icon-32);
         --nav-control-size: var(--space-16);
         --action-icon-frame: var(--icon-24);
@@ -192,14 +188,22 @@ html[lang='vi'] {
 
 @media (width >= 64rem) {
     :root {
-        --layout-frame-max: 69rem;
+        --layout-frame-max: 80rem;
         --layout-anchor-offset: calc(var(--space-24) + var(--space-4));
+        --section-gap-y: var(--space-40);
+        --section-content-gap: var(--space-16);
     }
 }
 
 @media (width >= 75rem) {
     :root {
         --layout-gutter: var(--space-12);
+    }
+}
+
+@media (width >= 90rem) {
+    :root {
+        --layout-frame-max: 90rem;
     }
 }
 
