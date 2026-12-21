@@ -4,7 +4,7 @@ All visible copy, button labels, and accessibility texts for the **Home** page, 
 
 > **Presentation note** · [60-30-10 light palette](../../DESIGN.md#color)
 >
-> Give “Scroll down to see more” the primary violet fill. Keep “View CV” neutral. Show the active language as a charcoal label on a lime background.
+> Give “Explore” the primary violet fill. Keep “View CV” neutral. Show the active language as a charcoal label on a lime background.
 >
 > The hero gallery can extend beyond the [text area](../../DESIGN.md#spatial-guardrails-shape-and-depth). Keep the introduction, quote, and captions aligned with the text.
 
@@ -44,8 +44,8 @@ All visible copy, button labels, and accessibility texts for the **Home** page, 
     - **EN:** I am an Information Technology student at the University of Transport and Communications – Campus in Ho Chi Minh City. Focusing on Software Engineering, I bridge low-level C++ fundamentals with clean, responsive web and desktop applications.
     - **VI:** Tôi là sinh viên ngành Công nghệ thông tin tại Trường Đại học Giao thông Vận tải – Phân hiệu TP.HCM. Theo định hướng Kỹ thuật phần mềm, tôi kết nối nền tảng lập trình C++ cốt lõi với các ứng dụng web và desktop có cấu trúc rõ ràng.
 - **Primary Action Link**
-    - **EN:** `Scroll down to see more ↓`
-    - **VI:** `Cuộn xuống để xem tiếp ↓`
+    - **EN:** `Explore ↓`
+    - **VI:** `Khám phá ↓`
     - **Target:** `#foundations`, the next section on Home.
 - **Secondary Action Button**
     - **EN:** `View CV ↗`
@@ -120,24 +120,24 @@ All visible copy, button labels, and accessibility texts for the **Home** page, 
     - **Tag — VI:** `C++17 · Dòng lệnh · Đại số tuyến tính`
     - **Summary Paragraph — EN:** A zero-dependency command-line tool built from scratch to parse raw 24-bit BMP binary structures, apply pixel-level filters, and execute matrix-based geometric transformations.
     - **Summary Paragraph — VI:** Công cụ dòng lệnh viết thuần bằng C++17 không dùng thư viện ngoài để phân tích cấu trúc nhị phân ảnh BMP 24-bit, lọc màu điểm ảnh và biến đổi hình học bằng ma trận.
-    - **Card Link Label — EN:** `Inspect architecture & role →`
-    - **Card Link Label — VI:** `Xem kiến trúc & vai trò →`
+    - **Card Link Label — EN:** `Inspect role →`
+    - **Card Link Label — VI:** `Xem vai trò →`
 - **Project Card 2 — WordSprint**
     - **Title:** `WordSprint`
     - **Tag — EN:** `C++20 / Qt 6 · React 19 · SQLite`
     - **Tag — VI:** `C++20 / Qt 6 · React 19 · SQLite`
     - **Summary Paragraph — EN:** An offline Windows desktop vocabulary game pairing a native C++20/Qt 6 backend with a React interface to turn CEFR word practice into timed puzzle challenges.
     - **Summary Paragraph — VI:** Ứng dụng game luyện từ vựng tiếng Anh ngoại tuyến trên Windows, kết hợp lõi xử lý C++20/Qt 6 với giao diện React cho các thử thách giải đố tính giờ chuẩn CEFR.
-    - **Card Link Label — EN:** `Inspect architecture & role →`
-    - **Card Link Label — VI:** `Xem kiến trúc & vai trò →`
+    - **Card Link Label — EN:** `Inspect role →`
+    - **Card Link Label — VI:** `Xem vai trò →`
 - **Project Card 3 — Personal Portfolio**
     - **Title:** `Personal Portfolio`
     - **Tag — EN:** `Next.js · TypeScript · Tailwind CSS`
     - **Tag — VI:** `Next.js · TypeScript · Tailwind CSS`
     - **Summary Paragraph — EN:** An English-first bilingual portfolio engineered with strict separation between structured domain content, localized interface dictionaries, and semantic design tokens.
     - **Summary Paragraph — VI:** Website portfolio song ngữ ưu tiên tiếng Anh được tổ chức tách bạch giữa dữ liệu nội dung, từ điển giao diện đa ngôn ngữ và hệ thống biến thiết kế.
-    - **Card Link Label — EN:** `Inspect architecture & role →`
-    - **Card Link Label — VI:** `Xem kiến trúc & vai trò →`
+    - **Card Link Label — EN:** `Inspect role →`
+    - **Card Link Label — VI:** `Xem vai trò →`
 - **Section Action Link**
     - **EN:** `View all projects →`
     - **VI:** `Xem tất cả dự án →`

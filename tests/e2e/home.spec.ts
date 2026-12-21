@@ -112,8 +112,8 @@ test('keeps the Foundations diagram above its caption at each wireframe width', 
 
 test('renders Featured Projects in both languages and navigates to the matching detail', async ({page}) => {
     for (const [locale, eyebrow, heading, inspectLabel] of [
-        ['en', 'Selected Work', 'Featured Projects', 'Inspect architecture & role'],
-        ['vi', 'Dự án tiêu biểu', 'Dự án nổi bật', 'Xem kiến trúc & vai trò']
+        ['en', 'Selected Work', 'Featured Projects', 'Inspect role'],
+        ['vi', 'Dự án tiêu biểu', 'Dự án nổi bật', 'Xem vai trò']
     ] as const) {
         await page.setViewportSize({width: 390, height: 884})
         await page.goto(`/${locale}`)
@@ -148,7 +148,7 @@ test('renders Featured Projects in both languages and navigates to the matching 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
     await page.goto('/en')
-    await page.locator('#featured-projects').getByRole('link', {name: 'Inspect architecture & role'}).click()
+    await page.locator('#featured-projects').getByRole('link', {name: 'Inspect role'}).click()
     await expect(page).toHaveURL('/en/projects/bmp24-processor')
     await expect(page.getByRole('heading', {level: 1, name: 'BMP24 Processor'})).toBeVisible()
 })

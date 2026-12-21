@@ -102,19 +102,19 @@ export function FeaturedProjects({
                             variant="featured"
                         />
 
-                        <div className="flex flex-col justify-between gap-2 rounded-frame-inner bg-panel p-frame-inset md:gap-4 md:p-card xl:flex-row xl:items-end xl:gap-6">
+                        <div className="flex flex-col gap-2 p-frame-inset md:gap-4 md:p-card">
                             <div className="max-w-xl min-w-0">
-                                <p className="font-mono text-mono-sm text-muted uppercase">
+                                <p className="font-mono text-mono-sm text-ink uppercase">
                                     {activeProject.tags.join(' · ')}
                                 </p>
                                 <h3 className="mt-2 text-title-lg">{activeProject.title}</h3>
-                                <p className="mt-2 text-body-md text-pretty text-muted">{activeProject.summary}</p>
+                                <p className="mt-2 text-body-md text-pretty text-ink">{activeProject.summary}</p>
                             </div>
                             <Button
                                 href={`/${locale}/projects/${activeProject.slug}`}
                                 variant="secondary"
                                 icon={ArrowUpRight}
-                                className="self-start xl:shrink-0 xl:self-end">
+                                className="self-end">
                                 {inspectLabel}
                             </Button>
                         </div>

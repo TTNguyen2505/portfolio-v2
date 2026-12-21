@@ -20,10 +20,10 @@ import {
     useRef,
     useState,
     type KeyboardEvent as ReactKeyboardEvent,
-    type PointerEvent as ReactPointerEvent,
     type RefObject
 } from 'react'
 import type {LinkItem} from '@/components/composite/LinkList'
+import {SkewCurtain, useHoverCurtain} from '@/components/ui/HoverCurtain'
 import {SiteLink} from '@/components/ui/SiteLink'
 import {locales} from '@/i18n/config'
 
@@ -34,16 +34,14 @@ const SCROLL_DOWN_HIDE_DELTA = 12
 const SCROLL_UP_SHOW_DELTA = 8
 
 /**
- * Mirrors `--motion-ease-overshoot`, `--motion-ease-exit`, `--motion-ease-curtain`,
- * `--motion-nav-enter-duration`, `--motion-nav-exit-duration`, and
- * `--motion-curtain-duration` in `src/styles/tokens.css`.
+ * Mirrors `--motion-ease-overshoot`, `--motion-ease-exit`,
+ * `--motion-nav-enter-duration`, and `--motion-nav-exit-duration`
+ * in `src/styles/tokens.css`.
  */
 const EASE_OVERSHOOT = [0.34, 1.38, 0.64, 1] as const
 const EASE_EXIT = [0.36, 0, 0.66, -0.22] as const
-const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const
 const NAV_ENTER_DURATION_S = 0.36
 const NAV_EXIT_DURATION_S = 0.24
-const CURTAIN_DURATION_S = 0.52
 
 const THUMB_SLIDE_TRANSITION: Transition = {
     duration: NAV_ENTER_DURATION_S,
@@ -58,34 +56,6 @@ const NAV_ZOOM_IN_TRANSITION: Transition = {
 const NAV_ZOOM_OUT_TRANSITION: Transition = {
     duration: NAV_EXIT_DURATION_S,
     ease: EASE_EXIT
-}
-
-const CURTAIN_MAX_CTRL = 70
-
-/**
- * Generates a full-frame `100 × 100` SVG curtain path whose leading edge
- * morphs smoothly between a flat horizontal line (`bow = 0`) and an
- * upward-curving parabola (`bow = 1`).
- *
- * - `0 → 1` (hover in): fills upward from bottom (`y = 100`) to top (`y = 0`).
- * - `1 → 0` (hover out): recedes downward from top (`y = 0`) to bottom (`y = 100`).
- */
-function buildCurtainPath(progress: number): string {
-    if (progress <= 0) {
-        return 'M 0,100 L 100,100 L 100,100 L 0,100 Z'
-    }
-
-    const clamped = Math.min(1, progress)
-    const yEdge = 100 * (1 - clamped)
-    const bow = Math.sin(Math.PI * clamped)
-    const yControl = yEdge - CURTAIN_MAX_CTRL * bow
-    return `M 0,${yEdge} Q 50,${yControl} 100,${yEdge} L 100,100 L 0,100 Z`
-}
-
-function getCurtainTransition(from: number, to: number): Transition {
-    const distance = Math.abs(to - from)
-    const factor = Math.min(1, Math.max(0.25, distance))
-    return {duration: CURTAIN_DURATION_S * factor, ease: EASE_CURTAIN}
 }
 
 const INSTANT_TRANSITION: Transition = {duration: 0}
@@ -240,50 +210,11 @@ type HamburgerMenuButtonProps = {
     isOpen: boolean
     openLabel: string
     closeLabel: string
-    prefersReducedMotion: boolean
     onToggle: () => void
 }
 
-function HamburgerMenuButton({
-    buttonRef,
-    isOpen,
-    openLabel,
-    closeLabel,
-    prefersReducedMotion,
-    onToggle
-}: HamburgerMenuButtonProps) {
-    const [isHovered, setIsHovered] = useState(false)
-    const curtainProgress = useMotionValue(0)
-    const curtainPath = useTransform(curtainProgress, buildCurtainPath)
-    const curtainAnimationRef = useRef<AnimationPlaybackControlsWithThen | null>(null)
-
-    useEffect(() => () => curtainAnimationRef.current?.stop(), [])
-
-    function handlePointerEnter(event: ReactPointerEvent<HTMLButtonElement>) {
-        if (event.pointerType === 'touch') return
-        setIsHovered(true)
-        curtainAnimationRef.current?.stop()
-
-        if (prefersReducedMotion) {
-            curtainProgress.jump(1)
-            return
-        }
-
-        curtainAnimationRef.current = animate(curtainProgress, 1, getCurtainTransition(curtainProgress.get(), 1))
-    }
-
-    function handlePointerLeave(event: ReactPointerEvent<HTMLButtonElement>) {
-        if (event.pointerType === 'touch') return
-        setIsHovered(false)
-        curtainAnimationRef.current?.stop()
-
-        if (prefersReducedMotion) {
-            curtainProgress.jump(0)
-            return
-        }
-
-        curtainAnimationRef.current = animate(curtainProgress, 0, getCurtainTransition(curtainProgress.get(), 0))
-    }
+function HamburgerMenuButton({buttonRef, isOpen, openLabel, closeLabel, onToggle}: HamburgerMenuButtonProps) {
+    const curtain = useHoverCurtain()
 
     return (
         <button
@@ -293,20 +224,12 @@ function HamburgerMenuButton({
             aria-label={isOpen ? closeLabel : openLabel}
             aria-expanded={isOpen}
             aria-controls="nav-dropdown-menu"
+            data-hovered={curtain.isHovered ? 'true' : undefined}
             onClick={onToggle}
-            onPointerEnter={handlePointerEnter}
-            onPointerLeave={handlePointerLeave}
-            className={`group nav-menu-toggle relative inline-flex size-nav-control shrink-0 cursor-pointer items-center justify-center rounded-control bg-inverse transition-colors duration-(--motion-curtain-duration) ease-curtain active:bg-inverse-pressed motion-reduce:transition-none ${
-                isHovered ? 'text-on-accent' : 'text-on-inverse'
-            }`}>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-control">
-                <svg
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="none"
-                    className="size-full fill-accent group-active:fill-accent-pressed">
-                    <motion.path d={curtainPath} />
-                </svg>
-            </span>
+            onPointerEnter={curtain.handlePointerEnter}
+            onPointerLeave={curtain.handlePointerLeave}
+            className="group nav-menu-toggle relative inline-flex size-nav-control shrink-0 cursor-pointer items-center justify-center rounded-control bg-inverse text-on-inverse transition-colors duration-(--motion-curtain-duration) ease-curtain active:bg-inverse-pressed data-[hovered=true]:text-on-accent motion-reduce:transition-none">
+            <SkewCurtain scaleX={curtain.scaleX} originX={curtain.originX} radiusClass="rounded-control" />
             {isOpen ? (
                 <X aria-hidden="true" className="relative z-10 size-icon-nav" />
             ) : (
@@ -316,125 +239,32 @@ function HamburgerMenuButton({
     )
 }
 
-const MENU_CURTAIN_TRANSITION: Transition = {
-    duration: CURTAIN_DURATION_S,
-    ease: EASE_CURTAIN
-}
-
 type NavMenuLinkProps = {
     item: LinkItem
     isCurrent: boolean
     isAnchor: boolean
-    prefersReducedMotion: boolean
     onNavigate: (href: string) => void
 }
 
-function NavMenuLink({item, isCurrent, isAnchor, prefersReducedMotion, onNavigate}: NavMenuLinkProps) {
-    const [isHovered, setIsHovered] = useState(false)
-    const scaleX = useMotionValue(0)
-    const originX = useMotionValue(0)
-    const animationRef = useRef<AnimationPlaybackControlsWithThen | null>(null)
-    const isHoveredRef = useRef(false)
-
-    useEffect(() => () => animationRef.current?.stop(), [])
-
-    function handlePointerEnter(event: ReactPointerEvent<HTMLAnchorElement>) {
-        if (event.pointerType === 'touch') return
-        isHoveredRef.current = true
-        setIsHovered(true)
-        animationRef.current?.stop()
-
-        if (prefersReducedMotion) {
-            originX.jump(0)
-            scaleX.jump(1)
-            return
-        }
-
-        const current = scaleX.get()
-        if (originX.get() === 1 && current > 0.02) {
-            const finishExit = animate(scaleX, 0, {
-                duration: CURTAIN_DURATION_S * Math.max(0.15, current),
-                ease: EASE_CURTAIN
-            })
-            animationRef.current = finishExit
-            void finishExit.then(() => {
-                if (isHoveredRef.current && animationRef.current === finishExit) {
-                    originX.jump(0)
-                    animationRef.current = animate(scaleX, 1, MENU_CURTAIN_TRANSITION)
-                }
-            })
-            return
-        }
-
-        originX.jump(0)
-        animationRef.current = animate(scaleX, 1, {
-            duration: CURTAIN_DURATION_S * Math.max(0.2, 1 - current),
-            ease: EASE_CURTAIN
-        })
-    }
-
-    function handlePointerLeave(event: ReactPointerEvent<HTMLAnchorElement>) {
-        if (event.pointerType === 'touch') return
-        isHoveredRef.current = false
-        setIsHovered(false)
-        animationRef.current?.stop()
-
-        if (prefersReducedMotion) {
-            originX.jump(1)
-            scaleX.jump(0)
-            return
-        }
-
-        const current = scaleX.get()
-        if (current <= 0.02) {
-            scaleX.jump(0)
-            return
-        }
-
-        if (originX.get() === 0 && current < 0.98) {
-            const finishEnter = animate(scaleX, 1, {
-                duration: CURTAIN_DURATION_S * Math.max(0.15, 1 - current),
-                ease: EASE_CURTAIN
-            })
-            animationRef.current = finishEnter
-            void finishEnter.then(() => {
-                if (!isHoveredRef.current && animationRef.current === finishEnter) {
-                    originX.jump(1)
-                    animationRef.current = animate(scaleX, 0, MENU_CURTAIN_TRANSITION)
-                }
-            })
-            return
-        }
-
-        originX.jump(1)
-        animationRef.current = animate(scaleX, 0, {
-            duration: CURTAIN_DURATION_S * Math.max(0.2, current),
-            ease: EASE_CURTAIN
-        })
-    }
+function NavMenuLink({item, isCurrent, isAnchor, onNavigate}: NavMenuLinkProps) {
+    const curtain = useHoverCurtain()
 
     return (
         <li>
             <SiteLink
                 href={item.href}
                 aria-current={isCurrent ? (isAnchor ? 'location' : 'page') : undefined}
+                data-hovered={curtain.isHovered ? 'true' : undefined}
                 onClick={() => onNavigate(item.href)}
-                onPointerEnter={handlePointerEnter}
-                onPointerLeave={handlePointerLeave}
-                className={`group nav-dropdown-link relative flex w-full cursor-pointer items-center rounded-frame-inner px-4 py-2 text-label-compact no-underline transition-colors duration-(--motion-curtain-duration) ease-curtain motion-reduce:transition-none ${
-                    isHovered ? 'text-on-accent' : 'text-on-inverse-muted'
-                }`}>
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-frame-inner">
-                    <motion.span
-                        style={{scaleX, originX}}
-                        transformTemplate={(_, generated) =>
-                            generated === 'none' ? 'skewX(-24deg)' : `skewX(-24deg) ${generated}`
-                        }
-                        className="absolute -inset-x-4 inset-y-0 bg-accent will-change-transform group-active:bg-accent-pressed"
-                    />
-                </span>
+                onPointerEnter={curtain.handlePointerEnter}
+                onPointerLeave={curtain.handlePointerLeave}
+                className="group nav-dropdown-link relative flex w-full cursor-pointer items-center rounded-frame-inner px-4 py-2 text-label-compact text-on-inverse-muted no-underline transition-colors duration-(--motion-curtain-duration) ease-curtain data-[hovered=true]:text-on-accent motion-reduce:transition-none">
+                <SkewCurtain
+                    scaleX={curtain.scaleX}
+                    originX={curtain.originX}
+                    radiusClass="rounded-frame-inner"
+                    bleedClass="-inset-x-4"
+                />
                 <span className="relative z-10">{item.label}</span>
             </SiteLink>
         </li>
@@ -591,7 +421,6 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
                                 isOpen={isMenuOpen}
                                 openLabel={labels.openMenu}
                                 closeLabel={labels.closeMenu}
-                                prefersReducedMotion={prefersReducedMotion}
                                 onToggle={() => setIsMenuOpen((open) => !open)}
                             />
 
@@ -615,7 +444,6 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
                                                         item={item}
                                                         isCurrent={activeHref === item.href}
                                                         isAnchor={item.href.startsWith('#')}
-                                                        prefersReducedMotion={prefersReducedMotion}
                                                         onNavigate={handleNavigationClick}
                                                     />
                                                 )
