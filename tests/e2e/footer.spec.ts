@@ -49,7 +49,7 @@ test('keyboard navigation keeps Contact and Back to top on the current project',
     await expect(page).toHaveURL('/vi/projects/wordsprint#contact')
     await expect(footer).toBeInViewport()
     await expect(footer.getByRole('link', {name: 'Dự án'})).toHaveAttribute('href', '/vi/projects')
-    await expect(footer.getByRole('link', {name: 'Giới thiệu'})).toHaveAttribute('href', '/vi#about')
+    await expect(footer.getByRole('link', {name: 'Giới thiệu'})).toHaveAttribute('href', '/vi/about')
     await expect(footer.getByRole('link', {name: 'Email'})).toHaveAttribute('href', /^mailto:/)
     await expect(footer.getByRole('link', {name: 'GitHub'})).toHaveAttribute('href', /^https:\/\/github\.com\//)
 

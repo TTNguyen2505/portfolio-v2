@@ -91,8 +91,6 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     const navRef = useRef<HTMLElement>(null)
     const menuButtonRef = useRef<HTMLButtonElement>(null)
     const navigationItems = getNavigationItems(locale)
-    const projectsPath = `/${locale}/projects`
-    const isProjectsPage = pathname === projectsPath || pathname.startsWith(`${projectsPath}/`)
 
     useEffect(() => {
         const updateHash = () => setCurrentHash(window.location.hash)
@@ -138,10 +136,11 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     }
 
     function getAriaCurrent(item: NavigationItem) {
-        if (currentHash === '#contact' || currentHash === '#about') {
-            return currentHash === `#${item.id}` ? 'location' : undefined
+        if (currentHash === '#contact') {
+            return item.id === 'contact' ? 'location' : undefined
         }
-        return item.id === (isProjectsPage ? 'projects' : 'home') ? 'page' : undefined
+        const isProjectDetail = item.id === 'projects' && pathname.startsWith(`${item.href}/`)
+        return pathname === item.href || isProjectDetail ? 'page' : undefined
     }
 
     return (

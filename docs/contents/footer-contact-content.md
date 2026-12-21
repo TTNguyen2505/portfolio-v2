@@ -73,7 +73,7 @@ All visible copy, direct contact channels, navigation links, and copyright texts
     - **Link 4 — EN:** `Resume` | **VI:** `Hồ sơ CV`
 
 > Show Telegram and Resume links only after their destination URLs are configured in `src/content/profile.ts`.
-> Use the same destinations as the main menu. About links to the localized Home introduction at `#about` until it has a dedicated page.
+> Use the same destinations as the main menu. About links to `/en/about` or `/vi/about` in the current language.
 
 ---
 

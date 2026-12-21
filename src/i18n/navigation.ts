@@ -8,7 +8,7 @@ export function getNavigationItems(locale: string): NavigationItem[] {
     return [
         {id: 'home', href: home},
         {id: 'projects', href: `${home}/projects`},
-        {id: 'about', href: `${home}#about`},
+        {id: 'about', href: `${home}/about`},
         {id: 'contact', href: '#contact'}
     ]
 }

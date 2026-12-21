@@ -22,9 +22,12 @@ All visible copy, button labels, and image alt texts for the **About** page, ord
 - **Story Paragraph 2**
     - **EN:** Studying Information Technology at UTC2, I enjoy digging beneath abstractions to understand why a design decision works, then applying that clarity to build practical tools.
     - **VI:** Là sinh viên ngành Công nghệ thông tin tại UTC2, tôi luôn muốn tìm hiểu sâu bản chất đằng sau mỗi lớp trừu tượng để nắm rõ lý do một quyết định thiết kế phát huy hiệu quả, từ đó tạo ra những công cụ thực tế.
-- **Portrait Image Alt Text**
-    - **EN:** `Nathan Tran at his software engineering workspace`
-    - **VI:** `Trần Trọng Nguyên tại góc học tập và phát triển phần mềm`
+- **Signature**
+    - **EN:** `By Nathan Tran` · `(Trần Trọng Nguyên)`
+    - **VI:** `Bởi Trần Trọng Nguyên` · `(Nathan Tran)`
+- **Workspace Image Alt Text**
+    - **EN:** `A white desk with a laptop, a reading lamp and a shelf of books`
+    - **VI:** `Bàn làm việc màu trắng với máy tính xách tay, đèn đọc sách và kệ sách`
 
 ---
 
@@ -66,14 +69,15 @@ All visible copy, button labels, and image alt texts for the **About** page, ord
     - **EN:** `Roadmap`
     - **VI:** `Định hướng phát triển`
 - **Section Heading**
-    - **EN:** `My Plan`
-    - **VI:** `Lộ trình nghề nghiệp`
+    - **EN:** `My Plan.`
+    - **VI:** `Lộ trình nghề nghiệp.`
 - **Section Subtitle**
     - **EN:** `From computer science fundamentals to production engineering.`
     - **VI:** `Từ nền tảng khoa học máy tính đến kỹ thuật phát triển sản phẩm thực tế.`
 - **Context Note**
     - **EN:** As AI accelerates routine code generation, an engineer's real value lies in problem framing, system design, verification, and sound technical judgment.
     - **VI:** Khi AI đẩy nhanh tốc độ sinh mã lặp lại, giá trị cốt lõi của kỹ sư phần mềm nằm ở khả năng phân tích bài toán, thiết kế hệ thống, kiểm chứng và đưa ra quyết định kỹ thuật đúng đắn.
+- **Contact link** — Use the [primary action](#5-call-to-action) to reach `#contact` on this page.
 - **Milestone 1 — 2026 – 2027**
     - **Period:** `2026 – 2027`
     - **Title — EN:** `CS Fundamentals & Engineering Internship`

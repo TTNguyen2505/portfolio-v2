@@ -50,6 +50,37 @@
         "featuredInspect": "Inspect architecture & role",
         "featuredViewAll": "View all projects"
     },
+    "About": {
+        "headline": "Turning Complex Problems into Maintainable Software",
+        "motivation": "What draws me to Software Engineering is the craft of transforming ambiguous requirements into dependable systems—whether parsing raw binary image structures in C++ or designing responsive web and desktop interfaces.",
+        "education": "Studying Information Technology at UTC2, I enjoy digging beneath abstractions to understand why a design decision works, then applying that clarity to build practical tools.",
+        "byline": "By {name}",
+        "workspaceAlt": "A white desk with a laptop, a reading lamp and a shelf of books",
+        "contact": "Contact me",
+        "plan": {
+            "eyebrow": "Roadmap",
+            "heading": "My Plan.",
+            "subtitle": "From computer science fundamentals to production engineering.",
+            "context": "As AI accelerates routine code generation, an engineer's real value lies in problem framing, system design, verification, and sound technical judgment."
+        },
+        "workflow": {
+            "eyebrow": "Workflow & Collaboration",
+            "heading": "How I Work in a Team",
+            "intro": "Reliable software comes from clear communication among teammates. In group projects, I focus on removing integration friction early so everyone can build with confidence.",
+            "conventions": {
+                "heading": "Shared Conventions Early",
+                "description": "Establishing folder structures, naming rules, and Git workflows before writing feature code prevents merge conflicts later."
+            },
+            "boundaries": {
+                "heading": "Independent Module Boundaries",
+                "description": "Defining clean interfaces between components allows teammates to develop and test their parts in parallel without blocking one another."
+            },
+            "reviews": {
+                "heading": "Constructive Reviews & Documentation",
+                "description": "Keeping setup guides concise and reviewing pull requests around readability and edge cases helps the whole team improve together."
+            }
+        }
+    },
     "NotFound": {
         "title": "Page not found",
         "home": "Back to home"
