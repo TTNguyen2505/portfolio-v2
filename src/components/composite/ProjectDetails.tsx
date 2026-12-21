@@ -54,10 +54,11 @@ export function ProjectDetails(props: ProjectDetailsProps) {
     return (
         <>
             <ProjectPreview
+                src={project.thumbnailSrc}
                 alt={project.previewAlt[locale]}
-                label={project.previewLabel[locale]}
                 variant={variant}
-                trigger={textTrigger}
+                objectPosition={project.thumbnailPosition}
+                priority={!dialog}
             />
             <ul className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (

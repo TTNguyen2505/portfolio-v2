@@ -137,6 +137,7 @@ export default async function Home() {
                 subtitle={t('featuredSubtitle')}
                 inspectLabel={t('featuredInspect')}
                 viewAllLabel={t('featuredViewAll')}
+                dragLabel={t('galleryDrag')}
                 projects={getFeaturedProjects(projectLocale)}
             />
         </>
