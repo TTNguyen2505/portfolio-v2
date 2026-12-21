@@ -40,14 +40,14 @@ export async function SiteFooter() {
         <footer
             id="contact"
             aria-labelledby="footer-heading"
-            className="relative isolate grid-page scroll-mt-24 overflow-clip bg-panel wireframe-hatch py-8 md:py-12">
+            className="relative isolate page-section overflow-clip bg-panel wireframe-hatch">
             <svg
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-110 -translate-1/2 overflow-visible fill-raised/70 stroke-line md:size-170 lg:size-220">
                 <circle cx="50%" cy="50%" r="50%" strokeDasharray="4 8" />
             </svg>
 
-            <div className="col-text hero-frame flex flex-col gap-6 md:gap-8">
+            <div className="content-frame flex flex-col gap-content">
                 <section className="grid grid-cols-[1fr_auto] items-center gap-2 md:items-start md:gap-x-6">
                     <p className="meta-badge justify-self-start bg-canvas text-label-compact">
                         {navigation('contact')}
@@ -55,23 +55,23 @@ export async function SiteFooter() {
                     <Button href="#top" variant="secondary" icon={ArrowUp} className="md:row-span-2">
                         {t('backToTop')}
                     </Button>
-                    <div className="col-span-full grid max-w-2xl gap-2 md:col-span-1">
+                    <div className="col-span-full grid max-w-prose gap-2 md:col-span-1">
                         <h2 id="footer-heading" className="text-title-lg text-balance whitespace-pre-line uppercase">
                             {t('headline')}
                         </h2>
-                        <p className="text-body-sm text-pretty text-muted md:max-w-lg lg:max-w-2xl">
+                        <p className="text-body-sm text-pretty text-muted md:max-w-lg lg:max-w-prose">
                             {t('invitation')}
                         </p>
                     </div>
                 </section>
 
-                <div className="grid grid-cols-2 gap-6 py-2 font-mono text-label-compact uppercase md:grid-cols-[4fr_3fr_3fr] md:py-4 lg:grid-cols-3 lg:gap-8 lg:py-6">
+                <div className="grid grid-cols-2 gap-content py-2 font-mono text-label-compact uppercase md:grid-cols-[4fr_3fr_3fr] md:py-4 lg:grid-cols-3 lg:py-6">
                     <section className="col-span-full md:col-span-1" aria-labelledby="footer-identity">
                         <h3 id="footer-identity">{t('identity')}</h3>
                         <div className="mt-1 grid gap-1 text-muted md:mt-2">
                             <p>{t('role')}</p>
                             <p className="flex items-start gap-1">
-                                <CornerDownRight aria-hidden="true" size={14} className="shrink-0" />
+                                <CornerDownRight aria-hidden="true" className="size-icon-compact shrink-0" />
                                 {t('affiliation')}
                             </p>
                             <p>{t('location')}</p>
@@ -93,7 +93,7 @@ export async function SiteFooter() {
                         className="self-center text-headline-md text-ink md:text-headline-lg">
                         nathan tran
                     </Link>
-                    <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 rounded-xl bg-canvas px-4 py-2 font-mono text-label-compact text-muted uppercase md:flex md:flex-wrap md:gap-4 md:rounded-control md:px-6">
+                    <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 rounded-frame bg-canvas px-4 py-2 font-mono text-label-compact text-muted uppercase md:flex md:flex-wrap md:gap-4 md:rounded-control md:px-6">
                         <p className="text-ink">
                             <FooterCopyright template={t('copyright', {year: '__YEAR__'})} />
                         </p>

@@ -90,6 +90,18 @@ test('scrolling reveals the second paragraph and reduced motion shows both in re
     )
 })
 
+test('short and very tall viewports keep both story paragraphs in reading order', async ({page}) => {
+    await page.goto('/vi/about')
+    const paragraphs = page.locator('#engineering-story .story-copy > p')
+    for (const height of [639, 1201]) {
+        await page.setViewportSize({width: 768, height})
+        await expect(paragraphs.first()).toHaveCSS('opacity', '1')
+        await expect(paragraphs.last()).toHaveCSS('opacity', '1')
+        const [first, second] = await paragraphs.evaluateAll((nodes) => nodes.map((p) => p.getBoundingClientRect()))
+        expect(first.bottom).toBeLessThan(second.top)
+    }
+})
+
 test('switching languages keeps the reader at the three team principles', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
     await page.goto('/en/about#how-i-work')

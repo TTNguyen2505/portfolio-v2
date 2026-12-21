@@ -134,7 +134,7 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
 
     return (
         <header className="site-header sticky top-0 z-50 grid-page w-full bg-canvas/90 backdrop-blur-sm">
-            <div className="site-header-inner col-text hero-frame flex items-center justify-between gap-2 pt-4 pb-2 md:gap-4 md:pt-6 md:pb-4 lg:pb-8">
+            <div className="site-header-inner content-frame flex items-center justify-between gap-2 pt-4 pb-2 md:gap-4 md:pt-6 md:pb-4 lg:pb-8">
                 <LanguageSwitcher locale={locale} label={labels.language} />
 
                 <nav ref={navRef} aria-label={labels.navigation} className="site-navigation relative flex items-center">
@@ -147,7 +147,11 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
                         aria-controls="nav-dropdown-menu"
                         onClick={() => setIsMenuOpen((open) => !open)}
                         className="nav-menu-toggle inline-flex size-11 shrink-0 items-center justify-center rounded-control bg-panel text-ink state-colors hover:bg-raised lg:size-10">
-                        {isMenuOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+                        {isMenuOpen ? (
+                            <X aria-hidden="true" className="size-icon-control" />
+                        ) : (
+                            <Menu aria-hidden="true" className="size-icon-control" />
+                        )}
                     </button>
 
                     {isMenuOpen && (

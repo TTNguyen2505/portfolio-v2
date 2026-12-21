@@ -25,7 +25,7 @@ function ProjectThumbnailIllustration({projectId}: {projectId: string}) {
             <rect x="8" y="8" width="96" height="64" rx="5" stroke="currentColor" strokeWidth="1.5" />
             {projectId === 'wordsprint' ? (
                 <>
-                    <rect x="20" y="22" width="32" height="36" rx="4" fill="var(--bg-container)" />
+                    <rect x="20" y="22" width="32" height="36" rx="4" className="fill-panel" />
                     <rect x="60" y="22" width="32" height="36" rx="4" fill="currentColor" />
                 </>
             ) : projectId === 'personal-portfolio' ? (
@@ -72,7 +72,7 @@ function ProjectDialogPanel({
             animate={{opacity: 1, y: 0, scale: 1}}
             exit={{opacity: 0, y: 12, scale: 0.98}}
             transition={transition}
-            className="flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl bg-raised p-6 text-ink shadow-overlay sm:max-h-[calc(100dvh-3rem)] sm:max-w-2xl lg:max-w-3xl lg:gap-6 lg:p-8">
+            className="flex max-h-full w-full max-w-md flex-col gap-4 overflow-y-auto overscroll-contain rounded-frame bg-raised p-card text-ink shadow-overlay sm:max-w-2xl lg:max-w-3xl lg:gap-6 lg:p-8">
             <header className="flex items-start justify-between gap-2 sm:gap-4">
                 <div className="flex min-w-0 flex-col gap-1">
                     <p className="font-mono text-body-sm wrap-anywhere text-muted uppercase">
@@ -93,8 +93,8 @@ function ProjectDialogPanel({
                     type="button"
                     aria-label={labels.closeDetails}
                     onClick={onClose}
-                    className="action-secondary size-10 min-h-10 shrink-0 rounded-full p-0">
-                    <X aria-hidden="true" size={20} />
+                    className="action-secondary size-10 shrink-0 p-0">
+                    <X aria-hidden="true" className="size-icon-control" />
                 </button>
             </header>
 
@@ -135,16 +135,14 @@ export function ProjectsGallery({locale, labels}: ProjectsGalleryProps) {
     return (
         <>
             <section aria-label={labels.thumbnailGallery} className="col-text w-full">
-                <ul className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain py-1 md:gap-4">
+                <ul className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain py-1 md:gap-4 lg:grid lg:grid-cols-3">
                     {projects.map((project, index) => (
-                        <li
-                            key={project.id}
-                            className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%_-_2rem)/3)]">
+                        <li key={project.id} className="w-5/6 shrink-0 snap-start sm:w-[46%] lg:w-auto">
                             <button
                                 type="button"
                                 aria-label={`${labels.thumbnailAction}: ${project.title}`}
                                 onClick={() => openDetails(project)}
-                                className="group flex h-52 w-full flex-col items-center justify-center gap-4 rounded-card bg-panel wireframe-hatch p-4 text-ink state-colors hover:bg-raised md:h-80 md:gap-6 md:p-6 lg:h-[440px]">
+                                className="group flex h-52 w-full flex-col items-center justify-center gap-4 rounded-card bg-panel wireframe-hatch p-card-compact text-ink state-colors hover:bg-raised md:h-80 md:gap-6 md:p-card lg:h-110">
                                 <ProjectThumbnailIllustration projectId={project.id} />
                                 <span className="flex flex-col items-center gap-2 font-mono text-mono-sm text-muted uppercase">
                                     <span>{String(index + 1).padStart(2, '0')}</span>
@@ -156,7 +154,7 @@ export function ProjectsGallery({locale, labels}: ProjectsGalleryProps) {
                 </ul>
                 <p className="mt-4 flex items-center justify-end gap-2 text-right font-mono text-body-sm text-muted uppercase">
                     {labels.thumbnailHint}
-                    <ArrowRight aria-hidden="true" size={16} />
+                    <ArrowRight aria-hidden="true" className="size-icon-inline" />
                 </p>
             </section>
 
@@ -183,17 +181,17 @@ export function ProjectsGallery({locale, labels}: ProjectsGalleryProps) {
                             animate={{opacity: 1}}
                             exit={{opacity: 0}}
                             transition={transition}
-                            onClick={closeDetails}
-                            className="flex h-full w-full items-center justify-center overflow-y-auto bg-ink/40 p-4 sm:p-6">
-                            <div onClick={(event) => event.stopPropagation()}>
-                                <ProjectDialogPanel
-                                    project={selectedProject}
-                                    locale={locale}
-                                    labels={labels}
-                                    transition={transition}
-                                    onClose={closeDetails}
-                                />
-                            </div>
+                            onClick={(event) => {
+                                if (event.target === event.currentTarget) closeDetails()
+                            }}
+                            className="flex h-full w-full items-center justify-center bg-ink/40 p-gutter">
+                            <ProjectDialogPanel
+                                project={selectedProject}
+                                locale={locale}
+                                labels={labels}
+                                transition={transition}
+                                onClose={closeDetails}
+                            />
                         </motion.div>
                     )}
                 </AnimatePresence>

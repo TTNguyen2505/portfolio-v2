@@ -1,5 +1,40 @@
 import {expect, test, type Locator} from '@playwright/test'
 
+test('section spacing, reading width and nested frames follow the shared tokens', async ({page}) => {
+    await page.goto('/vi')
+    const intro = page.locator('.hero-intro-copy')
+    const foundations = page.locator('#foundations')
+    const featured = page.locator('#featured-projects')
+    const card = page.locator('.hero-university-card')
+    const preview = featured.locator('article > [role="img"]')
+
+    for (const width of [390, 768, 1920]) {
+        await page.setViewportSize({width, height: 900})
+        const wide = width >= 768
+        await expect(intro).toHaveCSS('max-width', wide ? '840px' : '672px')
+        await expect(foundations).toHaveCSS('padding-bottom', wide ? '48px' : '32px')
+        await expect(featured).toHaveCSS('padding-top', wide ? '48px' : '32px')
+        await expect(card).toHaveCSS('padding', '16px')
+        await expect(preview).toHaveCSS('border-radius', '16px')
+    }
+
+    await page.addStyleTag({
+        content: `
+        :root {
+            --layout-prose-max: 36rem;
+            --section-gap-y: 80px;
+            --card-padding-compact: 20px;
+            --frame-inset: 4px;
+        }
+    `
+    })
+    await expect(intro).toHaveCSS('max-width', '576px')
+    await expect(foundations).toHaveCSS('padding-bottom', '40px')
+    await expect(featured).toHaveCSS('padding-top', '40px')
+    await expect(card).toHaveCSS('padding', '20px')
+    await expect(preview).toHaveCSS('border-radius', '20px')
+})
+
 async function actionStyle(action: Locator) {
     return action.evaluate((element) => {
         const style = getComputedStyle(element)

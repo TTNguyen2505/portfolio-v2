@@ -112,8 +112,8 @@ export function HeroShowcaseGallery({
     }
 
     return (
-        <section aria-label={galleryLabel} className="hero-gallery-section col-text hero-frame">
-            <div className="hero-gallery-showcase relative flex w-full flex-col rounded-xl bg-panel md:h-120 lg:h-130">
+        <section aria-label={galleryLabel} className="hero-gallery-section content-frame">
+            <div className="hero-gallery-showcase relative flex w-full flex-col rounded-frame bg-panel md:h-120 lg:h-130">
                 <div
                     tabIndex={0}
                     role="region"
@@ -124,7 +124,7 @@ export function HeroShowcaseGallery({
                     onPointerUp={finishDrag}
                     onPointerCancel={finishDrag}
                     onKeyDown={handleKeyDown}
-                    className="hero-gallery-viewport relative h-60 w-full cursor-grab touch-pan-y overflow-hidden rounded-t-xl select-none active:cursor-grabbing md:h-full md:rounded-xl">
+                    className="hero-gallery-viewport relative h-60 w-full cursor-grab touch-pan-y overflow-hidden rounded-t-frame select-none active:cursor-grabbing md:h-full md:rounded-frame">
                     <div
                         className={`hero-gallery-track flex h-full w-full ${
                             isDragging
@@ -180,10 +180,10 @@ export function HeroShowcaseGallery({
                     </div>
                 </div>
 
-                <div className="hero-gallery-overlays flex flex-col gap-2 px-4 pt-4 pb-6 md:contents">
-                    <article className="hero-university-card rounded-card bg-raised p-4 md:absolute md:top-6 md:left-6 md:max-w-55 md:shadow-overlay lg:max-w-60">
+                <div className="hero-gallery-overlays flex flex-col gap-2 px-card-compact pt-card-compact pb-card md:contents">
+                    <article className="hero-university-card rounded-card bg-raised p-card-compact md:absolute md:top-6 md:left-6 md:max-w-55 md:shadow-overlay lg:max-w-60">
                         <header className="mb-1">
-                            <h2 className="hero-university-title text-title-lg text-ink md:text-body-lg md:leading-(--leading-title) md:font-(--weight-heading)">
+                            <h2 className="hero-university-title text-title-lg text-ink md:text-body-lg md:leading-(--leading-title) md:font-heading">
                                 {universityTitle}
                             </h2>
                         </header>
@@ -192,7 +192,7 @@ export function HeroShowcaseGallery({
                         </p>
                     </article>
 
-                    <article className="hero-quote-card rounded-card bg-raised p-4 md:absolute md:right-6 md:bottom-20 md:max-w-65 md:shadow-overlay lg:bottom-8 lg:max-w-70">
+                    <article className="hero-quote-card rounded-card bg-raised p-card-compact md:absolute md:right-6 md:bottom-20 md:max-w-65 md:shadow-overlay lg:bottom-8 lg:max-w-70">
                         <header className="mb-1">
                             <h2 className="hero-quote-label text-label-md text-ink">{quoteLabel}</h2>
                         </header>
@@ -203,13 +203,13 @@ export function HeroShowcaseGallery({
                 </div>
 
                 <div className="hero-contact-dock-wrap relative z-10 flex justify-center md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2">
-                    <div className="hero-contact-dock inline-flex flex-wrap justify-center gap-4 rounded-t-xl bg-canvas px-6 py-2 md:bg-raised md:shadow-overlay">
+                    <div className="hero-contact-dock inline-flex flex-wrap justify-center gap-4 rounded-t-frame bg-canvas px-6 py-2 md:bg-raised md:shadow-overlay">
                         {[
                             {href: emailHref, label: emailLabel, icon: Mail},
                             {href: githubHref, label: githubLabel, icon: CodeXml}
                         ].map(({href, label, icon: Icon}) => (
                             <SiteLink key={href} href={href} className="action-base min-h-10 text-ink hover:bg-panel">
-                                <Icon aria-hidden="true" size={20} />
+                                <Icon aria-hidden="true" className="size-icon-control" />
                                 <span>{label}</span>
                             </SiteLink>
                         ))}

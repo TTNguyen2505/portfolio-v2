@@ -45,6 +45,10 @@
     --space-12: calc(var(--seed-space-unit) * 12);
     --space-16: calc(var(--seed-space-unit) * 16);
     --space-24: calc(var(--seed-space-unit) * 24);
+    --icon-14: 0.875rem;
+    --icon-16: 1rem;
+    --icon-20: 1.25rem;
+    --icon-24: 1.5rem;
     --shape-sm: calc(var(--seed-radius-base) * 0.5);
     --shape-default: var(--seed-radius-base);
     --shape-md: calc(var(--seed-radius-base) * 1.5);
@@ -111,9 +115,14 @@
     --tracking-mono-sm: 0.5px;
 
     --layout-text-max: 1440px;
+    --layout-frame-max: 26rem;
     --layout-gutter: var(--space-4);
     --layout-prose-max: 42rem;
+    --layout-anchor-offset: calc(var(--space-16) + var(--space-4));
     --section-gap-y: var(--space-16);
+    --section-inset-y: calc(var(--section-gap-y) / 2);
+    --section-content-gap: var(--space-6);
+    --card-padding-compact: var(--space-4);
     --card-padding: var(--space-6);
     --card-radius: var(--shape-lg);
     --badge-radius: var(--shape-sm);
@@ -121,6 +130,11 @@
     --frame-inset: var(--space-2);
     --control-radius: var(--shape-pill);
     --panel-radius: var(--shape-arch);
+    --icon-compact: var(--icon-14);
+    --icon-inline: var(--icon-16);
+    --icon-control: var(--icon-20);
+    --icon-large: var(--icon-24);
+    --action-icon-frame: var(--icon-20);
     --elevation-overlay: var(--shadow-layer-near), var(--shadow-layer-far);
 
     --motion-state-duration: var(--time-6);
@@ -145,8 +159,19 @@ html[lang='vi'] {
         --seed-type-base: 1.25rem;
         --seed-type-ratio: 1.414;
         --layout-gutter: var(--space-6);
+        --layout-frame-max: 53rem;
         --layout-prose-max: 52.5rem;
+        --layout-anchor-offset: var(--space-24);
         --section-gap-y: var(--space-24);
+        --section-content-gap: var(--space-8);
+        --action-icon-frame: var(--icon-24);
+    }
+}
+
+@media (width >= 64rem) {
+    :root {
+        --layout-frame-max: 69rem;
+        --layout-anchor-offset: calc(var(--space-24) + var(--space-4));
     }
 }
 

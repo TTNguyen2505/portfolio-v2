@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import styles from './AboutStory.module.css'
 
 type AboutStoryContent = {
     eyebrow: string
@@ -22,7 +21,7 @@ function WorkspacePhoto({alt}: {alt: string}) {
                 <circle cx="280" cy="280" r="250" strokeDasharray="2 10" vectorEffect="non-scaling-stroke" />
                 <circle cx="280" cy="280" r="190" strokeDasharray="2 12" vectorEffect="non-scaling-stroke" />
             </svg>
-            <figure className="relative h-55 w-full max-w-xl -rotate-1 overflow-hidden rounded-xl bg-panel md:h-75 md:-rotate-2 lg:h-95">
+            <figure className="relative h-55 w-full max-w-xl -rotate-1 overflow-hidden rounded-frame bg-panel md:h-75 md:-rotate-2 lg:h-95">
                 <Image
                     src="/Image/hero-workspace.jpeg"
                     alt={alt}
@@ -37,25 +36,19 @@ function WorkspacePhoto({alt}: {alt: string}) {
 
 export function AboutStory({content}: {content: AboutStoryContent}) {
     return (
-        <section
-            id="engineering-story"
-            aria-labelledby="about-heading"
-            className="grid-page overflow-x-clip py-6 md:py-8 lg:py-12">
-            <div className="col-text hero-frame flex flex-col gap-6 md:gap-8">
+        <section id="engineering-story" aria-labelledby="about-heading" className="page-section overflow-x-clip">
+            <div className="content-frame flex flex-col gap-content">
                 <header className="flex max-w-5xl flex-col items-start gap-2 md:gap-4">
                     <p className="meta-badge bg-panel text-label-compact md:py-2">{content.eyebrow}</p>
-                    <h1
-                        id="about-heading"
-                        className="text-headline-lg leading-compact text-balance wrap-anywhere min-[22rem]:max-md:text-display-lg">
+                    <h1 id="about-heading" className="about-heading leading-compact wrap-anywhere">
                         {content.headline}
                     </h1>
                 </header>
 
-                <div className={styles.track}>
-                    <div className={`${styles.scene} grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-8`}>
-                        <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-5">
-                            <div
-                                className={`${styles.story} grid gap-4 text-body-sm text-pretty text-muted lg:text-body-md`}>
+                <div className="story-track">
+                    <div className="story-scene grid grid-cols-1 items-center gap-content md:grid-cols-12">
+                        <div className="flex flex-col gap-content md:col-span-6 lg:col-span-5">
+                            <div className="story-copy grid section-copy gap-4">
                                 <p>{content.motivation}</p>
                                 <p>{content.education}</p>
                             </div>
@@ -73,7 +66,7 @@ export function AboutStory({content}: {content: AboutStoryContent}) {
                                     <svg
                                         aria-hidden="true"
                                         viewBox="0 0 24 24"
-                                        className="size-4 shrink-0 fill-none stroke-muted lg:size-5">
+                                        className="size-icon-inline shrink-0 fill-none stroke-muted lg:size-icon-control">
                                         <path
                                             d="M18 18C12 17 8 13 7 6M7 6L4 10M7 6L11 9"
                                             strokeWidth="1.5"

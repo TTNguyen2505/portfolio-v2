@@ -14,19 +14,17 @@ type AboutCallToActionProps = {
 
 export function AboutCallToAction({locale, heading, prompt, contactLabel, projectsLabel}: AboutCallToActionProps) {
     return (
-        <section id="connect" aria-labelledby="connect-heading" className="grid-page scroll-mt-24 py-8 lg:py-12">
-            <div className="col-text hero-frame flex flex-col gap-8">
+        <section id="connect" aria-labelledby="connect-heading" className="page-section">
+            <div className="content-frame flex flex-col gap-content">
                 <header className="grid grid-cols-[auto_1fr] items-end gap-4 md:grid-cols-12 lg:gap-x-6">
                     <span
                         aria-hidden="true"
                         className="inline-flex size-8 shrink-0 items-center justify-center rounded-control bg-panel text-ink md:col-span-2 md:row-span-2 md:mb-1 md:size-12 md:justify-self-start">
-                        <ArrowDownRight size={16} className="md:size-5 lg:size-6" />
+                        <ArrowDownRight className="size-icon-inline md:size-icon-control lg:size-icon-large" />
                     </span>
 
                     <div className="flex items-center justify-end gap-2 md:col-span-10 md:gap-4 lg:gap-6">
-                        <h2
-                            id="connect-heading"
-                            className="text-right text-headline-lg text-balance min-[22rem]:max-md:text-display-lg">
+                        <h2 id="connect-heading" className="text-right about-heading">
                             {heading}
                         </h2>
                         <div className="size-12 shrink-0 overflow-hidden rounded-control bg-panel md:size-16 lg:size-20">
@@ -41,7 +39,7 @@ export function AboutCallToAction({locale, heading, prompt, contactLabel, projec
                         </div>
                     </div>
 
-                    <p className="col-span-full justify-self-end text-right text-body-sm text-pretty text-muted md:col-span-10 md:col-start-3 md:max-w-2xl lg:text-body-md">
+                    <p className="col-span-full section-copy justify-self-end text-right md:col-span-10 md:col-start-3">
                         {prompt}
                     </p>
                 </header>
@@ -52,7 +50,7 @@ export function AboutCallToAction({locale, heading, prompt, contactLabel, projec
                         href="#contact"
                         className="relative z-10 ml-2 action-primary size-28 shrink-0 flex-col gap-1 p-4 text-center text-balance md:ml-6 md:size-36 lg:ml-12 lg:size-40">
                         <span>{contactLabel}</span>
-                        <ArrowRight aria-hidden="true" size={16} className="shrink-0 lg:size-5" />
+                        <ArrowRight aria-hidden="true" className="size-icon-inline shrink-0 lg:size-icon-control" />
                     </SiteLink>
                 </div>
 

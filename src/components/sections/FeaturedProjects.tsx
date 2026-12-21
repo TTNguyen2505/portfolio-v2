@@ -31,7 +31,7 @@ function ProjectSideCard({
         <button
             type="button"
             onClick={onSelect}
-            className={`absolute z-10 flex h-60 w-28 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-ink state-colors hover:bg-raised md:h-75 md:w-40 md:p-card lg:h-85 lg:w-64 ${position}`}>
+            className={`absolute z-10 flex h-60 w-28 flex-col justify-between rounded-frame bg-panel wireframe-hatch p-frame-inset text-ink state-colors hover:bg-raised md:h-75 md:w-40 md:p-card lg:h-85 lg:w-64 ${position}`}>
             <span className="hidden font-mono text-body-sm text-muted uppercase md:inline">{project.platform}</span>
             <span className="text-label-compact">{project.title}</span>
         </button>
@@ -58,8 +58,8 @@ export function FeaturedProjects({
         <section
             id="featured-projects"
             aria-labelledby="featured-projects-heading"
-            className="grid-page w-full scroll-mt-24 overflow-x-hidden py-section">
-            <div className="relative col-text flex flex-col items-center gap-8 md:gap-12">
+            className="page-section overflow-x-hidden">
+            <div className="relative col-text flex flex-col items-center gap-section-inset">
                 <header className="relative z-10 flex w-full flex-col items-center gap-4 text-center">
                     <p className="meta-badge bg-raised">{eyebrow}</p>
                     <h2 id="featured-projects-heading" className="w-full max-w-5xl text-headline-lg text-balance">
@@ -71,7 +71,7 @@ export function FeaturedProjects({
                     </h2>
                     <div className="flex flex-col items-center gap-1 text-center">
                         <p className="max-w-prose text-body-md text-pretty text-muted md:max-w-md">{subtitle}</p>
-                        <svg aria-hidden="true" className="h-6 w-6 text-muted" viewBox="0 0 24 24" fill="none">
+                        <svg aria-hidden="true" className="size-icon-large text-muted" viewBox="0 0 24 24" fill="none">
                             <path
                                 d="M14 4C9 6 7 11 8 18M8 18L5 14M8 18L12 15"
                                 stroke="currentColor"
@@ -95,14 +95,14 @@ export function FeaturedProjects({
 
                     <article
                         key={activeProject.slug}
-                        className="relative z-20 flex w-66 shrink-0 flex-col gap-2 inset-frame bg-line md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl">
+                        className="relative z-20 flex w-66 shrink-0 flex-col gap-frame-inset inset-frame bg-line md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl">
                         <ProjectPreview
                             alt={activeProject.previewAlt}
                             label={activeProject.previewLabel}
                             variant="featured"
                         />
 
-                        <div className="flex flex-col justify-between gap-2 rounded-(--inner-radius) bg-panel p-2 md:gap-4 md:p-card xl:flex-row xl:items-end xl:gap-6">
+                        <div className="flex flex-col justify-between gap-2 rounded-frame-inner bg-panel p-frame-inset md:gap-4 md:p-card xl:flex-row xl:items-end xl:gap-6">
                             <div className="max-w-xl min-w-0">
                                 <p className="font-mono text-mono-sm text-muted uppercase">
                                     {activeProject.tags.join(' · ')}

@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
         <main className="w-full flex-1">
             <ProjectsHeader title={t('eyebrow')} count={projects.length} subtitle={t('heading')} intro={t('intro')} />
 
-            <div className="grid-page w-full py-section">
+            <div className="grid-page w-full py-section-inset">
                 <ProjectsGallery
                     locale={locale as Locale}
                     labels={{

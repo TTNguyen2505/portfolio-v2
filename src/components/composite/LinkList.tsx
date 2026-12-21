@@ -3,7 +3,7 @@ import {SiteLink} from '@/components/ui/SiteLink'
 const styles = {
     menu: {
         list: 'nav-dropdown-list flex flex-col gap-1',
-        link: 'nav-dropdown-link flex w-full items-center rounded-(--inner-radius) px-4 py-2 text-label-compact text-muted no-underline state-colors hover:bg-panel hover:text-ink aria-[current]:text-ink'
+        link: 'nav-dropdown-link flex w-full items-center rounded-frame-inner px-4 py-2 text-label-compact text-muted no-underline state-colors hover:bg-panel hover:text-ink aria-[current]:text-ink'
     },
     footer: {
         list: 'mt-1 grid gap-x-4 gap-y-1 md:mt-2 md:grid-cols-2 lg:gap-x-6',
