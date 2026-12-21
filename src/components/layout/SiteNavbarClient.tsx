@@ -26,6 +26,7 @@ import type {LinkItem} from '@/components/composite/LinkList'
 import {SkewCurtain, useHoverCurtain} from '@/components/ui/HoverCurtain'
 import {SiteLink} from '@/components/ui/SiteLink'
 import {locales} from '@/i18n/config'
+import {scrollToTarget} from '@/lib/lenis'
 
 const languageTabs = [...locales].sort()
 
@@ -155,7 +156,7 @@ function LanguageSwitcher({
             ? pathname.slice(localizedPathPrefix.length)
             : pathname
         const nextPath = `/${nextLocale}${unlocalizedPath}`
-        const destination = `${nextPath}${window.location.search}${window.location.hash}`
+        const destination = `${nextPath}${window.location.search}`
 
         router.push(destination)
     }
@@ -242,31 +243,54 @@ function HamburgerMenuButton({buttonRef, isOpen, openLabel, closeLabel, onToggle
 type NavMenuLinkProps = {
     item: LinkItem
     isCurrent: boolean
-    isAnchor: boolean
-    onNavigate: (href: string) => void
+    onNavigate: () => void
 }
 
-function NavMenuLink({item, isCurrent, isAnchor, onNavigate}: NavMenuLinkProps) {
+function NavMenuLink({item, isCurrent, onNavigate}: NavMenuLinkProps) {
     const curtain = useHoverCurtain()
+    const linkClassName =
+        'group nav-dropdown-link relative flex w-full cursor-pointer items-center rounded-frame-inner px-4 py-2 text-label-compact text-on-inverse-muted no-underline transition-colors duration-(--motion-curtain-duration) ease-curtain data-[hovered=true]:text-on-accent motion-reduce:transition-none'
 
     return (
         <li>
-            <SiteLink
-                href={item.href}
-                aria-current={isCurrent ? (isAnchor ? 'location' : 'page') : undefined}
-                data-hovered={curtain.isHovered ? 'true' : undefined}
-                onClick={() => onNavigate(item.href)}
-                onPointerEnter={curtain.handlePointerEnter}
-                onPointerLeave={curtain.handlePointerLeave}
-                className="group nav-dropdown-link relative flex w-full cursor-pointer items-center rounded-frame-inner px-4 py-2 text-label-compact text-on-inverse-muted no-underline transition-colors duration-(--motion-curtain-duration) ease-curtain data-[hovered=true]:text-on-accent motion-reduce:transition-none">
-                <SkewCurtain
-                    scaleX={curtain.scaleX}
-                    originX={curtain.originX}
-                    radiusClass="rounded-frame-inner"
-                    bleedClass="-inset-x-4"
-                />
-                <span className="relative z-10">{item.label}</span>
-            </SiteLink>
+            {item.href ? (
+                <SiteLink
+                    href={item.href}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    data-hovered={curtain.isHovered ? 'true' : undefined}
+                    onClick={onNavigate}
+                    onPointerEnter={curtain.handlePointerEnter}
+                    onPointerLeave={curtain.handlePointerLeave}
+                    className={linkClassName}>
+                    <SkewCurtain
+                        scaleX={curtain.scaleX}
+                        originX={curtain.originX}
+                        radiusClass="rounded-frame-inner"
+                        bleedClass="-inset-x-4"
+                    />
+                    <span className="relative z-10">{item.label}</span>
+                </SiteLink>
+            ) : (
+                <button
+                    type="button"
+                    data-scroll-target={item.scrollTarget}
+                    data-hovered={curtain.isHovered ? 'true' : undefined}
+                    onClick={() => {
+                        onNavigate()
+                        if (item.scrollTarget) scrollToTarget(item.scrollTarget)
+                    }}
+                    onPointerEnter={curtain.handlePointerEnter}
+                    onPointerLeave={curtain.handlePointerLeave}
+                    className={linkClassName}>
+                    <SkewCurtain
+                        scaleX={curtain.scaleX}
+                        originX={curtain.originX}
+                        radiusClass="rounded-frame-inner"
+                        bleedClass="-inset-x-4"
+                    />
+                    <span className="relative z-10">{item.label}</span>
+                </button>
+            )}
         </li>
     )
 }
@@ -279,7 +303,6 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
     const [lastPathname, setLastPathname] = useState(pathname)
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [isControlsVisible, setIsControlsVisible] = useState(true)
-    const [currentHash, setCurrentHash] = useState('')
 
     const navRef = useRef<HTMLElement>(null)
     const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -294,7 +317,9 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
     }
 
     const currentPage = items.find(
-        ({href}) => pathname === href || (href !== `/${locale}` && pathname.startsWith(`${href}/`))
+        (item) =>
+            item.href !== undefined &&
+            (pathname === item.href || (item.href !== `/${locale}` && pathname.startsWith(`${item.href}/`)))
     )
 
     useLayoutEffect(() => {
@@ -338,18 +363,6 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
     })
 
     useEffect(() => {
-        const updateHash = () => setCurrentHash(window.location.hash)
-        updateHash()
-        window.addEventListener('hashchange', updateHash)
-        window.addEventListener('popstate', updateHash)
-
-        return () => {
-            window.removeEventListener('hashchange', updateHash)
-            window.removeEventListener('popstate', updateHash)
-        }
-    }, [pathname])
-
-    useEffect(() => {
         if (!isMenuOpen) return
 
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -375,8 +388,7 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
         }
     }, [isMenuOpen])
 
-    function handleNavigationClick(href: string) {
-        setCurrentHash(href.startsWith('#') ? href : '')
+    function handleNavigationClick() {
         setIsMenuOpen(false)
     }
 
@@ -435,19 +447,16 @@ export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps)
                                         transition={enterTransition}
                                         className="nav-dropdown-menu absolute top-full right-0 z-30 mt-2 w-52 origin-top-right inset-frame bg-inverse text-on-inverse [--frame-radius:var(--card-radius)] md:w-56">
                                         <ul className="nav-dropdown-list flex flex-col gap-1">
-                                            {items.map((item) => {
-                                                const activeHref =
-                                                    currentHash === '#contact' ? currentHash : currentPage?.href
-                                                return (
-                                                    <NavMenuLink
-                                                        key={item.href}
-                                                        item={item}
-                                                        isCurrent={activeHref === item.href}
-                                                        isAnchor={item.href.startsWith('#')}
-                                                        onNavigate={handleNavigationClick}
-                                                    />
-                                                )
-                                            })}
+                                            {items.map((item) => (
+                                                <NavMenuLink
+                                                    key={item.href ?? item.scrollTarget}
+                                                    item={item}
+                                                    isCurrent={
+                                                        item.href !== undefined && currentPage?.href === item.href
+                                                    }
+                                                    onNavigate={handleNavigationClick}
+                                                />
+                                            ))}
                                         </ul>
                                     </motion.div>
                                 )}

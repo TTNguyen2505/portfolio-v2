@@ -12,7 +12,7 @@ export function ProjectsHeader({title, count, subtitle, intro}: ProjectsHeaderPr
         <section
             id="projects-header"
             aria-labelledby="projects-heading"
-            className="grid-page w-full scroll-mt-anchor pt-4 pb-section-inset md:pt-6">
+            className="grid-page w-full pt-4 pb-section-inset md:pt-6">
             <div className="content-frame flex min-h-[calc(100svh-var(--layout-anchor-offset))] flex-col items-center justify-between gap-content">
                 <div aria-hidden="true" className="h-4 shrink-0 md:h-6" />
 

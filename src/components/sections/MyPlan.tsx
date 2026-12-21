@@ -27,7 +27,7 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
                         <p className="text-title-compact text-balance text-muted lg:text-body-lg">{subtitle}</p>
                     </div>
                     <p className="text-body-sm text-pretty text-muted">{context}</p>
-                    <Button href="#contact" icon={ArrowRight} className="mt-1">
+                    <Button scrollTarget="contact" icon={ArrowRight} className="mt-1">
                         {contactLabel}
                     </Button>
                 </header>

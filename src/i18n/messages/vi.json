@@ -11,6 +11,9 @@
         "closeMenu": "Đóng menu",
         "navigation": "Điều hướng chính"
     },
+    "Splash": {
+        "message": "Chào mừng đến với portfolio của tôi"
+    },
     "Home": {
         "language": "Chuyển đổi ngôn ngữ",
         "name": "Trần Trọng Nguyên",

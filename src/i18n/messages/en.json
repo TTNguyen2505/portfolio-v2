@@ -11,6 +11,9 @@
         "closeMenu": "Close menu",
         "navigation": "Primary navigation"
     },
+    "Splash": {
+        "message": "Welcome to my portfolio"
+    },
     "Home": {
         "language": "Switch language",
         "name": "Nathan Tran",
