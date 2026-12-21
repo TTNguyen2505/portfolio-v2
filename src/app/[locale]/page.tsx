@@ -28,7 +28,7 @@ export default async function Home() {
                         <span className="hero-eyebrow-text-desktop hidden md:inline">{t('eyebrow')}</span>
                     </div>
 
-                    <h1 className="hero-display-headline enter-heading max-w-180 py-2 text-headline-md leading-compact text-balance text-ink md:text-headline-lg">
+                    <h1 className="hero-display-headline enter-heading max-w-5xl py-2 text-headline-md leading-compact text-balance text-ink md:text-headline-lg">
                         {t('greeting')}
                     </h1>
 
@@ -36,7 +36,7 @@ export default async function Home() {
                         {t('description')}
                     </p>
 
-                    <div className="hero-action-group flex flex-wrap items-center justify-center gap-2 pt-1 md:gap-4 md:pt-4 lg:gap-2 lg:pt-2">
+                    <div className="hero-action-group flex flex-wrap items-center justify-center gap-2 pt-4 md:gap-4 md:pt-8 lg:gap-2 lg:pt-12">
                         <Button scrollTarget="foundations" icon={ArrowDown} className="hero-primary-cta">
                             {t('ctaPrimary')}
                         </Button>

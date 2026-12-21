@@ -20,10 +20,10 @@ Values flow from Seed to Primitive to Semantic. Keep formulas easy to trace in D
 
 ## Build the initial token set
 
-1. **Identify the roles.** Start with the first screen and list the roles it needs across five groups (color, typography, spacing and radius, motion, and layout). Use `--layout-text-max` for the [maximum text width](../DESIGN.md#spatial-guardrails-shape-and-depth) of `1440px`. Keep image widths independent so each section can use the space it needs.
+1. **Identify the roles.** Start with the first screen and list the roles it needs across five groups (color, typography, spacing and radius, motion, and layout). Use `--layout-text-max` for the [maximum text width](../DESIGN.md#spatial-guardrails-shape-and-depth) of `1680px`. Keep image widths independent so each section can use the space it needs.
 2. **Build the underlying scales.** Choose the relevant group in the [seed-to-primitive formulas](seed-to-primitive.md). Use the worked examples to calculate values and check them at narrow, intermediate, and wide viewports before assigning roles.
 3. **Name tokens by purpose.** Map surface/text pairs, secondary text, borders, font families, size and line height, card padding, section spacing, and motion. Give text on a CTA and text on a selected item distinct roles. Choose names that work across pages.
-4. **Define one light palette.** Set `color-scheme: light` and the color roles on `:root`. Let sections choose a surface by role. Keep locale overrides such as heading line height at `html[lang="vi"]` independent of color.
+4. **Define one light palette.** Set `color-scheme: light` and the color roles on `:root`. Let sections choose a surface by role. Keep typography line heights unified across both English and Vietnamese so switching languages never shifts vertical rhythm.
 5. **Test a real component.** Inspect the same card on the canvas and inside a panel. Select it, move keyboard focus, switch languages, and change the system appearance. The colors should stay tied to their roles. Expose the roles needed in JSX through the [Tailwind workflow](tailwind-v4.md).
 
 The example traces card padding from the base unit to its semantic role. The multiplier `6` identifies a step on the spacing scale.

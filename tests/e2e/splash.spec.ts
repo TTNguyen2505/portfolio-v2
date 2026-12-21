@@ -2,7 +2,7 @@ import {expect, test} from '@playwright/test'
 
 for (const [locale, expectedMessage, expectedLeading] of [
     ['vi', 'Chào mừng đến với portfolio của tôi', 1.6],
-    ['en', 'Welcome to my portfolio', 1.2]
+    ['en', 'Welcome to my portfolio', 1.6]
 ] as const) {
     test(`/${locale} renders the dark splash screen, locks scroll, animates out, and unlocks scroll`, async ({
         page

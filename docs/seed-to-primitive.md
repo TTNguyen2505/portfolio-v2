@@ -22,7 +22,7 @@ Calculate each step as `base × ratioⁿ`. Below 48rem, use `1rem` as step 0 and
     --size-step-2: calc(var(--size-step-1) * var(--seed-type-ratio));
     --size-step-3: calc(var(--size-step-2) * var(--seed-type-ratio));
     --type-headline-md: var(--size-step-3);
-    --leading-headline-md: 1.2;
+    --leading-headline-md: 1.6;
 }
 
 @media (width >= 48rem) {
@@ -42,11 +42,11 @@ Calculate each step as `base × ratioⁿ`. Below 48rem, use `1rem` as step 0 and
 | 4    | 39.06       | 79.95                   |
 | 5    | 48.83       | 113.05                  |
 
-Values in the table are rounded for display; CSS calculates from the exact ratios. For Vietnamese headings, use the unitless locale override and test “Ấ”, “Ử”, and “ự” on both lines.
+Values in the table are rounded for display; CSS calculates from the exact ratios. Both English and Vietnamese share the same unitless heading line heights (`1.6`, or `1.4` for compact hero display titles), tested with “Ấ”, “Ử”, and “ự” on both lines.
 
 ## 2. Spacing and grids — change column counts at breakpoints
 
-Calculate spacing as `unit × k`. With a unit of 0.25rem, the multipliers 1, 2, 4, 6, 8, 12, 16, and 24 reproduce the full project scale. Choose a larger step for gaps between sections. A geometric scale such as `unit × rⁿ` or a Fibonacci sequence produces different steps and is suitable when exploring a new layout rhythm.
+Calculate spacing as `unit × k`. With a unit of 0.25rem, the multipliers 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, and 40 reproduce the full project scale. Choose a larger step for gaps between sections. A geometric scale such as `unit × rⁿ` or a Fibonacci sequence produces different steps and is suitable when exploring a new layout rhythm.
 
 ```css
 :root {
