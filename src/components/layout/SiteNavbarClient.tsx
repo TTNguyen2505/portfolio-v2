@@ -25,8 +25,11 @@ import {
 import type {LinkItem} from '@/components/composite/LinkList'
 import {SkewCurtain, useHoverCurtain} from '@/components/ui/HoverCurtain'
 import {SiteLink} from '@/components/ui/SiteLink'
+import {useMagnetic} from '@/components/ui/useMagnetic'
 import {locales} from '@/i18n/config'
 import {scrollToTarget} from '@/lib/lenis'
+
+const MotionSiteLink = motion.create(SiteLink)
 
 const languageTabs = [...locales].sort()
 
@@ -86,6 +89,42 @@ type SiteNavbarClientProps = {
     locale: string
     items: LinkItem[]
     labels: NavigationLabels
+}
+
+function LanguageTabButton({
+    code,
+    isSelected,
+    buttonRef,
+    onSelect,
+    onKeyDown
+}: {
+    code: string
+    isSelected: boolean
+    buttonRef: (element: HTMLButtonElement | null) => void
+    onSelect: () => void
+    onKeyDown: (event: ReactKeyboardEvent<HTMLButtonElement>) => void
+}) {
+    const magnetic = useMagnetic({outerX: 0, outerY: 0, innerX: 5, innerY: 3})
+
+    return (
+        <button
+            ref={buttonRef}
+            id={`language-tab-${code}`}
+            type="button"
+            role="tab"
+            lang={code}
+            aria-selected={isSelected}
+            tabIndex={isSelected ? 0 : -1}
+            onClick={onSelect}
+            onKeyDown={onKeyDown}
+            onPointerMove={magnetic.handlePointerMove}
+            onPointerLeave={magnetic.handlePointerLeave}
+            className="language-switcher-tab relative z-10 inline-flex h-full min-w-14 cursor-pointer items-center justify-center rounded-control px-4 text-label-lg text-on-inverse-muted state-colors hover:text-on-inverse active:text-on-inverse aria-selected:cursor-default aria-selected:text-on-selection md:min-w-18 md:px-6">
+            <motion.span style={magnetic.innerStyle} className="inline-block will-change-transform">
+                {code.toUpperCase()}
+            </motion.span>
+        </button>
+    )
 }
 
 function LanguageSwitcher({
@@ -180,28 +219,18 @@ function LanguageSwitcher({
                 style={{x: thumbTranslateX}}
                 className="language-switcher-thumb pointer-events-none absolute inset-y-1 left-1 z-0 w-[calc(50%-0.25rem)] rounded-control bg-selection state-colors"
             />
-            {languageTabs.map((code, index) => {
-                const isSelected = locale === code
-
-                return (
-                    <button
-                        key={code}
-                        ref={(element) => {
-                            tabRefs.current[index] = element
-                        }}
-                        id={`language-tab-${code}`}
-                        type="button"
-                        role="tab"
-                        lang={code}
-                        aria-selected={isSelected}
-                        tabIndex={isSelected ? 0 : -1}
-                        onClick={() => switchLanguage(code)}
-                        onKeyDown={(event) => handleTabKeyDown(event, index)}
-                        className="language-switcher-tab relative z-10 inline-flex h-full min-w-14 cursor-pointer items-center justify-center rounded-control px-4 text-label-lg text-on-inverse-muted state-colors hover:text-on-inverse active:text-on-inverse aria-selected:cursor-default aria-selected:text-on-selection md:min-w-18 md:px-6">
-                        {code.toUpperCase()}
-                    </button>
-                )
-            })}
+            {languageTabs.map((code, index) => (
+                <LanguageTabButton
+                    key={code}
+                    code={code}
+                    isSelected={locale === code}
+                    buttonRef={(element) => {
+                        tabRefs.current[index] = element
+                    }}
+                    onSelect={() => switchLanguage(code)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                />
+            ))}
         </div>
     )
 }
@@ -216,27 +245,37 @@ type HamburgerMenuButtonProps = {
 
 function HamburgerMenuButton({buttonRef, isOpen, openLabel, closeLabel, onToggle}: HamburgerMenuButtonProps) {
     const curtain = useHoverCurtain()
+    const magnetic = useMagnetic({outerX: 6, outerY: 6, innerX: 4, innerY: 4})
 
     return (
-        <button
+        <motion.button
             ref={buttonRef}
             id="nav-menu-toggle"
             type="button"
             aria-label={isOpen ? closeLabel : openLabel}
             aria-expanded={isOpen}
             aria-controls="nav-dropdown-menu"
+            style={magnetic.outerStyle}
             data-hovered={curtain.isHovered ? 'true' : undefined}
             onClick={onToggle}
             onPointerEnter={curtain.handlePointerEnter}
-            onPointerLeave={curtain.handlePointerLeave}
+            onPointerMove={magnetic.handlePointerMove}
+            onPointerLeave={(event) => {
+                curtain.handlePointerLeave(event)
+                magnetic.handlePointerLeave(event)
+            }}
             className="group nav-menu-toggle relative inline-flex size-nav-control shrink-0 cursor-pointer items-center justify-center rounded-control bg-inverse text-on-inverse transition-colors duration-(--motion-curtain-duration) ease-curtain active:bg-inverse-pressed data-[hovered=true]:text-on-accent motion-reduce:transition-none">
             <SkewCurtain scaleX={curtain.scaleX} originX={curtain.originX} radiusClass="rounded-control" />
-            {isOpen ? (
-                <X aria-hidden="true" className="relative z-10 size-icon-nav" />
-            ) : (
-                <Menu aria-hidden="true" className="relative z-10 size-icon-nav" />
-            )}
-        </button>
+            <motion.span
+                style={magnetic.innerStyle}
+                className="relative z-10 grid place-items-center will-change-transform">
+                {isOpen ? (
+                    <X aria-hidden="true" className="size-icon-nav" />
+                ) : (
+                    <Menu aria-hidden="true" className="size-icon-nav" />
+                )}
+            </motion.span>
+        </motion.button>
     )
 }
 
@@ -248,19 +287,25 @@ type NavMenuLinkProps = {
 
 function NavMenuLink({item, isCurrent, onNavigate}: NavMenuLinkProps) {
     const curtain = useHoverCurtain()
+    const magnetic = useMagnetic({outerX: 5, outerY: 2, innerX: 5, innerY: 2})
     const linkClassName =
         'group nav-dropdown-link relative flex w-full cursor-pointer items-center rounded-frame-inner px-4 py-2 text-label-compact text-on-inverse-muted no-underline transition-colors duration-(--motion-curtain-duration) ease-curtain data-[hovered=true]:text-on-accent motion-reduce:transition-none'
 
     return (
         <li>
             {item.href ? (
-                <SiteLink
+                <MotionSiteLink
                     href={item.href}
                     aria-current={isCurrent ? 'page' : undefined}
+                    style={magnetic.outerStyle}
                     data-hovered={curtain.isHovered ? 'true' : undefined}
                     onClick={onNavigate}
                     onPointerEnter={curtain.handlePointerEnter}
-                    onPointerLeave={curtain.handlePointerLeave}
+                    onPointerMove={magnetic.handlePointerMove}
+                    onPointerLeave={(event) => {
+                        curtain.handlePointerLeave(event)
+                        magnetic.handlePointerLeave(event)
+                    }}
                     className={linkClassName}>
                     <SkewCurtain
                         scaleX={curtain.scaleX}
@@ -268,19 +313,28 @@ function NavMenuLink({item, isCurrent, onNavigate}: NavMenuLinkProps) {
                         radiusClass="rounded-frame-inner"
                         bleedClass="-inset-x-4"
                     />
-                    <span className="relative z-10">{item.label}</span>
-                </SiteLink>
+                    <motion.span
+                        style={magnetic.innerStyle}
+                        className="relative z-10 inline-block will-change-transform">
+                        {item.label}
+                    </motion.span>
+                </MotionSiteLink>
             ) : (
-                <button
+                <motion.button
                     type="button"
                     data-scroll-target={item.scrollTarget}
+                    style={magnetic.outerStyle}
                     data-hovered={curtain.isHovered ? 'true' : undefined}
                     onClick={() => {
                         onNavigate()
                         if (item.scrollTarget) scrollToTarget(item.scrollTarget)
                     }}
                     onPointerEnter={curtain.handlePointerEnter}
-                    onPointerLeave={curtain.handlePointerLeave}
+                    onPointerMove={magnetic.handlePointerMove}
+                    onPointerLeave={(event) => {
+                        curtain.handlePointerLeave(event)
+                        magnetic.handlePointerLeave(event)
+                    }}
                     className={linkClassName}>
                     <SkewCurtain
                         scaleX={curtain.scaleX}
@@ -288,8 +342,12 @@ function NavMenuLink({item, isCurrent, onNavigate}: NavMenuLinkProps) {
                         radiusClass="rounded-frame-inner"
                         bleedClass="-inset-x-4"
                     />
-                    <span className="relative z-10">{item.label}</span>
-                </button>
+                    <motion.span
+                        style={magnetic.innerStyle}
+                        className="relative z-10 inline-block will-change-transform">
+                        {item.label}
+                    </motion.span>
+                </motion.button>
             )}
         </li>
     )

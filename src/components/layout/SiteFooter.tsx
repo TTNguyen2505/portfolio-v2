@@ -1,9 +1,10 @@
 import {ArrowUp, CornerDownRight} from 'lucide-react'
-import Link from 'next/link'
 import {getLocale, getTranslations} from 'next-intl/server'
 import {LinkList, type LinkItem} from '@/components/composite/LinkList'
 import {Button} from '@/components/ui/Button'
+import {Eyebrow} from '@/components/ui/Eyebrow'
 import {FooterCopyright} from '@/components/ui/FooterCopyright'
+import {FooterLink} from '@/components/ui/FooterLink'
 import {LocalTime} from '@/components/ui/LocalTime'
 import {RollText} from '@/components/ui/RollText'
 import {profile} from '@/content/profile'
@@ -18,7 +19,7 @@ type FooterDirectoryProps = {
 function FooterDirectory({id, heading, items}: FooterDirectoryProps) {
     return (
         <nav aria-labelledby={id}>
-            <RollText as="h3" id={id}>
+            <RollText as="h3" id={id} className="font-mono text-mono-sm text-muted uppercase md:text-label-lg">
                 {heading}
             </RollText>
             <LinkList variant="footer" items={items} />
@@ -40,52 +41,47 @@ export async function SiteFooter() {
     ]
 
     return (
-        <footer
-            id="contact"
-            aria-labelledby="footer-heading"
-            className="relative isolate page-section overflow-clip bg-panel wireframe-hatch">
-            <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-110 -translate-1/2 overflow-visible fill-raised/70 stroke-line md:size-170 lg:size-220">
-                <circle cx="50%" cy="50%" r="50%" strokeDasharray="4 8" />
-            </svg>
-
-            <div className="content-frame flex flex-col gap-content">
-                <section className="grid grid-cols-[1fr_auto] items-center gap-2 md:items-start md:gap-x-6">
-                    <RollText as="p" className="meta-badge justify-self-start bg-canvas text-label-compact">
-                        {navigation('contact')}
-                    </RollText>
+        <footer id="contact" aria-labelledby="footer-heading" className="page-section overflow-clip bg-panel">
+            <div className="col-text mx-auto flex w-full flex-col gap-content">
+                <section className="grid grid-cols-[1fr_auto] items-center gap-4 md:items-start md:gap-x-8">
+                    <Eyebrow className="justify-self-start">{navigation('contact')}</Eyebrow>
                     <Button scrollTarget="top" variant="secondary" icon={ArrowUp} className="md:row-span-2">
                         {t('backToTop')}
                     </Button>
-                    <div className="col-span-full grid max-w-prose gap-2 md:col-span-1">
+                    <div className="col-span-full grid max-w-5xl gap-2 md:col-span-1 md:gap-4">
                         <RollText
                             as="h2"
                             id="footer-heading"
                             delay={60}
-                            className="text-title-lg text-balance uppercase">
+                            className="text-headline-md text-balance uppercase lg:text-headline-lg">
                             {t('headline')}
                         </RollText>
                         <RollText
                             as="p"
                             delay={140}
-                            className="text-body-sm text-pretty text-muted md:max-w-lg lg:max-w-prose">
+                            className="max-w-prose text-body-md text-pretty text-muted md:text-body-lg">
                             {t('invitation')}
                         </RollText>
                     </div>
                 </section>
 
-                <div className="grid grid-cols-2 gap-content py-2 font-mono text-label-compact uppercase md:grid-cols-[4fr_3fr_3fr] md:py-4 lg:grid-cols-3 lg:py-6">
+                <div className="grid grid-cols-2 gap-content py-4 font-mono uppercase md:grid-cols-[4fr_3fr_3fr] md:py-6 lg:grid-cols-3 lg:py-8">
                     <section className="col-span-full md:col-span-1" aria-labelledby="footer-identity">
-                        <RollText as="h3" id="footer-identity">
+                        <RollText
+                            as="h3"
+                            id="footer-identity"
+                            className="font-mono text-mono-sm text-muted uppercase md:text-label-lg">
                             {t('identity')}
                         </RollText>
-                        <div className="mt-1 grid gap-1 text-muted md:mt-2">
+                        <div className="mt-2 grid gap-2 text-body-md text-ink md:mt-4 md:text-body-lg">
                             <RollText as="p" delay={40}>
                                 {t('role')}
                             </RollText>
-                            <p className="flex items-start gap-1">
-                                <CornerDownRight aria-hidden="true" className="size-icon-compact shrink-0" />
+                            <p className="flex items-start gap-2">
+                                <CornerDownRight
+                                    aria-hidden="true"
+                                    className="mt-1 size-icon-inline shrink-0 md:size-icon-control"
+                                />
                                 <RollText delay={80}>{t('affiliation')}</RollText>
                             </p>
                             <RollText as="p" delay={120}>
@@ -102,14 +98,15 @@ export async function SiteFooter() {
                     <FooterDirectory id="footer-profiles" heading={t('profiles')} items={profileLinks} />
                 </div>
 
-                <div className="flex flex-col gap-4 pt-2 md:gap-6 md:pt-4">
-                    <Link
+                <div className="flex flex-col gap-6 pt-4 md:gap-8 md:pt-6">
+                    <FooterLink
                         href={`/${locale}`}
                         aria-label={`nathan tran - ${navigation('home')}`}
-                        className="self-center text-headline-md text-ink md:text-headline-lg">
-                        <RollText>nathan tran</RollText>
-                    </Link>
-                    <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 rounded-frame bg-canvas px-4 py-2 font-mono text-label-compact text-muted uppercase md:flex md:flex-wrap md:gap-4 md:rounded-control md:px-6">
+                        underlineThicknessClass="h-1"
+                        className="self-center text-headline-lg leading-compact text-ink md:text-display-lg">
+                        nathan tran
+                    </FooterLink>
+                    <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 rounded-frame bg-canvas px-4 py-2 font-mono text-label-md text-muted uppercase md:flex md:flex-wrap md:gap-6 md:rounded-control md:px-8 md:py-4 md:text-label-lg">
                         <p className="text-ink">
                             <FooterCopyright template={t('copyright', {year: '__YEAR__'})} />
                         </p>

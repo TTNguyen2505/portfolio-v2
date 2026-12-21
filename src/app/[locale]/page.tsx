@@ -5,6 +5,7 @@ import {HeroShowcaseGallery} from '@/components/sections/HeroShowcaseGallery'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
 import {FeaturedProjects} from '@/components/sections/FeaturedProjects'
 import {Button} from '@/components/ui/Button'
+import {Eyebrow} from '@/components/ui/Eyebrow'
 import {RollText} from '@/components/ui/RollText'
 import {profile} from '@/content/profile'
 import {getFeaturedProjects, type Locale} from '@/content/projects'
@@ -24,14 +25,13 @@ export default async function Home() {
                 <section
                     id="about"
                     className="hero-intro-section content-frame flex flex-col items-center gap-4 text-center md:gap-2 lg:gap-1">
-                    <div className="hero-eyebrow-badge meta-badge bg-panel px-2 text-label-compact text-balance md:px-4 md:py-2 lg:py-1">
-                        <RollText trigger="ready" delay={40} className="hero-eyebrow-text-mobile md:hidden">
-                            {t('eyebrowShort')}
-                        </RollText>
-                        <RollText trigger="ready" delay={40} className="hero-eyebrow-text-desktop hidden md:inline">
-                            {t('eyebrow')}
-                        </RollText>
-                    </div>
+                    <Eyebrow
+                        trigger="ready"
+                        delay={40}
+                        compactChildren={t('eyebrowShort')}
+                        className="hero-eyebrow-badge">
+                        {t('eyebrow')}
+                    </Eyebrow>
 
                     <RollText
                         as="h1"

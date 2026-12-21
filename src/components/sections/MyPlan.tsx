@@ -1,5 +1,6 @@
 import {ArrowRight} from 'lucide-react'
 import {Button} from '@/components/ui/Button'
+import {Eyebrow} from '@/components/ui/Eyebrow'
 import {MilestoneIllustration} from '@/components/ui/MilestoneIllustration'
 import {RollText} from '@/components/ui/RollText'
 import type {Locale} from '@/content/projects'
@@ -20,9 +21,7 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
         <section id="my-plan" aria-labelledby="my-plan-heading" className="page-section">
             <div className="content-frame grid items-start gap-content md:grid-cols-12">
                 <header className="flex flex-col items-start gap-2 md:top-anchor md:col-span-5 md:gap-4 lg:col-span-4 md:[@media(min-height:44rem)]:sticky">
-                    <RollText as="p" className="meta-badge bg-panel text-label-compact">
-                        {eyebrow}
-                    </RollText>
+                    <Eyebrow>{eyebrow}</Eyebrow>
                     <div className="grid gap-1">
                         <RollText
                             as="h2"

@@ -18,6 +18,7 @@ import Image from 'next/image'
 import {useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent} from 'react'
 import {ProjectPreview} from '@/components/composite/ProjectPreview'
 import {Button} from '@/components/ui/Button'
+import {Eyebrow} from '@/components/ui/Eyebrow'
 import {RollText} from '@/components/ui/RollText'
 import type {FeaturedProject, Locale} from '@/content/projects'
 
@@ -251,9 +252,7 @@ export function FeaturedProjects({
             className="page-section overflow-x-hidden">
             <div className="relative col-text flex flex-col items-center gap-section-inset">
                 <header className="relative z-10 flex w-full flex-col items-center gap-4 text-center">
-                    <RollText as="p" className="meta-badge bg-raised">
-                        {eyebrow}
-                    </RollText>
+                    <Eyebrow>{eyebrow}</Eyebrow>
                     <h2 id="featured-projects-heading" className="w-full max-w-5xl text-headline-lg text-balance">
                         <RollText delay={60} className="md:hidden">
                             {heading}
@@ -267,7 +266,7 @@ export function FeaturedProjects({
                         <RollText
                             as="p"
                             delay={140}
-                            className="max-w-prose text-body-md text-pretty text-muted md:max-w-md">
+                            className="max-w-prose font-hand text-annotation text-pretty text-muted md:max-w-md">
                             {subtitle}
                         </RollText>
                         <svg aria-hidden="true" className="size-icon-large text-muted" viewBox="0 0 24 24" fill="none">
@@ -311,7 +310,7 @@ export function FeaturedProjects({
                         onDragStart={handleDragStart}
                         onDrag={handleDrag}
                         onDragEnd={handleDragEnd}
-                        className={`relative z-20 flex w-66 shrink-0 touch-pan-y flex-col gap-frame-inset inset-frame bg-line will-change-transform select-none md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl ${
+                        className={`relative z-20 flex w-66 shrink-0 touch-pan-y flex-col gap-frame-inset inset-frame bg-selection text-on-selection will-change-transform select-none md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl ${
                             isCursorVisible ? 'cursor-none' : 'cursor-grab active:cursor-grabbing'
                         }`}>
                         <ProjectPreview
@@ -323,13 +322,16 @@ export function FeaturedProjects({
 
                         <div key={activeProject.slug} className="flex flex-col gap-2 p-frame-inset md:gap-4 md:p-card">
                             <div className="max-w-xl min-w-0">
-                                <RollText as="p" className="font-mono text-mono-sm text-ink uppercase">
+                                <RollText as="p" className="font-mono text-mono-sm text-on-selection uppercase">
                                     {activeProject.tags.join(' · ')}
                                 </RollText>
                                 <RollText as="h3" delay={60} className="mt-2 text-title-lg">
                                     {activeProject.title}
                                 </RollText>
-                                <RollText as="p" delay={120} className="mt-2 text-body-md text-pretty text-ink">
+                                <RollText
+                                    as="p"
+                                    delay={120}
+                                    className="mt-2 text-body-md text-pretty text-on-selection">
                                     {activeProject.summary}
                                 </RollText>
                             </div>

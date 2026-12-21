@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import {Eyebrow} from '@/components/ui/Eyebrow'
 import {RollText} from '@/components/ui/RollText'
 
 type AboutStoryContent = {
@@ -40,13 +41,9 @@ export function AboutStory({content}: {content: AboutStoryContent}) {
         <section id="engineering-story" aria-labelledby="about-heading" className="page-section overflow-x-clip">
             <div className="content-frame flex flex-col gap-content">
                 <header className="flex max-w-5xl flex-col items-start gap-2 md:gap-4">
-                    <RollText
-                        as="p"
-                        trigger="ready"
-                        delay={40}
-                        className="meta-badge bg-panel text-label-compact md:py-2">
+                    <Eyebrow trigger="ready" delay={40}>
                         {content.eyebrow}
-                    </RollText>
+                    </Eyebrow>
                     <RollText
                         as="h1"
                         id="about-heading"
