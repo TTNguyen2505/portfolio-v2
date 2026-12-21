@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" stroke="#1f1e1c" stroke-opacity=".06"/>
+    </pattern>
+    <path id="spark" d="M0-28Q2-2 23 0 2 2 0 28-2 2-23 0-2-2 0-28"/>
+  </defs>
+  <path fill="#eaeaea" d="M0 0h1200v600H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v600H0z"/>
+  <circle cx="605" cy="390" r="258" fill="#d8d6d2"/>
+  <g stroke="#797774" stroke-width="2">
+    <circle cx="605" cy="390" r="290" stroke-dasharray="5 9" opacity=".65"/>
+    <ellipse cx="605" cy="360" rx="567" ry="122" transform="rotate(-17 605 360)"/>
+    <circle cx="191" cy="399" r="8" fill="#a1ff61" stroke="#1f1e1c"/>
+    <circle cx="1001" cy="147" r="8" fill="#a1ff61" stroke="#1f1e1c"/>
+  </g>
+  <g>
+    <use href="#spark" transform="translate(380 192) rotate(-8) scale(1.2)" fill="#a1ff61"/>
+    <use href="#spark" transform="translate(419 155) scale(.55)" fill="#1f1e1c"/>
+    <use href="#spark" transform="translate(822 307) rotate(12)" fill="#a1ff61" stroke="#1f1e1c" stroke-width="2"/>
+    <use href="#spark" transform="translate(867 278) scale(.55)" fill="#a1ff61"/>
+  </g>
+  <g transform="translate(-12 34)" stroke="#1f1e1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hoodie and hood -->
+    <path fill="#a1ff61" d="M365 615q-1-120 83-163-20-24 1-59 18-28 88-25l113 12q87 0 99 46 82 34 98 189Z"/>
+    <path fill="#a1ff61" d="M450 444q12-29 72-38l96 85q23-57 86-82l-39-35-150 1q-67-2-65 69Z"/>
+    <path fill="#ffffff" d="M540 330v66q5 24 78 58l39-46-15-78Z"/>
+    <path fill="#1f1e1c" d="M540 343v39q30 35 108 27l-5-44Z"/>
+    <path d="M448 452q55 1 96 47m-89 42-19 71m175-126q-34-61-105-80m114 68q11-42 69-65"/>
+    <path stroke="#f4f4f4" d="M540 465q-9 21 2 65m121-89-9 54"/>
+    <!-- Hair and face -->
+    <path fill="#1f1e1c" d="M524 375q-51 3-64-52-38-21-15-64-18-40 24-65-2-43 55-45 76-58 157-7 38-1 38 30 39 36-9 81l-150 96Z"/>
+    <path fill="#ffffff" d="M694 195q18 36 13 82l11 27-12 10q-1 63-41 78c-39 15-91-5-121-43-37 10-64-59-14-62l13-57Z"/>
+    <path fill="#1f1e1c" d="M708 201q-37 24-86 4 5 13 18 21-43 7-79-16 16 35-22 78l-30-20 19-81 124-22Z"/>
+    <path d="M606 251q14-10 31-4m50-7 15 1m-71 101q20 20 42-1m-4-58 10 25-11 4"/>
+    <g fill="#1f1e1c" stroke="none">
+      <ellipse cx="634" cy="287" rx="5" ry="10"/>
+      <ellipse cx="694" cy="281" rx="5" ry="10"/>
+    </g>
+    <g stroke-width="4">
+      <path d="m546 274 49 10m66-7q6-6 14-2"/>
+      <rect x="595" y="263" width="66" height="49" rx="17" transform="rotate(-5 628 287)"/>
+      <rect x="675" y="256" width="47" height="47" rx="15" transform="rotate(-5 699 280)"/>
+      <path stroke="#605e5b" d="m594 322-4 9m15-10-4 9m15-10-4 9"/>
+    </g>
+    <!-- Headphones -->
+    <path fill="#a1ff61" d="M487 284c-14-130 90-193 187-153-101-70-230 6-210 153Z"/>
+    <rect x="471" y="260" width="77" height="107" rx="34" fill="#1f1e1c" transform="rotate(-10 510 314)"/>
+    <rect x="460" y="264" width="66" height="102" rx="30" fill="#a1ff61" transform="rotate(-10 493 315)"/>
+    <path stroke="#f4f4f4" stroke-width="4" d="M479 310q-1-17 11-20m-6 43 2 6"/>
+    <path stroke="#f4f4f4" stroke-width="3" d="M540 166q15-14 35-12m118 8 6 8"/>
+    <!-- Laptop -->
+    <path fill="#1f1e1c" d="m524 612 34-172q2-14 18-14h306q17 0 13 17l-34 169Z"/>
+    <path stroke="#a1ff61" stroke-width="7" d="m653 454-15 11 11 11m63-22 11 11-15 11m-17-31-19 40"/>
+  </g>
+  <use href="#spark" transform="translate(806 192) scale(1.5)" fill="#ffffff" stroke="#1f1e1c" stroke-width="3"/>
+</svg>

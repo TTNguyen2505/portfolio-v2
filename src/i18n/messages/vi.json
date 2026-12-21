@@ -25,6 +25,7 @@
         "ctaPrimary": "Khám phá",
         "ctaSecondary": "Xem CV",
         "galleryLabel": "Khung trưng bày ảnh giới thiệu",
+        "galleryDrag": "Kéo",
         "galleryPreviousSlide": "Ảnh trước",
         "galleryNextSlide": "Ảnh tiếp theo",
         "gallerySlideLabel": "Hiển thị ảnh {index}",

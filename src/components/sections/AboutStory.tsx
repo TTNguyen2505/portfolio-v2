@@ -23,7 +23,7 @@ function WorkspacePhoto({alt}: {alt: string}) {
             </svg>
             <figure className="relative h-55 w-full max-w-xl -rotate-1 overflow-hidden rounded-frame bg-panel md:h-75 md:-rotate-2 lg:h-95">
                 <Image
-                    src="/Image/hero-workspace.jpeg"
+                    src="/Image/hero-workspace.webp"
                     alt={alt}
                     fill
                     sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 50vw, (min-width: 28rem) 26rem, 100vw"
