@@ -4,8 +4,9 @@ import {getLocale, getTranslations} from 'next-intl/server'
 import {HeroShowcaseGallery} from '@/components/sections/HeroShowcaseGallery'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
 import {FeaturedProjects} from '@/components/sections/FeaturedProjects'
+import {Button} from '@/components/ui/Button'
 import {profile} from '@/content/profile'
-import {projects, type Locale} from '@/content/projects'
+import {getFeaturedProjects, type Locale} from '@/content/projects'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('Home')
@@ -14,8 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
     const [locale, t] = await Promise.all([getLocale(), getTranslations('Home')])
-    const resumeHref = profile.social.resume ?? '#cv'
-    const isExternalResume = resumeHref.startsWith('http')
+    const projectLocale = locale as Locale
 
     return (
         <>
@@ -37,26 +37,16 @@ export default async function Home() {
                     </p>
 
                     <div className="hero-action-group flex flex-wrap items-center justify-center gap-2 pt-1 md:gap-4 md:pt-4 lg:gap-2 lg:pt-2">
-                        <a href="#foundations" className="hero-primary-cta action-primary hero-action">
-                            <span>{t('ctaPrimary')}</span>
-                            <span
-                                aria-hidden="true"
-                                className="hero-cta-icon-circle inline-flex size-5 shrink-0 items-center justify-center rounded-control bg-raised text-ink md:size-6">
-                                <ArrowDown size={14} className="md:size-4" />
-                            </span>
-                        </a>
-
-                        <a
-                            href={resumeHref}
-                            {...(isExternalResume ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
-                            className="hero-secondary-cta action-base hero-action bg-panel text-ink hover:bg-raised active:bg-raised">
-                            <span>{t('ctaSecondary')}</span>
-                            <span
-                                aria-hidden="true"
-                                className="hero-cta-icon-circle inline-flex size-5 shrink-0 items-center justify-center rounded-control bg-raised text-ink md:size-6">
-                                <ArrowUpRight size={14} className="md:size-4" />
-                            </span>
-                        </a>
+                        <Button href="#foundations" icon={ArrowDown} className="hero-primary-cta">
+                            {t('ctaPrimary')}
+                        </Button>
+                        <Button
+                            href={profile.social.resume}
+                            variant="secondary"
+                            icon={ArrowUpRight}
+                            className="hero-secondary-cta">
+                            {t('ctaSecondary')}
+                        </Button>
                     </div>
                 </section>
 
@@ -108,13 +98,13 @@ export default async function Home() {
                 }}
             />
             <FeaturedProjects
-                locale={locale as Locale}
+                locale={projectLocale}
                 eyebrow={t('featuredEyebrow')}
                 heading={t('featuredHeading')}
                 subtitle={t('featuredSubtitle')}
                 inspectLabel={t('featuredInspect')}
                 viewAllLabel={t('featuredViewAll')}
-                projects={projects}
+                projects={getFeaturedProjects(projectLocale)}
             />
         </>
     )

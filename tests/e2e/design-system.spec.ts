@@ -1,6 +1,56 @@
-import {expect, test} from '@playwright/test'
+import {expect, test, type Locator} from '@playwright/test'
+
+async function actionStyle(action: Locator) {
+    return action.evaluate((element) => {
+        const style = getComputedStyle(element)
+        const icon = element.querySelector('svg')!
+        return {
+            minHeight: style.minHeight,
+            padding: style.padding,
+            gap: style.gap,
+            radius: style.borderRadius,
+            fontSize: style.fontSize,
+            fontWeight: style.fontWeight,
+            iconSize: getComputedStyle(icon).width,
+            circleSize: getComputedStyle(icon.parentElement!).width
+        }
+    })
+}
 
 for (const locale of ['vi', 'en']) {
+    test(`/${locale} uses the same pill and icon dimensions for links and buttons`, async ({page}) => {
+        await page.emulateMedia({reducedMotion: 'reduce'})
+        await page.goto(`/${locale}`)
+        const reference = await actionStyle(page.locator('main a[href="#foundations"]'))
+        const wide = page.viewportSize()!.width >= 768
+        expect(reference).toMatchObject({
+            minHeight: wide ? '44px' : '32px',
+            iconSize: wide ? '16px' : '14px',
+            circleSize: wide ? '24px' : '20px'
+        })
+        const featured = page.locator('#featured-projects')
+        const allProjects = featured.locator(`a[href="/${locale}/projects"]`)
+        for (const action of [
+            page.locator('.hero-secondary-cta'),
+            allProjects,
+            featured.locator('article').getByRole('link'),
+            page.locator('footer a[href="#top"]')
+        ]) {
+            expect(await actionStyle(action)).toEqual(reference)
+        }
+        await allProjects.press('Enter')
+        await expect(page).toHaveURL(`/${locale}/projects`)
+        await page.getByRole('button', {name: /: Portfolio$/}).press('Enter')
+        const dialog = page.getByRole('dialog', {name: 'Portfolio'})
+        await expect(dialog).toBeVisible()
+        const actions = await dialog.getByRole('link').all()
+        expect(actions.length).toBeGreaterThanOrEqual(2)
+        for (const action of actions) expect(await actionStyle(action)).toEqual(reference)
+
+        await page.goto(`/${locale}/about`)
+        expect(await actionStyle(page.locator('#my-plan').getByRole('link'))).toEqual(reference)
+    })
+
     test(`/${locale} keeps the light palette and separates selection from keyboard focus`, async ({page}) => {
         await page.emulateMedia({colorScheme: 'dark', reducedMotion: 'reduce'})
         await page.goto(`/${locale}`)

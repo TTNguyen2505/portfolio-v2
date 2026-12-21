@@ -1,4 +1,5 @@
 import {ArrowRight} from 'lucide-react'
+import {Button} from '@/components/ui/Button'
 import {MilestoneIllustration} from '@/components/ui/MilestoneIllustration'
 import type {Locale} from '@/content/projects'
 import type {Milestone} from '@/content/roadmap'
@@ -28,14 +29,9 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
                         </p>
                     </div>
                     <p className="text-body-sm text-pretty text-muted">{context}</p>
-                    <a href="#contact" className="mt-1 action-primary hero-action lg:gap-4">
+                    <Button href="#contact" icon={ArrowRight} className="mt-1">
                         {contactLabel}
-                        <span
-                            aria-hidden="true"
-                            className="grid size-5 shrink-0 place-items-center rounded-control bg-raised text-ink md:size-6">
-                            <ArrowRight size={14} className="md:size-4" />
-                        </span>
-                    </a>
+                    </Button>
                 </header>
 
                 <ol

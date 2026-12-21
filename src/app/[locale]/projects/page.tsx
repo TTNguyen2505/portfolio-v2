@@ -2,7 +2,8 @@ import type {Metadata} from 'next'
 import {getLocale, getTranslations} from 'next-intl/server'
 import {ProjectsHeader} from '@/components/sections/ProjectsHeader'
 import {ProjectsGallery} from '@/components/sections/ProjectsGallery'
-import {projects} from '@/content/projects'
+import {projects, type Locale} from '@/content/projects'
+import {getProjectDetailLabels} from '@/i18n/projects'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('Projects')
@@ -21,20 +22,13 @@ export default async function ProjectsPage() {
 
             <div className="grid-page w-full py-section">
                 <ProjectsGallery
-                    locale={locale as 'en' | 'vi'}
+                    locale={locale as Locale}
                     labels={{
                         thumbnailGallery: t('thumbnailGallery'),
                         thumbnailAction: t('thumbnailAction'),
                         thumbnailHint: t('thumbnailHint'),
                         closeDetails: t('closeDetails'),
-                        fullDetails: t('fullDetails'),
-                        architecture: t('architecture'),
-                        role: t('role'),
-                        technical: t('technical'),
-                        organization: t('organization'),
-                        source: t('source'),
-                        release: t('release'),
-                        live: t('live')
+                        ...getProjectDetailLabels(t)
                     }}
                 />
             </div>

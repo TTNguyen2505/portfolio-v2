@@ -9,6 +9,7 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
     type PointerEvent as ReactPointerEvent
 } from 'react'
+import {SiteLink} from '@/components/ui/SiteLink'
 
 export type HeroShowcaseSlide = {
     id: 'portrait' | 'workspace' | 'campus'
@@ -203,20 +204,15 @@ export function HeroShowcaseGallery({
 
                 <div className="hero-contact-dock-wrap relative z-10 flex justify-center md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2">
                     <div className="hero-contact-dock inline-flex flex-wrap justify-center gap-4 rounded-t-xl bg-canvas px-6 py-2 md:bg-raised md:shadow-overlay">
-                        <a
-                            href={emailHref}
-                            className="hero-contact-email action-base min-h-10 py-1 text-label-compact text-ink hover:bg-panel">
-                            <Mail aria-hidden="true" size={20} />
-                            <span>{emailLabel}</span>
-                        </a>
-                        <a
-                            href={githubHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hero-contact-github action-base min-h-10 py-1 text-label-compact text-ink hover:bg-panel">
-                            <CodeXml aria-hidden="true" size={20} />
-                            <span>{githubLabel}</span>
-                        </a>
+                        {[
+                            {href: emailHref, label: emailLabel, icon: Mail},
+                            {href: githubHref, label: githubLabel, icon: CodeXml}
+                        ].map(({href, label, icon: Icon}) => (
+                            <SiteLink key={href} href={href} className="action-base min-h-10 text-ink hover:bg-panel">
+                                <Icon aria-hidden="true" size={20} />
+                                <span>{label}</span>
+                            </SiteLink>
+                        ))}
                     </div>
                 </div>
             </div>

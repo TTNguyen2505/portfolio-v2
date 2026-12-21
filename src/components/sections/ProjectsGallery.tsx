@@ -1,24 +1,17 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
-import Link from 'next/link'
 import {AnimatePresence, motion, useReducedMotion, type Transition} from 'motion/react'
-import {ArrowRight, ArrowUpRight, X} from 'lucide-react'
+import {ArrowRight, X} from 'lucide-react'
+import {ProjectDetails} from '@/components/composite/ProjectDetails'
 import {projects, type Locale, type Project} from '@/content/projects'
+import type {ProjectDetailLabels} from '@/i18n/projects'
 
-type ProjectsGalleryLabels = {
+type ProjectsGalleryLabels = ProjectDetailLabels & {
     thumbnailGallery: string
     thumbnailAction: string
     thumbnailHint: string
     closeDetails: string
-    fullDetails: string
-    architecture: string
-    role: string
-    technical: string
-    organization: string
-    source: string
-    release: string
-    live: string
 }
 
 type ProjectsGalleryProps = {
@@ -59,28 +52,7 @@ function ProjectThumbnailIllustration({projectId}: {projectId: string}) {
     )
 }
 
-function ProjectPreview({project, locale}: {project: Project; locale: Locale}) {
-    return (
-        <div
-            role="img"
-            aria-label={project.previewAlt[locale]}
-            className="relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-card bg-panel wireframe-hatch md:h-40 lg:h-48">
-            <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full text-line"
-                preserveAspectRatio="none"
-                viewBox="0 0 100 100">
-                <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeWidth="0.4" strokeDasharray="2 2" />
-                <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeWidth="0.4" strokeDasharray="2 2" />
-            </svg>
-            <span className="relative z-10 rounded-badge bg-raised px-4 py-2 text-center font-mono text-label-compact text-muted uppercase">
-                {project.previewLabel[locale]}
-            </span>
-        </div>
-    )
-}
-
-function ProjectDetails({
+function ProjectDialogPanel({
     project,
     locale,
     labels,
@@ -126,90 +98,7 @@ function ProjectDetails({
                 </button>
             </header>
 
-            <ProjectPreview project={project} locale={locale} />
-
-            <ul className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                    <li
-                        key={tag}
-                        className="inline-flex items-center rounded-control bg-panel px-3 py-1 font-mono text-label-compact text-muted uppercase">
-                        {tag}
-                    </li>
-                ))}
-            </ul>
-
-            <p className="text-body-sm text-pretty text-muted">{project.summary[locale]}</p>
-
-            <div aria-hidden="true" className="h-px w-full shrink-0 bg-line" />
-
-            <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
-                <section className="flex flex-col gap-2">
-                    <h3 className="font-mono text-label-compact text-muted uppercase">{labels.architecture}</h3>
-                    <ul className="flex flex-col gap-2">
-                        {project.architecture.map((highlight) => (
-                            <li key={highlight[locale]} className="text-body-sm text-pretty">
-                                <span aria-hidden="true">• </span>
-                                {highlight[locale]}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-
-                <section className="flex flex-col gap-2 rounded-card bg-panel p-4">
-                    <h3 className="font-mono text-label-compact text-muted uppercase">{labels.role}</h3>
-                    <p className="text-body-sm text-pretty text-muted">
-                        <strong className="text-ink">{labels.technical}:</strong> {project.role.technical[locale]}
-                    </p>
-                    <p className="text-body-sm text-pretty text-muted">
-                        <strong className="text-ink">{labels.organization}:</strong> {project.role.organization[locale]}
-                    </p>
-                </section>
-            </div>
-
-            <footer className="flex flex-col gap-2 pt-1 md:flex-row md:flex-wrap md:items-center md:justify-end">
-                {project.liveUrl && (
-                    <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="action-primary w-full md:w-auto">
-                        {labels.live}
-                        <ArrowUpRight aria-hidden="true" size={20} />
-                    </a>
-                )}
-                {project.sourceUrl && (
-                    <a
-                        href={project.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={
-                            project.liveUrl ? 'action-secondary w-full md:w-auto' : 'action-primary w-full md:w-auto'
-                        }>
-                        {labels.source}
-                        <ArrowUpRight aria-hidden="true" size={20} />
-                    </a>
-                )}
-                {project.releaseUrl && (
-                    <a
-                        href={project.releaseUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="action-secondary w-full md:w-auto">
-                        {labels.release}
-                        <ArrowUpRight aria-hidden="true" size={20} />
-                    </a>
-                )}
-                <Link
-                    href={`/${locale}/projects/${project.slug}`}
-                    className={
-                        project.sourceUrl || project.releaseUrl || project.liveUrl
-                            ? 'action-secondary w-full md:w-auto'
-                            : 'action-primary w-full md:w-auto'
-                    }>
-                    {labels.fullDetails}
-                    <ArrowRight aria-hidden="true" size={20} />
-                </Link>
-            </footer>
+            <ProjectDetails project={project} locale={locale} labels={labels} variant="dialog" />
         </motion.section>
     )
 }
@@ -297,7 +186,7 @@ export function ProjectsGallery({locale, labels}: ProjectsGalleryProps) {
                             onClick={closeDetails}
                             className="flex h-full w-full items-center justify-center overflow-y-auto bg-ink/40 p-4 sm:p-6">
                             <div onClick={(event) => event.stopPropagation()}>
-                                <ProjectDetails
+                                <ProjectDialogPanel
                                     project={selectedProject}
                                     locale={locale}
                                     labels={labels}
