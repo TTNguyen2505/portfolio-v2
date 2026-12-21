@@ -50,6 +50,38 @@ test('renders the Foundations section in both languages and at mobile size', asy
     }
 })
 
+test('keeps the Foundations diagram above its caption at each wireframe width', async ({page}) => {
+    for (const locale of ['vi', 'en']) {
+        await page.goto(`/${locale}`)
+        await page.locator('main a[href="#foundations"]').press('Enter')
+        await expect(page).toHaveURL(`/${locale}#foundations`)
+        const panel = page.locator('#foundations article')
+        await expect(panel).toBeInViewport()
+        await panel.locator('img').evaluate((image: HTMLImageElement) => image.decode())
+
+        for (const [width, panelWidth, minHeight] of [
+            [320, 288, 360],
+            [390, 358, 360],
+            [768, 720, 420],
+            [1280, 1104, 480],
+            [1920, 1104, 480]
+        ]) {
+            await page.setViewportSize({width, height: 1024})
+            const bounds = await panel.boundingBox()
+            expect(bounds?.width).toBe(panelWidth)
+            expect(bounds?.height).toBeGreaterThanOrEqual(minHeight)
+            expect(bounds?.x).toBe((width - panelWidth) / 2)
+            const [diagram, description, heading] = await panel
+                .locator('img, p, h3')
+                .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect()))
+            expect(diagram.bottom).toBeLessThan(description.top)
+            expect(description.bottom).toBeLessThan(heading.top)
+            expect(heading.left).toBe(description.left)
+            expect(await panel.evaluate((element) => element.scrollWidth)).toBe(panelWidth)
+        }
+    }
+})
+
 test('renders Featured Projects in both languages and navigates to the matching detail', async ({page}) => {
     for (const [locale, eyebrow, heading, inspectLabel] of [
         ['en', 'Selected Work', 'Featured Projects', 'Inspect architecture & role'],
