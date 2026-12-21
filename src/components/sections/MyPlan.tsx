@@ -1,6 +1,7 @@
 import {ArrowRight} from 'lucide-react'
 import {Button} from '@/components/ui/Button'
 import {MilestoneIllustration} from '@/components/ui/MilestoneIllustration'
+import {RollText} from '@/components/ui/RollText'
 import type {Locale} from '@/content/projects'
 import type {Milestone} from '@/content/roadmap'
 
@@ -19,14 +20,27 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
         <section id="my-plan" aria-labelledby="my-plan-heading" className="page-section">
             <div className="content-frame grid items-start gap-content md:grid-cols-12">
                 <header className="flex flex-col items-start gap-2 md:top-anchor md:col-span-5 md:gap-4 lg:col-span-4 md:[@media(min-height:44rem)]:sticky">
-                    <p className="meta-badge bg-panel text-label-compact">{eyebrow}</p>
+                    <RollText as="p" className="meta-badge bg-panel text-label-compact">
+                        {eyebrow}
+                    </RollText>
                     <div className="grid gap-1">
-                        <h2 id="my-plan-heading" className="text-headline-md text-balance md:text-title-lg">
+                        <RollText
+                            as="h2"
+                            id="my-plan-heading"
+                            delay={60}
+                            className="text-headline-md text-balance md:text-title-lg">
                             {heading}
-                        </h2>
-                        <p className="text-title-compact text-balance text-muted lg:text-body-lg">{subtitle}</p>
+                        </RollText>
+                        <RollText
+                            as="p"
+                            delay={120}
+                            className="text-title-compact text-balance text-muted lg:text-body-lg">
+                            {subtitle}
+                        </RollText>
                     </div>
-                    <p className="text-body-sm text-pretty text-muted">{context}</p>
+                    <RollText as="p" delay={180} className="text-body-sm text-pretty text-muted">
+                        {context}
+                    </RollText>
                     <Button scrollTarget="contact" icon={ArrowRight} className="mt-1">
                         {contactLabel}
                     </Button>
@@ -47,9 +61,15 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
                                     <MilestoneIllustration id={id} />
                                 </div>
                                 <div className="grid gap-1">
-                                    <p className="font-mono text-label-compact text-muted tabular-nums">{period}</p>
-                                    <h3 className="text-title-compact text-balance">{title[locale]}</h3>
-                                    <p className="text-body-sm text-pretty text-muted">{description[locale]}</p>
+                                    <RollText as="p" className="font-mono text-label-compact text-muted tabular-nums">
+                                        {period}
+                                    </RollText>
+                                    <RollText as="h3" delay={60} className="text-title-compact text-balance">
+                                        {title[locale]}
+                                    </RollText>
+                                    <RollText as="p" delay={120} className="text-body-sm text-pretty text-muted">
+                                        {description[locale]}
+                                    </RollText>
                                 </div>
                             </article>
                         </li>

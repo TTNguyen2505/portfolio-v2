@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import {RollText} from '@/components/ui/RollText'
 
 type AboutStoryContent = {
     eyebrow: string
@@ -39,18 +40,33 @@ export function AboutStory({content}: {content: AboutStoryContent}) {
         <section id="engineering-story" aria-labelledby="about-heading" className="page-section overflow-x-clip">
             <div className="content-frame flex flex-col gap-content">
                 <header className="flex max-w-5xl flex-col items-start gap-2 md:gap-4">
-                    <p className="meta-badge bg-panel text-label-compact md:py-2">{content.eyebrow}</p>
-                    <h1 id="about-heading" className="about-heading leading-compact wrap-anywhere">
+                    <RollText
+                        as="p"
+                        trigger="ready"
+                        delay={40}
+                        className="meta-badge bg-panel text-label-compact md:py-2">
+                        {content.eyebrow}
+                    </RollText>
+                    <RollText
+                        as="h1"
+                        id="about-heading"
+                        trigger="ready"
+                        delay={120}
+                        className="about-heading leading-compact wrap-anywhere">
                         {content.headline}
-                    </h1>
+                    </RollText>
                 </header>
 
                 <div className="story-track">
                     <div className="story-scene grid grid-cols-1 items-center gap-content md:grid-cols-12">
                         <div className="flex flex-col gap-content md:col-span-6 lg:col-span-5">
                             <div className="story-copy grid section-copy gap-4">
-                                <p>{content.motivation}</p>
-                                <p>{content.education}</p>
+                                <RollText as="p" trigger="ready" delay={240}>
+                                    {content.motivation}
+                                </RollText>
+                                <RollText as="p" trigger="ready" delay={240}>
+                                    {content.education}
+                                </RollText>
                             </div>
                             <div className="flex items-center gap-4 md:pt-1 lg:flex-col lg:items-start lg:gap-2 lg:pt-2 lg:pl-4">
                                 <div className="size-16 shrink-0 rounded-control bg-line md:size-20 lg:size-24">
@@ -75,10 +91,16 @@ export function AboutStory({content}: {content: AboutStoryContent}) {
                                         />
                                     </svg>
                                     <p>
-                                        {content.byline}
-                                        <span lang={content.alternateLang} className="block text-muted">
-                                            ({content.alternateName})
-                                        </span>
+                                        <RollText trigger="ready" delay={360}>
+                                            {content.byline}
+                                        </RollText>
+                                        <RollText
+                                            trigger="ready"
+                                            delay={420}
+                                            lang={content.alternateLang}
+                                            className="block text-muted">
+                                            {`(${content.alternateName})`}
+                                        </RollText>
                                     </p>
                                 </div>
                             </div>

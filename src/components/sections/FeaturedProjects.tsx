@@ -4,6 +4,7 @@ import {ArrowRight, ArrowUpRight} from 'lucide-react'
 import {useState} from 'react'
 import {ProjectPreview} from '@/components/composite/ProjectPreview'
 import {Button} from '@/components/ui/Button'
+import {RollText} from '@/components/ui/RollText'
 import type {FeaturedProject, Locale} from '@/content/projects'
 
 type FeaturedProjectsProps = {
@@ -32,8 +33,10 @@ function ProjectSideCard({
             type="button"
             onClick={onSelect}
             className={`absolute z-10 flex h-60 w-28 flex-col justify-between rounded-frame bg-panel wireframe-hatch p-frame-inset text-ink state-colors hover:bg-raised md:h-75 md:w-40 md:p-card lg:h-85 lg:w-64 ${position}`}>
-            <span className="hidden font-mono text-body-sm text-muted uppercase md:inline">{project.platform}</span>
-            <span className="text-label-compact">{project.title}</span>
+            <RollText className="hidden font-mono text-body-sm text-muted uppercase md:inline">
+                {project.platform}
+            </RollText>
+            <RollText className="text-label-compact">{project.title}</RollText>
         </button>
     )
 }
@@ -61,16 +64,25 @@ export function FeaturedProjects({
             className="page-section overflow-x-hidden">
             <div className="relative col-text flex flex-col items-center gap-section-inset">
                 <header className="relative z-10 flex w-full flex-col items-center gap-4 text-center">
-                    <p className="meta-badge bg-raised">{eyebrow}</p>
+                    <RollText as="p" className="meta-badge bg-raised">
+                        {eyebrow}
+                    </RollText>
                     <h2 id="featured-projects-heading" className="w-full max-w-5xl text-headline-lg text-balance">
-                        <span className="md:hidden">{heading}</span>
+                        <RollText delay={60} className="md:hidden">
+                            {heading}
+                        </RollText>
                         <span className="hidden w-full items-center justify-between md:flex">
-                            <span>{headingWords.slice(0, midpoint).join(' ')}</span>
-                            <span>{headingWords.slice(midpoint).join(' ')}</span>
+                            <RollText delay={60}>{headingWords.slice(0, midpoint).join(' ')}</RollText>
+                            <RollText delay={140}>{headingWords.slice(midpoint).join(' ')}</RollText>
                         </span>
                     </h2>
                     <div className="flex flex-col items-center gap-1 text-center">
-                        <p className="max-w-prose text-body-md text-pretty text-muted md:max-w-md">{subtitle}</p>
+                        <RollText
+                            as="p"
+                            delay={140}
+                            className="max-w-prose text-body-md text-pretty text-muted md:max-w-md">
+                            {subtitle}
+                        </RollText>
                         <svg aria-hidden="true" className="size-icon-large text-muted" viewBox="0 0 24 24" fill="none">
                             <path
                                 d="M14 4C9 6 7 11 8 18M8 18L5 14M8 18L12 15"
@@ -104,11 +116,15 @@ export function FeaturedProjects({
 
                         <div className="flex flex-col gap-2 p-frame-inset md:gap-4 md:p-card">
                             <div className="max-w-xl min-w-0">
-                                <p className="font-mono text-mono-sm text-ink uppercase">
+                                <RollText as="p" className="font-mono text-mono-sm text-ink uppercase">
                                     {activeProject.tags.join(' · ')}
-                                </p>
-                                <h3 className="mt-2 text-title-lg">{activeProject.title}</h3>
-                                <p className="mt-2 text-body-md text-pretty text-ink">{activeProject.summary}</p>
+                                </RollText>
+                                <RollText as="h3" delay={60} className="mt-2 text-title-lg">
+                                    {activeProject.title}
+                                </RollText>
+                                <RollText as="p" delay={120} className="mt-2 text-body-md text-pretty text-ink">
+                                    {activeProject.summary}
+                                </RollText>
                             </div>
                             <Button
                                 href={`/${locale}/projects/${activeProject.slug}`}

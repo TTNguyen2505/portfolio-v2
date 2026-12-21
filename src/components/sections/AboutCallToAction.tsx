@@ -1,6 +1,7 @@
 import {ArrowDownRight, ArrowRight} from 'lucide-react'
 import Image from 'next/image'
 import {Button} from '@/components/ui/Button'
+import {RollText} from '@/components/ui/RollText'
 import {ScrollButton} from '@/components/ui/ScrollButton'
 import type {Locale} from '@/content/projects'
 
@@ -24,9 +25,9 @@ export function AboutCallToAction({locale, heading, prompt, contactLabel, projec
                     </span>
 
                     <div className="flex items-center justify-end gap-2 md:col-span-10 md:gap-4 lg:gap-6">
-                        <h2 id="connect-heading" className="text-right about-heading">
+                        <RollText as="h2" id="connect-heading" className="text-right about-heading">
                             {heading}
-                        </h2>
+                        </RollText>
                         <div className="size-12 shrink-0 overflow-hidden rounded-control bg-panel md:size-16 lg:size-20">
                             <Image
                                 src="/Image/hero-portrait.png"
@@ -39,9 +40,12 @@ export function AboutCallToAction({locale, heading, prompt, contactLabel, projec
                         </div>
                     </div>
 
-                    <p className="col-span-full section-copy justify-self-end text-right md:col-span-10 md:col-start-3">
+                    <RollText
+                        as="p"
+                        delay={100}
+                        className="col-span-full section-copy justify-self-end text-right md:col-span-10 md:col-start-3">
                         {prompt}
-                    </p>
+                    </RollText>
                 </header>
 
                 <div className="relative flex items-center py-2">

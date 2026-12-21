@@ -1,4 +1,5 @@
 import {clsx} from 'clsx'
+import {RollText} from '@/components/ui/RollText'
 
 const frames = {
     featured: 'h-40 rounded-frame-inner bg-raised md:h-65 lg:h-75',
@@ -10,9 +11,10 @@ type ProjectPreviewProps = {
     alt: string
     label: string
     variant: keyof typeof frames
+    trigger?: 'inView' | 'ready' | 'immediate'
 }
 
-export function ProjectPreview({alt, label, variant}: ProjectPreviewProps) {
+export function ProjectPreview({alt, label, variant, trigger = 'inView'}: ProjectPreviewProps) {
     return (
         <div
             role="img"
@@ -32,14 +34,15 @@ export function ProjectPreview({alt, label, variant}: ProjectPreviewProps) {
                     strokeDasharray={variant === 'dialog' ? '2 2' : '2 10'}
                 />
             </svg>
-            <span
+            <RollText
+                trigger={trigger}
                 className={clsx(
                     'preview-label',
                     variant === 'featured' ? 'bg-panel' : 'bg-raised',
                     variant === 'dialog' && 'text-label-compact'
                 )}>
                 {label}
-            </span>
+            </RollText>
         </div>
     )
 }

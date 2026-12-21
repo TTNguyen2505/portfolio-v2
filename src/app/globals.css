@@ -280,3 +280,29 @@
         animation: enter-heading var(--motion-enter-duration) var(--motion-ease-enter);
     }
 }
+
+.roll-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    margin-block: -0.2em;
+    padding-block: 0.2em;
+}
+
+.roll-word {
+    display: inline-block;
+    transform: translateY(135%);
+    transition: transform var(--motion-text-roll-duration) var(--motion-ease-enter);
+    transition-delay: var(--roll-delay, 0ms);
+}
+
+.roll-text[data-revealed='true'] > .roll-word-mask > .roll-word {
+    transform: translateY(0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roll-word {
+        transform: none;
+        transition: none;
+    }
+}

@@ -1,3 +1,5 @@
+import {RollText} from '@/components/ui/RollText'
+
 type ProjectsHeaderProps = {
     title: string
     count: number
@@ -52,24 +54,37 @@ export function ProjectsHeader({title, count, subtitle, intro}: ProjectsHeaderPr
 
                     <div className="relative z-10 col-start-1 row-start-1 flex flex-col items-center gap-4 py-section-inset text-center">
                         <div className="inline-flex items-start justify-center gap-1 bg-canvas px-2 md:px-4">
-                            <h1 id="projects-heading" className="text-display-lg wrap-anywhere text-ink">
+                            <RollText
+                                as="h1"
+                                id="projects-heading"
+                                trigger="ready"
+                                delay={60}
+                                className="text-display-lg wrap-anywhere text-ink">
                                 {title}
-                            </h1>
-                            <span
+                            </RollText>
+                            <RollText
+                                trigger="ready"
+                                delay={140}
                                 aria-hidden="true"
                                 className="font-mono text-label-md text-muted tabular-nums md:text-body-lg">
                                 {formattedCount}
-                            </span>
+                            </RollText>
                         </div>
 
-                        <p className="max-w-xl bg-canvas px-2 text-title-compact text-balance text-ink md:px-4 md:text-body-lg md:font-heading lg:max-w-prose">
+                        <RollText
+                            as="p"
+                            trigger="ready"
+                            delay={180}
+                            className="max-w-xl bg-canvas px-2 text-title-compact text-balance text-ink md:px-4 md:text-body-lg md:font-heading lg:max-w-prose">
                             {subtitle}
-                        </p>
+                        </RollText>
                     </div>
                 </header>
 
                 <div className="relative z-10 flex w-full flex-col items-center pb-4 text-center md:pb-6">
-                    <p className="section-copy">{intro}</p>
+                    <RollText as="p" trigger="ready" delay={280} className="section-copy">
+                        {intro}
+                    </RollText>
                 </div>
             </div>
         </section>

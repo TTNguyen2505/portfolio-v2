@@ -5,6 +5,7 @@ import {LinkList, type LinkItem} from '@/components/composite/LinkList'
 import {Button} from '@/components/ui/Button'
 import {FooterCopyright} from '@/components/ui/FooterCopyright'
 import {LocalTime} from '@/components/ui/LocalTime'
+import {RollText} from '@/components/ui/RollText'
 import {profile} from '@/content/profile'
 import {getNavigationItems} from '@/i18n/navigation'
 
@@ -17,7 +18,9 @@ type FooterDirectoryProps = {
 function FooterDirectory({id, heading, items}: FooterDirectoryProps) {
     return (
         <nav aria-labelledby={id}>
-            <h3 id={id}>{heading}</h3>
+            <RollText as="h3" id={id}>
+                {heading}
+            </RollText>
             <LinkList variant="footer" items={items} />
         </nav>
     )
@@ -49,32 +52,45 @@ export async function SiteFooter() {
 
             <div className="content-frame flex flex-col gap-content">
                 <section className="grid grid-cols-[1fr_auto] items-center gap-2 md:items-start md:gap-x-6">
-                    <p className="meta-badge justify-self-start bg-canvas text-label-compact">
+                    <RollText as="p" className="meta-badge justify-self-start bg-canvas text-label-compact">
                         {navigation('contact')}
-                    </p>
+                    </RollText>
                     <Button scrollTarget="top" variant="secondary" icon={ArrowUp} className="md:row-span-2">
                         {t('backToTop')}
                     </Button>
                     <div className="col-span-full grid max-w-prose gap-2 md:col-span-1">
-                        <h2 id="footer-heading" className="text-title-lg text-balance whitespace-pre-line uppercase">
+                        <RollText
+                            as="h2"
+                            id="footer-heading"
+                            delay={60}
+                            className="text-title-lg text-balance uppercase">
                             {t('headline')}
-                        </h2>
-                        <p className="text-body-sm text-pretty text-muted md:max-w-lg lg:max-w-prose">
+                        </RollText>
+                        <RollText
+                            as="p"
+                            delay={140}
+                            className="text-body-sm text-pretty text-muted md:max-w-lg lg:max-w-prose">
                             {t('invitation')}
-                        </p>
+                        </RollText>
                     </div>
                 </section>
 
                 <div className="grid grid-cols-2 gap-content py-2 font-mono text-label-compact uppercase md:grid-cols-[4fr_3fr_3fr] md:py-4 lg:grid-cols-3 lg:py-6">
                     <section className="col-span-full md:col-span-1" aria-labelledby="footer-identity">
-                        <h3 id="footer-identity">{t('identity')}</h3>
+                        <RollText as="h3" id="footer-identity">
+                            {t('identity')}
+                        </RollText>
                         <div className="mt-1 grid gap-1 text-muted md:mt-2">
-                            <p>{t('role')}</p>
+                            <RollText as="p" delay={40}>
+                                {t('role')}
+                            </RollText>
                             <p className="flex items-start gap-1">
                                 <CornerDownRight aria-hidden="true" className="size-icon-compact shrink-0" />
-                                {t('affiliation')}
+                                <RollText delay={80}>{t('affiliation')}</RollText>
                             </p>
-                            <p>{t('location')}</p>
+                            <RollText as="p" delay={120}>
+                                {t('location')}
+                            </RollText>
                         </div>
                     </section>
 
@@ -91,18 +107,19 @@ export async function SiteFooter() {
                         href={`/${locale}`}
                         aria-label={`nathan tran - ${navigation('home')}`}
                         className="self-center text-headline-md text-ink md:text-headline-lg">
-                        nathan tran
+                        <RollText>nathan tran</RollText>
                     </Link>
                     <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 rounded-frame bg-canvas px-4 py-2 font-mono text-label-compact text-muted uppercase md:flex md:flex-wrap md:gap-4 md:rounded-control md:px-6">
                         <p className="text-ink">
                             <FooterCopyright template={t('copyright', {year: '__YEAR__'})} />
                         </p>
-                        <p className="col-start-1 row-start-2" lang={locale === 'en' ? 'vi' : 'en'}>
+                        <RollText as="p" className="col-start-1 row-start-2" lang={locale === 'en' ? 'vi' : 'en'}>
                             {t('alternateName')}
-                        </p>
+                        </RollText>
                         <p className="col-start-2 row-start-1 ml-auto tabular-nums">
-                            <span className="hidden md:inline">{t('localTime')} · </span>
-                            {t('timeZone')}
+                            <RollText className="hidden md:inline">{`${t('localTime')} ·`}</RollText>
+                            <span className="hidden md:inline"> </span>
+                            <RollText>{t('timeZone')}</RollText>
                             <span className="ml-2 hidden text-ink md:inline">
                                 <LocalTime />
                             </span>

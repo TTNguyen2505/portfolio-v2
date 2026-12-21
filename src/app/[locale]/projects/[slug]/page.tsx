@@ -4,6 +4,7 @@ import {ArrowLeft} from 'lucide-react'
 import {getLocale, getTranslations} from 'next-intl/server'
 import {ProjectDetails} from '@/components/composite/ProjectDetails'
 import {Button} from '@/components/ui/Button'
+import {RollText} from '@/components/ui/RollText'
 import {getProjectDetailLabels} from '@/i18n/projects'
 import {getProjectBySlug, projects, type Locale} from '@/content/projects'
 
@@ -46,8 +47,16 @@ export default async function ProjectDetailPage(props: PageProps<'/[locale]/proj
                 </Button>
 
                 <header className="flex flex-col gap-4">
-                    <p className="font-mono text-mono-sm text-muted uppercase">{project.category[projectLocale]}</p>
-                    <h1 className="text-display-lg text-balance wrap-anywhere">{project.title}</h1>
+                    <RollText as="p" trigger="ready" delay={40} className="font-mono text-mono-sm text-muted uppercase">
+                        {project.category[projectLocale]}
+                    </RollText>
+                    <RollText
+                        as="h1"
+                        trigger="ready"
+                        delay={120}
+                        className="text-display-lg text-balance wrap-anywhere">
+                        {project.title}
+                    </RollText>
                 </header>
 
                 <ProjectDetails
