@@ -118,6 +118,9 @@
         "role": "Vai trò của tôi",
         "technical": "Kỹ thuật",
         "organization": "Tổ chức",
+        "thumbnailGallery": "Ảnh thu nhỏ dự án",
+        "thumbnailAction": "Mở chi tiết dự án {project}",
+        "thumbnailHint": "Chọn ảnh thu nhỏ để xem chi tiết dự án",
         "source": "Xem mã nguồn",
         "release": "Tải bản phát hành",
         "live": "Truy cập trang web"

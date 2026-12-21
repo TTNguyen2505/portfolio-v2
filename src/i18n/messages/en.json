@@ -118,6 +118,9 @@
         "role": "My Role",
         "technical": "Technical",
         "organization": "Organization",
+        "thumbnailGallery": "Project thumbnails",
+        "thumbnailAction": "Open {project} details",
+        "thumbnailHint": "Select a thumbnail to view project details",
         "source": "View source code",
         "release": "Download release",
         "live": "Visit live site"
