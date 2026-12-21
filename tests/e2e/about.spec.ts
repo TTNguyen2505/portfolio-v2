@@ -207,6 +207,82 @@ test('the roadmap stacks on mobile and keeps the contact link visible beside the
     }
 })
 
+test('Call to Action keeps both translations in place and routes to Contact, Projects, and Email', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'reduce'})
+    await page.goto('/en/about#connect')
+    const cta = page.locator('#connect')
+    await expect(cta.getByRole('heading', {level: 2, name: "Let's Connect"})).toBeInViewport()
+    const contactLink = cta.getByRole('link', {name: 'Contact me'})
+    await expect(contactLink).toHaveAttribute('href', '#contact')
+    await expect(contactLink).toHaveCSS('background-color', 'rgb(104, 64, 255)')
+    await expect(contactLink).toHaveCSS('color', 'rgb(255, 255, 255)')
+    await expect(cta.getByRole('link', {name: 'Explore my projects'})).toHaveAttribute('href', '/en/projects')
+    await expect(cta.getByRole('link', {name: 'trtrnguyen2505@gmail.com'})).toHaveAttribute(
+        'href',
+        'mailto:trtrnguyen2505@gmail.com'
+    )
+
+    await page.getByRole('tab', {name: 'VI'}).press('Enter')
+    await expect(page).toHaveURL('/vi/about#connect')
+    await expect(cta.getByRole('heading', {level: 2, name: 'Cùng kết nối'})).toBeInViewport()
+    await expect(cta.getByRole('link', {name: 'Xem các dự án'})).toHaveAttribute('href', '/vi/projects')
+    const viContact = cta.getByRole('link', {name: 'Liên hệ với tôi'})
+    await viContact.focus()
+    await expect(viContact).toBeFocused()
+    await expect(viContact).toHaveCSS('outline-color', 'rgb(94, 50, 245)')
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL('/vi/about#contact')
+    await expect(page.getByRole('contentinfo')).toBeInViewport()
+})
+
+test('Call to Action matches the responsive wireframe layout without overflow', async ({page}) => {
+    for (const locale of ['en', 'vi']) {
+        await page.goto(`/${locale}/about#connect`)
+        await page.evaluate(() => document.fonts.ready)
+        const cta = page.locator('#connect')
+        for (const [width, circleSize] of [
+            [320, 112],
+            [390, 112],
+            [768, 144],
+            [1024, 160],
+            [1280, 160],
+            [1920, 160]
+        ]) {
+            await page.setViewportSize({width, height: 1024})
+            const heading = cta.getByRole('heading', {level: 2})
+            const leadingRatio = await heading.evaluate((element) => {
+                const style = getComputedStyle(element)
+                return parseFloat(style.lineHeight) / parseFloat(style.fontSize)
+            })
+            expect(leadingRatio).toBeCloseTo(locale === 'vi' ? 1.6 : 1.2, 2)
+
+            const [arrowBox, headingBox, promptBox] = await cta
+                .locator('header > span, header h2, header p')
+                .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect()))
+            if (width < 768) {
+                expect(arrowBox.bottom).toBeLessThanOrEqual(promptBox.top)
+            } else {
+                expect(arrowBox.right).toBeLessThan(promptBox.left)
+                expect(arrowBox.bottom).toBeGreaterThan(headingBox.bottom)
+            }
+
+            const [contactBox, projectsBox, emailBox] = await cta
+                .getByRole('link')
+                .evaluateAll((links) => links.map((link) => link.getBoundingClientRect()))
+            expect(Math.round(contactBox.width)).toBe(circleSize)
+            expect(Math.round(contactBox.height)).toBe(circleSize)
+            expect(contactBox.bottom).toBeLessThan(projectsBox.top)
+            if (width < 768) {
+                expect(projectsBox.bottom).toBeLessThan(emailBox.top)
+            } else {
+                expect(projectsBox.right).toBeLessThan(emailBox.left)
+                expect(Math.abs(projectsBox.top - emailBox.top)).toBeLessThanOrEqual(2)
+            }
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+        }
+    }
+})
+
 test('both About translations pass automated WCAG A/AA checks', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
     for (const locale of ['en', 'vi']) {

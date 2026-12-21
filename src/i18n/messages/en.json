@@ -57,6 +57,11 @@
         "byline": "By {name}",
         "workspaceAlt": "A white desk with a laptop, a reading lamp and a shelf of books",
         "contact": "Contact me",
+        "cta": {
+            "heading": "Let's Connect",
+            "prompt": "If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.",
+            "projects": "Explore my projects"
+        },
         "plan": {
             "eyebrow": "Roadmap",
             "heading": "My Plan.",
