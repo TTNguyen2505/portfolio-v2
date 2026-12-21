@@ -1,8 +1,10 @@
 import type {Metadata} from 'next'
 import {getLocale, getTranslations} from 'next-intl/server'
+import {AboutCallToAction} from '@/components/sections/AboutCallToAction'
 import {AboutStory} from '@/components/sections/AboutStory'
 import {HowIWork} from '@/components/sections/HowIWork'
 import {MyPlan} from '@/components/sections/MyPlan'
+import {profile} from '@/content/profile'
 import {roadmap} from '@/content/roadmap'
 import {locales} from '@/i18n/config'
 
@@ -23,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
     const [locale, t] = await Promise.all([getLocale(), getTranslations()])
+    const currentLocale = locale === 'vi' ? 'vi' : 'en'
 
     return (
         <main className="flex-1">
@@ -49,13 +52,21 @@ export default async function AboutPage() {
                 }))}
             />
             <MyPlan
-                locale={locale === 'vi' ? 'vi' : 'en'}
+                locale={currentLocale}
                 eyebrow={t('About.plan.eyebrow')}
                 heading={t('About.plan.heading')}
                 subtitle={t('About.plan.subtitle')}
                 context={t('About.plan.context')}
                 contactLabel={t('About.contact')}
                 milestones={roadmap}
+            />
+            <AboutCallToAction
+                locale={currentLocale}
+                heading={t('About.cta.heading')}
+                prompt={t('About.cta.prompt')}
+                contactLabel={t('About.contact')}
+                projectsLabel={t('About.cta.projects')}
+                email={profile.email}
             />
         </main>
     )

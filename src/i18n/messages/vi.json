@@ -57,6 +57,11 @@
         "byline": "Bởi {name}",
         "workspaceAlt": "Bàn làm việc màu trắng với máy tính xách tay, đèn đọc sách và kệ sách",
         "contact": "Liên hệ với tôi",
+        "cta": {
+            "heading": "Cùng kết nối",
+            "prompt": "Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.",
+            "projects": "Xem các dự án"
+        },
         "plan": {
             "eyebrow": "Định hướng phát triển",
             "heading": "Lộ trình nghề nghiệp.",

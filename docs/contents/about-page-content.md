@@ -127,3 +127,4 @@ All visible copy, button labels, and image alt texts for the **About** page, ord
 - **Secondary Action Link**
     - **EN:** `Explore my projects →`
     - **VI:** `Xem các dự án →`
+- **Direct Email Link:** Use `profile.email` (`trtrnguyen2505@gmail.com`).
