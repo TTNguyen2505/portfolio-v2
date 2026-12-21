@@ -2,6 +2,7 @@ import type {Metadata} from 'next'
 import Link from 'next/link'
 import {getLocale, getTranslations} from 'next-intl/server'
 import {ArrowRight} from 'lucide-react'
+import {ProjectsHeader} from '@/components/sections/ProjectsHeader'
 import {projects} from '@/content/projects'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,17 +40,11 @@ export default async function ProjectsPage() {
     const [locale, t] = await Promise.all([getLocale(), getTranslations('Projects')])
 
     return (
-        <main className="grid-page w-full flex-1 py-section">
-            <div className="col-text flex min-w-0 flex-col items-center gap-12 text-center">
-                <header className="flex flex-col items-center gap-4">
-                    <p className="meta-badge bg-raised">{t('eyebrow')}</p>
-                    <h1 className="text-display-lg text-balance wrap-anywhere">{t('heading')}</h1>
-                    <p className="max-w-prose text-body-md text-pretty text-muted md:text-body-lg">{t('intro')}</p>
-                </header>
+        <main className="w-full flex-1">
+            <ProjectsHeader title={t('eyebrow')} count={projects.length} subtitle={t('heading')} intro={t('intro')} />
 
-                <section
-                    aria-label={t('thumbnailGallery')}
-                    className="w-full">
+            <div className="grid-page w-full py-section">
+                <section aria-label={t('thumbnailGallery')} className="col-text w-full">
                     <ul className="flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain py-1 md:gap-4">
                         {projects.map((project, index) => (
                             <li
