@@ -61,18 +61,19 @@ All visible copy, direct contact channels, navigation links, and copyright texts
     - **Heading — EN:** `Navigation`
     - **Heading — VI:** `Điều hướng`
     - **Link 1 — EN:** `Home` | **VI:** `Trang chủ`
-    - **Link 2 — EN:** `Technical Foundations` | **VI:** `Nền tảng kỹ thuật`
-    - **Link 3 — EN:** `Contact` | **VI:** `Liên hệ`
+    - **Link 2 — EN:** `Projects` | **VI:** `Dự án`
+    - **Link 3 — EN:** `About` | **VI:** `Giới thiệu`
+    - **Link 4 — EN:** `Contact` | **VI:** `Liên hệ`
 - **Profiles Column**
     - **Heading — EN:** `Profiles`
     - **Heading — VI:** `Liên kết`
-    - **Link 1:** `GitHub`
-    - **Link 2:** `Telegram`
-    - **Link 3:** `Email`
+    - **Link 1:** `Email`
+    - **Link 2:** `GitHub`
+    - **Link 3:** `Telegram`
     - **Link 4 — EN:** `Resume` | **VI:** `Hồ sơ CV`
 
 > Show Telegram and Resume links only after their destination URLs are configured in `src/content/profile.ts`.
-> Link to Projects and About after those routes exist; the current app includes Home and Technical Foundations.
+> Use the same destinations as the main menu. About links to the localized Home introduction at `#about` until it has a dedicated page.
 
 ---
 
@@ -82,6 +83,8 @@ All visible copy, direct contact channels, navigation links, and copyright texts
 - **Copyright Notice**
     - **EN:** `© 2026 Nathan Tran`
     - **VI:** `© 2026 Trần Trọng Nguyên`
+- **Also show the name in the other language** beside the copyright or on the next line on mobile.
 - **Local Timezone**
+    - **Mobile:** `UTC +7`
     - **Label — EN:** `Local time · UTC +7`
     - **Label — VI:** `Múi giờ · UTC +7`

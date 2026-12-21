@@ -55,24 +55,22 @@
         "home": "Về trang chủ"
     },
     "Footer": {
-        "contact": "Liên hệ",
-        "headline": "Cảm ơn bạn đã ghé xem. Hãy cùng kết nối.",
+        "headline": "Cảm ơn bạn đã ghé xem.\nHãy cùng kết nối.",
         "invitation": "Tôi sẵn sàng cho các cơ hội thực tập Kỹ thuật phần mềm, vị trí Fresher và hợp tác nghiên cứu học thuật. Bạn có thể liên hệ qua các liên kết bên dưới.",
         "backToTop": "Lên đầu trang",
         "identity": "Trần Trọng Nguyên",
+        "alternateName": "Nathan Tran",
         "role": "Kỹ sư Phần mềm",
         "affiliation": "UTC2 · Công nghệ thông tin",
         "location": "TP. Hồ Chí Minh, Việt Nam",
         "navigation": "Điều hướng",
-        "home": "Trang chủ",
-        "foundations": "Nền tảng kỹ thuật",
-        "contactLink": "Liên hệ",
         "profiles": "Liên kết",
         "github": "GitHub",
         "telegram": "Telegram",
         "email": "Email",
         "resume": "Hồ sơ CV",
-        "localTime": "Múi giờ · UTC +7",
+        "localTime": "Múi giờ",
+        "timeZone": "UTC +7",
         "copyright": "© {year} Trần Trọng Nguyên"
     },
     "Projects": {

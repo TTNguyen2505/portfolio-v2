@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {usePathname, useRouter} from 'next/navigation'
 import {useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent} from 'react'
 import {locales} from '@/i18n/config'
+import {getNavigationItems, type NavigationItem} from '@/i18n/navigation'
 
 const languageTabs = [...locales].sort()
 
@@ -23,12 +24,6 @@ type NavigationLabels = {
 type SiteNavbarClientProps = {
     locale: string
     labels: NavigationLabels
-}
-
-type NavigationItem = {
-    id: 'home' | 'projects' | 'about' | 'contact'
-    label: string
-    href: string
 }
 
 function LanguageSwitcher({locale, label}: {locale: string; label: string}) {
@@ -95,16 +90,9 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
     const [currentHash, setCurrentHash] = useState('')
     const navRef = useRef<HTMLElement>(null)
     const menuButtonRef = useRef<HTMLButtonElement>(null)
-    const localizedHomePath = `/${locale}`
-    const projectsPath = `${localizedHomePath}/projects`
+    const navigationItems = getNavigationItems(locale)
+    const projectsPath = `/${locale}/projects`
     const isProjectsPage = pathname === projectsPath || pathname.startsWith(`${projectsPath}/`)
-
-    const navigationItems: NavigationItem[] = [
-        {id: 'home', label: labels.home, href: localizedHomePath},
-        {id: 'projects', label: labels.projects, href: projectsPath},
-        {id: 'about', label: labels.about, href: `${localizedHomePath}#about`},
-        {id: 'contact', label: labels.contact, href: '#contact'}
-    ]
 
     useEffect(() => {
         const updateHash = () => setCurrentHash(window.location.hash)
@@ -186,7 +174,7 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
                                             aria-current={getAriaCurrent(item)}
                                             onClick={() => handleNavigationClick(item)}
                                             className="nav-dropdown-link flex w-full items-center rounded-(--inner-radius) px-4 py-2 text-label-compact text-muted no-underline state-colors hover:bg-panel hover:text-ink aria-[current]:text-ink">
-                                            {item.label}
+                                            {labels[item.id]}
                                         </Link>
                                     </li>
                                 ))}
