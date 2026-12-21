@@ -10,6 +10,7 @@ export type Project = {
     slug: string
     title: string
     category: LocalizedText
+    categoryCompact?: LocalizedText
     tags: string[]
     summary: LocalizedText
     architecture: LocalizedText[]
@@ -32,6 +33,10 @@ export const projects: Project[] = [
         category: {
             en: 'Command-Line 24-Bit Image Processing Tool · Academic Team Project',
             vi: 'Công cụ xử lý ảnh BMP 24-bit dòng lệnh · Đồ án nhóm môn Cấu trúc dữ liệu & Giải thuật'
+        },
+        categoryCompact: {
+            en: '24-Bit BMP CLI · Academic Team Project',
+            vi: 'CLI xử lý BMP 24-bit · Đồ án nhóm'
         },
         tags: ['C++17', 'CMake', 'Ninja', 'Linear Algebra', 'CLI'],
         summary: {
