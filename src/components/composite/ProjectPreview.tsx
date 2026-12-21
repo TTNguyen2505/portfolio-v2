@@ -1,48 +1,38 @@
 import {clsx} from 'clsx'
-import {RollText} from '@/components/ui/RollText'
+import Image from 'next/image'
 
 const frames = {
-    featured: 'h-40 rounded-frame-inner bg-raised md:h-65 lg:h-75',
-    dialog: 'h-32 w-full shrink-0 rounded-card bg-panel md:h-40 lg:h-48',
-    page: 'min-h-64 rounded-frame bg-panel md:min-h-96'
+    featured: 'h-40 w-full rounded-frame-inner bg-canvas md:h-65 lg:h-75',
+    dialog: 'h-44 w-full shrink-0 rounded-card bg-canvas md:h-56 lg:h-64',
+    page: 'aspect-video w-full rounded-frame bg-canvas'
+}
+
+const imageSizes = {
+    featured: '(min-width: 64rem) 48rem, (min-width: 48rem) 36rem, 16rem',
+    dialog: '(min-width: 64rem) 44rem, (min-width: 48rem) 38rem, 100vw',
+    page: '(min-width: 90rem) 84rem, (min-width: 64rem) 74rem, 100vw'
 }
 
 type ProjectPreviewProps = {
+    src: string
     alt: string
-    label: string
     variant: keyof typeof frames
-    trigger?: 'inView' | 'ready' | 'immediate'
+    objectPosition?: 'top' | 'center'
+    priority?: boolean
 }
 
-export function ProjectPreview({alt, label, variant, trigger = 'inView'}: ProjectPreviewProps) {
+export function ProjectPreview({src, alt, variant, objectPosition = 'center', priority = false}: ProjectPreviewProps) {
     return (
-        <div
-            role="img"
-            aria-label={alt}
-            className={clsx(
-                'relative flex items-center justify-center overflow-hidden wireframe-hatch',
-                frames[variant]
-            )}>
-            <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 size-full stroke-line"
-                preserveAspectRatio="none"
-                viewBox="0 0 100 100">
-                <path
-                    d="M0 0L100 100M100 0L0 100"
-                    strokeWidth="0.4"
-                    strokeDasharray={variant === 'dialog' ? '2 2' : '2 10'}
-                />
-            </svg>
-            <RollText
-                trigger={trigger}
-                className={clsx(
-                    'preview-label',
-                    variant === 'featured' ? 'bg-panel' : 'bg-raised',
-                    variant === 'dialog' && 'text-label-compact'
-                )}>
-                {label}
-            </RollText>
+        <div className={clsx('relative overflow-hidden', frames[variant])}>
+            <Image
+                src={src}
+                alt={alt}
+                fill
+                priority={priority}
+                draggable={false}
+                sizes={imageSizes[variant]}
+                className={clsx('object-cover select-none', objectPosition === 'top' ? 'object-top' : 'object-center')}
+            />
         </div>
     )
 }

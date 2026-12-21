@@ -21,6 +21,8 @@ export type Project = {
     }
     previewLabel: LocalizedText
     previewAlt: LocalizedText
+    thumbnailSrc: string
+    thumbnailPosition?: 'top' | 'center'
     sourceUrl: string | null
     releaseUrl: string | null
     liveUrl: string | null
@@ -73,6 +75,7 @@ export const projects: Project[] = [
             en: 'Before and after comparison of BMP24 Processor geometric transformations alongside command-line output',
             vi: 'So sánh kết quả biến đổi hình học của BMP24 Processor kèm giao diện dòng lệnh'
         },
+        thumbnailSrc: '/Image/bmp24-processor-thumbnail.jpg',
         sourceUrl: null,
         releaseUrl: null,
         liveUrl: null
@@ -119,6 +122,7 @@ export const projects: Project[] = [
             en: 'WordSprint gameplay screen showing vocabulary puzzle cards and stage timer',
             vi: 'Màn hình chơi WordSprint hiển thị thẻ giải đố từ vựng và đồng hồ đếm ngược'
         },
+        thumbnailSrc: '/Image/word-sprint-thumbnail.png',
         sourceUrl: null,
         releaseUrl: null,
         liveUrl: null
@@ -162,9 +166,11 @@ export const projects: Project[] = [
             vi: '[ HÌNH XEM TRƯỚC · PORTFOLIO CÁ NHÂN ]'
         },
         previewAlt: {
-            en: 'Portfolio homepage showcasing technical foundations and featured projects',
-            vi: 'Giao diện trang chủ Portfolio hiển thị nền tảng kỹ thuật và các dự án nổi bật'
+            en: 'Portfolio homepage showing the hero introduction, language switcher, navigation menu, and showcase gallery',
+            vi: 'Giao diện trang chủ Portfolio hiển thị phần giới thiệu, nút chuyển ngôn ngữ, menu điều hướng và thư viện ảnh'
         },
+        thumbnailSrc: '/Image/portfolio-thumbnail.png',
+        thumbnailPosition: 'top',
         sourceUrl: 'https://github.com/TTNguyen2505/portfolio-v2',
         releaseUrl: null,
         liveUrl: null
@@ -183,7 +189,9 @@ export function getFeaturedProjects(locale: Locale) {
         tags: project.tags,
         summary: project.summary[locale],
         previewLabel: project.previewLabel[locale],
-        previewAlt: project.previewAlt[locale]
+        previewAlt: project.previewAlt[locale],
+        thumbnailSrc: project.thumbnailSrc,
+        thumbnailPosition: project.thumbnailPosition
     }))
 }
 

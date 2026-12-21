@@ -165,7 +165,7 @@ test('matches Featured Projects wireframe dimensions at mobile, tablet, and desk
 
         const dimensions = await page.locator('#featured-projects').evaluate((section) => {
             const article = section.querySelector('article')
-            const preview = article?.querySelector<HTMLElement>('[role="img"]')
+            const preview = article?.querySelector<HTMLElement>('img')
             const sideCards = section.querySelectorAll('button')
 
             return {

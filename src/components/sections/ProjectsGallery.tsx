@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {AnimatePresence, motion, useReducedMotion, type Transition} from 'motion/react'
+import Image from 'next/image'
 import {ArrowRight, X} from 'lucide-react'
 import {ProjectDetails} from '@/components/composite/ProjectDetails'
 import {RollText} from '@/components/ui/RollText'
@@ -18,39 +19,6 @@ type ProjectsGalleryLabels = ProjectDetailLabels & {
 type ProjectsGalleryProps = {
     locale: Locale
     labels: ProjectsGalleryLabels
-}
-
-function ProjectThumbnailIllustration({projectId}: {projectId: string}) {
-    return (
-        <svg aria-hidden="true" className="h-20 w-28 text-muted" viewBox="0 0 112 80" fill="none">
-            <rect x="8" y="8" width="96" height="64" rx="5" stroke="currentColor" strokeWidth="1.5" />
-            {projectId === 'wordsprint' ? (
-                <>
-                    <rect x="20" y="22" width="32" height="36" rx="4" className="fill-panel" />
-                    <rect x="60" y="22" width="32" height="36" rx="4" fill="currentColor" />
-                </>
-            ) : projectId === 'personal-portfolio' ? (
-                <>
-                    <path
-                        d="M22 26h50M22 40h68M22 54h28"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                    />
-                    <rect x="22" y="58" width="28" height="6" rx="3" fill="currentColor" />
-                </>
-            ) : (
-                <>
-                    <path
-                        d="M20 26h44M20 40h68M20 54h32"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                    />
-                </>
-            )}
-        </svg>
-    )
 }
 
 function ProjectDialogPanel({
@@ -152,13 +120,21 @@ export function ProjectsGallery({locale, labels}: ProjectsGalleryProps) {
                                 type="button"
                                 aria-label={`${labels.thumbnailAction}: ${project.title}`}
                                 onClick={() => openDetails(project)}
-                                className="group flex h-52 w-full flex-col items-center justify-center gap-4 rounded-card bg-panel wireframe-hatch p-card-compact text-ink state-colors hover:bg-raised md:h-80 md:gap-6 md:p-card lg:h-110">
-                                <ProjectThumbnailIllustration projectId={project.id} />
-                                <span className="flex flex-col items-center gap-2 font-mono text-mono-sm text-muted uppercase">
-                                    <RollText>{String(index + 1).padStart(2, '0')}</RollText>
-                                    <RollText delay={60} className="text-center">
+                                className="group flex h-full w-full flex-col gap-2 inset-frame bg-panel text-left text-ink state-colors hover:bg-raised md:gap-4">
+                                <div className="relative aspect-16/10 w-full overflow-hidden rounded-frame-inner bg-canvas">
+                                    <Image
+                                        src={project.thumbnailSrc}
+                                        alt=""
+                                        fill
+                                        sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 84vw"
+                                        className={`object-cover transition-transform duration-(--motion-enter-duration) ease-enter group-hover:scale-[1.03] motion-reduce:transition-none ${project.thumbnailPosition === 'top' ? 'object-top' : 'object-center'}`}
+                                    />
+                                </div>
+                                <span className="flex items-baseline justify-between gap-2 px-2 pb-2 font-mono text-mono-sm text-muted uppercase md:px-4 md:pb-2">
+                                    <RollText delay={60} className="text-ink">
                                         {project.title}
                                     </RollText>
+                                    <RollText className="shrink-0">{String(index + 1).padStart(2, '0')}</RollText>
                                 </span>
                             </button>
                         </li>
