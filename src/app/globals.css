@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
 @import '../styles/tokens.css';
 
 @theme inline {
@@ -124,16 +125,17 @@
         text-underline-offset: 0.15em;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-        html {
-            scroll-behavior: smooth;
-        }
+    html {
+        scroll-behavior: auto;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
-        }
+    * {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+        display: none;
     }
 }
 
@@ -156,7 +158,7 @@
 }
 
 @utility page-section {
-    @apply grid-page scroll-mt-anchor py-section-inset;
+    @apply grid-page py-section-inset;
 }
 
 @utility section-copy {

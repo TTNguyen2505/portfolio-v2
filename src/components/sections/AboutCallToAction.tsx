@@ -1,7 +1,7 @@
 import {ArrowDownRight, ArrowRight} from 'lucide-react'
 import Image from 'next/image'
 import {Button} from '@/components/ui/Button'
-import {SiteLink} from '@/components/ui/SiteLink'
+import {ScrollButton} from '@/components/ui/ScrollButton'
 import type {Locale} from '@/content/projects'
 
 type AboutCallToActionProps = {
@@ -46,12 +46,12 @@ export function AboutCallToAction({locale, heading, prompt, contactLabel, projec
 
                 <div className="relative flex items-center py-2">
                     <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line" />
-                    <SiteLink
-                        href="#contact"
-                        className="relative z-10 ml-2 action-primary size-28 shrink-0 flex-col gap-1 p-4 text-center text-balance md:ml-6 md:size-36 lg:ml-12 lg:size-40">
+                    <ScrollButton
+                        target="contact"
+                        className="relative z-10 ml-2 action-primary size-28 shrink-0 cursor-pointer flex-col gap-1 p-4 text-center text-balance md:ml-6 md:size-36 lg:ml-12 lg:size-40">
                         <span>{contactLabel}</span>
                         <ArrowRight aria-hidden="true" className="size-icon-inline shrink-0 lg:size-icon-control" />
-                    </SiteLink>
+                    </ScrollButton>
                 </div>
 
                 <div className="flex flex-col items-end gap-2 pt-2 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-4 md:pt-4">

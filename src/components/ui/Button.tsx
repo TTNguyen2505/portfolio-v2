@@ -91,7 +91,11 @@ type ButtonProps = {
     icon?: LucideIcon
     iconPosition?: 'start' | 'end'
     className?: string
-} & ({href: string | null} | (ComponentPropsWithoutRef<'button'> & {href?: never}))
+} & (
+    | {href: string | null; scrollTarget?: never}
+    | {scrollTarget: string; href?: never}
+    | (ComponentPropsWithoutRef<'button'> & {href?: never; scrollTarget?: never})
+)
 
 /** A null destination keeps the action visible as a disabled button until a URL is configured. */
 export function Button({
@@ -102,8 +106,9 @@ export function Button({
     className,
     ...props
 }: ButtonProps) {
+    const isScrollAction = props.scrollTarget !== undefined
     const nativeProps = props.href === undefined ? props : {disabled: !props.href}
-    const isDisabled = Boolean(nativeProps.disabled)
+    const isDisabled = !isScrollAction && Boolean('disabled' in nativeProps && nativeProps.disabled)
     const style = styles[isDisabled ? 'disabled' : variant]
     const words = children.trim().split(/\s+/).filter(Boolean)
     const iconOffset = Icon && iconPosition === 'start' ? 1 : 0
@@ -194,6 +199,14 @@ export function Button({
             )}
         </>
     )
+
+    if (props.scrollTarget) {
+        return (
+            <CurtainAction type="button" scrollTarget={props.scrollTarget} className={classes}>
+                {content}
+            </CurtainAction>
+        )
+    }
 
     if (props.href) {
         return (

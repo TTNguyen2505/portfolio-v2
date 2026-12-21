@@ -22,7 +22,7 @@ export default async function Home() {
             <main className="hero-section grid-page w-full flex-1 gap-y-content pt-4 pb-section-inset md:pt-6 lg:pt-8">
                 <section
                     id="about"
-                    className="hero-intro-section content-frame flex scroll-mt-anchor flex-col items-center gap-4 text-center md:gap-2 lg:gap-1">
+                    className="hero-intro-section content-frame flex flex-col items-center gap-4 text-center md:gap-2 lg:gap-1">
                     <div className="hero-eyebrow-badge meta-badge bg-panel px-2 text-label-compact text-balance md:px-4 md:py-2 lg:py-1">
                         <span className="hero-eyebrow-text-mobile md:hidden">{t('eyebrowShort')}</span>
                         <span className="hero-eyebrow-text-desktop hidden md:inline">{t('eyebrow')}</span>
@@ -37,7 +37,7 @@ export default async function Home() {
                     </p>
 
                     <div className="hero-action-group flex flex-wrap items-center justify-center gap-2 pt-1 md:gap-4 md:pt-4 lg:gap-2 lg:pt-2">
-                        <Button href="#foundations" icon={ArrowDown} className="hero-primary-cta">
+                        <Button scrollTarget="foundations" icon={ArrowDown} className="hero-primary-cta">
                             {t('ctaPrimary')}
                         </Button>
                         <Button

@@ -12,11 +12,13 @@ import {
 } from 'motion/react'
 import {useEffect, useRef, useState, type ComponentPropsWithoutRef, type PointerEvent as ReactPointerEvent} from 'react'
 import {SiteLink} from './SiteLink'
+import {scrollToTarget} from '@/lib/lenis'
 
 /**
  * Mirrors `--motion-ease-curtain` and `--motion-curtain-duration` in `src/styles/tokens.css`.
  */
-const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const
+export const EASE_CURTAIN = [0.65, 0, 0.35, 1] as const
+export const CURTAIN_SKEW_TRANSFORM = 'skewX(-24deg)'
 const CURTAIN_DURATION_S = 0.52
 
 const FULL_CURTAIN_TRANSITION: Transition = {
@@ -40,7 +42,7 @@ export function SkewCurtain({scaleX, originX, radiusClass, bleedClass = '-inset-
             <motion.span
                 style={{scaleX, originX}}
                 transformTemplate={(_, generated) =>
-                    generated === 'none' ? 'skewX(-24deg)' : `skewX(-24deg) ${generated}`
+                    generated === 'none' ? CURTAIN_SKEW_TRANSFORM : `${CURTAIN_SKEW_TRANSFORM} ${generated}`
                 }
                 className={clsx(
                     'absolute inset-y-0 bg-accent will-change-transform group-active:bg-accent-pressed',
@@ -150,8 +152,8 @@ export function useHoverCurtain(enabled = true) {
 }
 
 type CurtainActionProps = (
-    | ({href: string} & Omit<ComponentPropsWithoutRef<'a'>, 'href'>)
-    | ({href?: undefined} & ComponentPropsWithoutRef<'button'>)
+    | ({href: string; scrollTarget?: never} & Omit<ComponentPropsWithoutRef<'a'>, 'href'>)
+    | ({href?: undefined; scrollTarget?: string} & ComponentPropsWithoutRef<'button'>)
 ) & {
     disabled?: boolean
 }
@@ -162,9 +164,11 @@ type CurtainActionProps = (
  */
 export function CurtainAction({
     href,
+    scrollTarget,
     disabled = false,
     onPointerEnter,
     onPointerLeave,
+    onClick,
     children,
     ...props
 }: CurtainActionProps) {
@@ -178,6 +182,7 @@ export function CurtainAction({
                 href={href}
                 {...anchorProps}
                 data-hovered={hoveredAttr}
+                onClick={onClick as never}
                 onPointerEnter={(event) => {
                     curtain.handlePointerEnter(event)
                     onPointerEnter?.(event as never)
@@ -197,8 +202,15 @@ export function CurtainAction({
         <button
             type="button"
             disabled={disabled}
+            data-scroll-target={scrollTarget}
             {...buttonProps}
             data-hovered={hoveredAttr}
+            onClick={(event) => {
+                if (scrollTarget && !disabled) {
+                    scrollToTarget(scrollTarget)
+                }
+                onClick?.(event as never)
+            }}
             onPointerEnter={(event) => {
                 curtain.handlePointerEnter(event)
                 onPointerEnter?.(event as never)

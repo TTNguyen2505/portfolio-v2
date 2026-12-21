@@ -52,7 +52,7 @@ export async function SiteFooter() {
                     <p className="meta-badge justify-self-start bg-canvas text-label-compact">
                         {navigation('contact')}
                     </p>
-                    <Button href="#top" variant="secondary" icon={ArrowUp} className="md:row-span-2">
+                    <Button scrollTarget="top" variant="secondary" icon={ArrowUp} className="md:row-span-2">
                         {t('backToTop')}
                     </Button>
                     <div className="col-span-full grid max-w-prose gap-2 md:col-span-1">
