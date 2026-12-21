@@ -126,7 +126,7 @@ test('renders Featured Projects in both languages and navigates to the matching 
         await expect(page.locator('#featured-projects button').filter({hasText: 'Portfolio'})).toBeVisible()
         const mainCard = await page.locator('#featured-projects article').boundingBox()
         expect(mainCard?.width).toBe(264)
-        await expect(page.locator('#featured-projects article')).toHaveCSS('background-color', 'rgb(216, 214, 210)')
+        await expect(page.locator('#featured-projects article')).toHaveCSS('background-color', 'rgb(161, 255, 97)')
         const deckButtons = page.locator('#featured-projects button')
         const leftCard = await deckButtons.nth(0).boundingBox()
         const rightCard = await deckButtons.nth(1).boundingBox()

@@ -1,3 +1,4 @@
+import {FooterLink} from '@/components/ui/FooterLink'
 import {ScrollButton} from '@/components/ui/ScrollButton'
 import {SiteLink} from '@/components/ui/SiteLink'
 
@@ -7,8 +8,8 @@ const styles = {
         link: 'nav-dropdown-link flex w-full items-center rounded-frame-inner px-4 py-2 text-label-compact text-on-inverse-muted no-underline state-colors hover:bg-accent hover:text-on-accent'
     },
     footer: {
-        list: 'mt-1 grid gap-x-4 gap-y-1 md:mt-2 md:grid-cols-2 lg:gap-x-6',
-        link: 'inline-flex min-h-6 cursor-pointer items-center text-accent-ink no-underline hover:underline'
+        list: 'mt-2 grid gap-x-4 gap-y-2 md:mt-4 md:grid-cols-2 lg:gap-x-8',
+        link: 'min-h-8 text-label-md uppercase md:min-h-10 md:text-label-lg'
     }
 }
 
@@ -24,25 +25,46 @@ type LinkListProps = {
 
 export function LinkList({items, variant, currentHref, onNavigate}: LinkListProps) {
     const {list, link} = styles[variant]
+    const isFooter = variant === 'footer'
+
     return (
         <ul className={list}>
             {items.map((item) => (
                 <li key={item.href ?? item.scrollTarget}>
                     {item.href ? (
-                        <SiteLink
-                            href={item.href}
-                            className={link}
-                            aria-current={currentHref === item.href ? 'page' : undefined}
-                            onClick={onNavigate && (() => onNavigate(item.href))}>
-                            {item.label}
-                        </SiteLink>
+                        isFooter ? (
+                            <FooterLink
+                                href={item.href}
+                                className={link}
+                                aria-current={currentHref === item.href ? 'page' : undefined}
+                                onClick={onNavigate && (() => onNavigate(item.href))}>
+                                {item.label}
+                            </FooterLink>
+                        ) : (
+                            <SiteLink
+                                href={item.href}
+                                className={link}
+                                aria-current={currentHref === item.href ? 'page' : undefined}
+                                onClick={onNavigate && (() => onNavigate(item.href))}>
+                                {item.label}
+                            </SiteLink>
+                        )
                     ) : item.scrollTarget ? (
-                        <ScrollButton
-                            target={item.scrollTarget}
-                            className={link}
-                            onClick={onNavigate && (() => onNavigate(item.scrollTarget))}>
-                            {item.label}
-                        </ScrollButton>
+                        isFooter ? (
+                            <FooterLink
+                                scrollTarget={item.scrollTarget}
+                                className={link}
+                                onClick={onNavigate && (() => onNavigate(item.scrollTarget))}>
+                                {item.label}
+                            </FooterLink>
+                        ) : (
+                            <ScrollButton
+                                target={item.scrollTarget}
+                                className={link}
+                                onClick={onNavigate && (() => onNavigate(item.scrollTarget))}>
+                                {item.label}
+                            </ScrollButton>
+                        )
                     ) : null}
                 </li>
             ))}

@@ -12,7 +12,10 @@ import {
 } from 'motion/react'
 import {useEffect, useRef, useState, type ComponentPropsWithoutRef, type PointerEvent as ReactPointerEvent} from 'react'
 import {SiteLink} from './SiteLink'
+import {useMagnetic} from './useMagnetic'
 import {scrollToTarget} from '@/lib/lenis'
+
+const MotionSiteLink = motion.create(SiteLink)
 
 /**
  * Mirrors `--motion-ease-curtain` and `--motion-curtain-duration` in `src/styles/tokens.css`.
@@ -167,43 +170,66 @@ export function CurtainAction({
     scrollTarget,
     disabled = false,
     onPointerEnter,
+    onPointerMove,
     onPointerLeave,
     onClick,
     children,
     ...props
 }: CurtainActionProps) {
     const curtain = useHoverCurtain(!disabled)
+    const magnetic = useMagnetic({enabled: !disabled, outerX: 8, outerY: 5, innerX: 4, innerY: 3})
     const hoveredAttr = curtain.isHovered ? 'true' : undefined
 
+    const wrappedChildren = (
+        <motion.span
+            style={magnetic.innerStyle}
+            className="relative z-10 flex size-full [flex-direction:inherit] items-center justify-center gap-[inherit] will-change-transform">
+            {children}
+        </motion.span>
+    )
+
     if (href) {
-        const anchorProps = props as ComponentPropsWithoutRef<'a'>
+        const anchorProps = props as Omit<
+            ComponentPropsWithoutRef<'a'>,
+            'onAnimationStart' | 'onDrag' | 'onDragStart' | 'onDragEnd' | 'style'
+        >
         return (
-            <SiteLink
+            <MotionSiteLink
                 href={href}
                 {...anchorProps}
+                style={magnetic.outerStyle}
                 data-hovered={hoveredAttr}
                 onClick={onClick as never}
                 onPointerEnter={(event) => {
                     curtain.handlePointerEnter(event)
                     onPointerEnter?.(event as never)
                 }}
+                onPointerMove={(event) => {
+                    magnetic.handlePointerMove(event)
+                    onPointerMove?.(event as never)
+                }}
                 onPointerLeave={(event) => {
                     curtain.handlePointerLeave(event)
+                    magnetic.handlePointerLeave(event)
                     onPointerLeave?.(event as never)
                 }}>
                 <SkewCurtain scaleX={curtain.scaleX} originX={curtain.originX} radiusClass="rounded-control" />
-                {children}
-            </SiteLink>
+                {wrappedChildren}
+            </MotionSiteLink>
         )
     }
 
-    const buttonProps = props as ComponentPropsWithoutRef<'button'>
+    const buttonProps = props as Omit<
+        ComponentPropsWithoutRef<'button'>,
+        'onAnimationStart' | 'onDrag' | 'onDragStart' | 'onDragEnd' | 'style'
+    >
     return (
-        <button
+        <motion.button
             type="button"
             disabled={disabled}
             data-scroll-target={scrollTarget}
             {...buttonProps}
+            style={magnetic.outerStyle}
             data-hovered={hoveredAttr}
             onClick={(event) => {
                 if (scrollTarget && !disabled) {
@@ -215,14 +241,19 @@ export function CurtainAction({
                 curtain.handlePointerEnter(event)
                 onPointerEnter?.(event as never)
             }}
+            onPointerMove={(event) => {
+                magnetic.handlePointerMove(event)
+                onPointerMove?.(event as never)
+            }}
             onPointerLeave={(event) => {
                 curtain.handlePointerLeave(event)
+                magnetic.handlePointerLeave(event)
                 onPointerLeave?.(event as never)
             }}>
             {!disabled && (
                 <SkewCurtain scaleX={curtain.scaleX} originX={curtain.originX} radiusClass="rounded-control" />
             )}
-            {children}
-        </button>
+            {wrappedChildren}
+        </motion.button>
     )
 }

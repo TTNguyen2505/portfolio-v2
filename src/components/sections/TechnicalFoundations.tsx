@@ -4,6 +4,7 @@ import {clsx} from 'clsx'
 import {AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue} from 'motion/react'
 import Image from 'next/image'
 import {Fragment, useEffect, useRef, useState, useSyncExternalStore} from 'react'
+import {Eyebrow} from '@/components/ui/Eyebrow'
 import {RollText} from '@/components/ui/RollText'
 import {scrollWithLenis} from '@/lib/lenis'
 import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
@@ -131,7 +132,7 @@ function StackedDiagramCard({
     return (
         <motion.div
             style={{y, scale, opacity, zIndex: index + 1}}
-            className="absolute inset-0 flex origin-top items-center justify-center overflow-hidden rounded-frame border border-line/70 bg-raised will-change-transform">
+            className="absolute inset-0 flex origin-top items-center justify-center overflow-hidden rounded-frame bg-raised will-change-transform">
             <div className="relative size-full">
                 <Image
                     src={pillar.figureSrc}
@@ -149,8 +150,8 @@ function StackedDiagramCard({
 function StaticPillarCard({pillar, index}: {pillar: FoundationPillar; index: number}) {
     return (
         <article className="flex w-full flex-col gap-4 md:grid md:grid-cols-12 md:items-stretch lg:gap-6">
-            <div className="order-2 flex flex-col justify-end gap-2 rounded-frame bg-panel p-card-compact md:order-1 md:col-span-5 md:p-card lg:col-span-4 lg:p-8">
-                <RollText as="p" className="text-body-sm text-pretty text-muted lg:text-body-md">
+            <div className="order-2 flex flex-col justify-end gap-2 rounded-frame bg-accent p-card-compact text-on-accent md:order-1 md:col-span-5 md:p-card lg:col-span-4 lg:p-8">
+                <RollText as="p" className="text-body-sm text-pretty text-on-accent lg:text-body-md">
                     {pillar.paragraph}
                 </RollText>
                 <RollText as="h3" delay={80} className="text-title-lg text-balance">
@@ -159,7 +160,7 @@ function StaticPillarCard({pillar, index}: {pillar: FoundationPillar; index: num
             </div>
 
             <div className="order-1 md:order-2 md:col-span-7 lg:col-span-8">
-                <div className="relative aspect-16/9 w-full overflow-hidden rounded-frame border border-line/70 bg-raised">
+                <div className="relative aspect-16/9 w-full overflow-hidden rounded-frame bg-raised">
                     <Image
                         src={pillar.figureSrc}
                         alt={pillar.figureLabel}
@@ -258,11 +259,11 @@ function InteractiveFoundationsStack({pillars}: {pillars: FoundationPillar[]}) {
         <div ref={trackRef} className="foundations-stack-track relative h-[260svh] w-full lg:h-[280svh]">
             <div className="sticky top-anchor flex items-center py-2">
                 <article className="foundations-stack-card flex w-full flex-col gap-3 md:grid md:grid-cols-12 md:items-stretch md:gap-4 lg:gap-6">
-                    <div className="order-2 flex flex-col justify-between gap-4 rounded-frame bg-panel p-card-compact md:order-1 md:col-span-5 md:gap-8 md:p-card lg:col-span-4 lg:p-8">
-                        <div aria-hidden="true" className="h-1 w-full overflow-hidden rounded-control bg-line">
+                    <div className="order-2 flex flex-col justify-between gap-4 rounded-frame bg-accent p-card-compact text-on-accent md:order-1 md:col-span-5 md:gap-8 md:p-card lg:col-span-4 lg:p-8">
+                        <div aria-hidden="true" className="h-1 w-full overflow-hidden rounded-control bg-on-accent/25">
                             <motion.div
                                 style={{scaleX: progressScaleX}}
-                                className="h-full origin-left rounded-control bg-ink will-change-transform"
+                                className="h-full origin-left rounded-control bg-on-accent will-change-transform"
                             />
                         </div>
 
@@ -271,7 +272,7 @@ function InteractiveFoundationsStack({pillars}: {pillars: FoundationPillar[]}) {
                                 <motion.div
                                     key={activePillar.id}
                                     className="col-start-1 row-start-1 flex flex-col gap-1 md:gap-2">
-                                    <p className="text-body-sm text-pretty text-muted lg:text-body-md">
+                                    <p className="text-body-sm text-pretty text-on-accent lg:text-body-md">
                                         <RollingWords
                                             text={activePillar.paragraph}
                                             direction={direction}
@@ -326,9 +327,7 @@ export function TechnicalFoundations({content}: {content: TechnicalFoundationsCo
         <section id="foundations" aria-label={content.eyebrow} className="page-section">
             <div className="content-frame flex flex-col items-center gap-content">
                 <div className="flex max-w-prose flex-col items-center gap-2 text-center md:gap-4">
-                    <RollText as="p" className="meta-badge bg-panel">
-                        {content.eyebrow}
-                    </RollText>
+                    <Eyebrow>{content.eyebrow}</Eyebrow>
                     <RollText as="h2" delay={60} className="text-headline-lg text-balance">
                         {content.heading}
                     </RollText>
