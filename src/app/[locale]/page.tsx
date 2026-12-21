@@ -5,6 +5,7 @@ import {HeroShowcaseGallery} from '@/components/sections/HeroShowcaseGallery'
 import {TechnicalFoundations} from '@/components/sections/TechnicalFoundations'
 import {FeaturedProjects} from '@/components/sections/FeaturedProjects'
 import {Button} from '@/components/ui/Button'
+import {RollText} from '@/components/ui/RollText'
 import {profile} from '@/content/profile'
 import {getFeaturedProjects, type Locale} from '@/content/projects'
 
@@ -24,17 +25,29 @@ export default async function Home() {
                     id="about"
                     className="hero-intro-section content-frame flex flex-col items-center gap-4 text-center md:gap-2 lg:gap-1">
                     <div className="hero-eyebrow-badge meta-badge bg-panel px-2 text-label-compact text-balance md:px-4 md:py-2 lg:py-1">
-                        <span className="hero-eyebrow-text-mobile md:hidden">{t('eyebrowShort')}</span>
-                        <span className="hero-eyebrow-text-desktop hidden md:inline">{t('eyebrow')}</span>
+                        <RollText trigger="ready" delay={40} className="hero-eyebrow-text-mobile md:hidden">
+                            {t('eyebrowShort')}
+                        </RollText>
+                        <RollText trigger="ready" delay={40} className="hero-eyebrow-text-desktop hidden md:inline">
+                            {t('eyebrow')}
+                        </RollText>
                     </div>
 
-                    <h1 className="hero-display-headline enter-heading max-w-5xl py-2 text-headline-md leading-compact text-balance text-ink md:text-headline-lg">
+                    <RollText
+                        as="h1"
+                        trigger="ready"
+                        delay={120}
+                        className="hero-display-headline max-w-5xl py-2 text-headline-md leading-compact text-balance text-ink md:text-headline-lg">
                         {t('greeting')}
-                    </h1>
+                    </RollText>
 
-                    <p className="hero-intro-copy max-w-prose text-body-sm text-pretty text-muted md:text-body-md">
+                    <RollText
+                        as="p"
+                        trigger="ready"
+                        delay={240}
+                        className="hero-intro-copy max-w-prose text-body-sm text-pretty text-muted md:text-body-md">
                         {t('description')}
-                    </p>
+                    </RollText>
 
                     <div className="hero-action-group flex flex-wrap items-center justify-center gap-2 pt-4 md:gap-4 md:pt-8 lg:gap-2 lg:pt-12">
                         <Button scrollTarget="foundations" icon={ArrowDown} className="hero-primary-cta">

@@ -12,6 +12,7 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
     type PointerEvent as ReactPointerEvent
 } from 'react'
+import {RollText} from '@/components/ui/RollText'
 import {SiteLink} from '@/components/ui/SiteLink'
 
 export type HeroShowcaseSlide = {
@@ -415,24 +416,42 @@ export function HeroShowcaseGallery({
                         onPointerEnter={() => setIsCursorVisible(false)}
                         className="hero-university-card rounded-card bg-inverse p-card-compact md:absolute md:top-6 md:left-6 md:max-w-55 lg:max-w-60">
                         <header className="mb-1">
-                            <h2 className="hero-university-title text-title-lg text-on-inverse md:text-body-lg md:leading-(--leading-title) md:font-heading">
+                            <RollText
+                                as="h2"
+                                trigger="ready"
+                                delay={360}
+                                className="hero-university-title text-title-lg text-on-inverse md:text-body-lg md:leading-(--leading-title) md:font-heading">
                                 {universityTitle}
-                            </h2>
+                            </RollText>
                         </header>
-                        <p className="hero-university-subtitle text-body-sm text-balance text-on-inverse-muted">
+                        <RollText
+                            as="p"
+                            trigger="ready"
+                            delay={420}
+                            className="hero-university-subtitle text-body-sm text-balance text-on-inverse-muted">
                             {universitySubtitle}
-                        </p>
+                        </RollText>
                     </article>
 
                     <article
                         onPointerEnter={() => setIsCursorVisible(false)}
                         className="hero-quote-card rounded-card bg-selection p-card-compact md:absolute md:right-6 md:bottom-20 md:max-w-65 lg:bottom-8 lg:max-w-70">
                         <header className="mb-1">
-                            <h2 className="hero-quote-label text-label-md text-on-selection">{quoteLabel}</h2>
+                            <RollText
+                                as="h2"
+                                trigger="ready"
+                                delay={400}
+                                className="hero-quote-label text-label-md text-on-selection">
+                                {quoteLabel}
+                            </RollText>
                         </header>
-                        <p className="hero-quote-text font-hand text-body-md leading-(--leading-annotation) text-balance text-on-selection">
+                        <RollText
+                            as="p"
+                            trigger="ready"
+                            delay={460}
+                            className="hero-quote-text font-hand text-body-md leading-(--leading-annotation) text-balance text-on-selection">
                             {quoteText}
-                        </p>
+                        </RollText>
                     </article>
                 </div>
 

@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from 'react'
 import {AnimatePresence, motion, useReducedMotion, type Transition} from 'motion/react'
 import {ArrowRight, X} from 'lucide-react'
 import {ProjectDetails} from '@/components/composite/ProjectDetails'
+import {RollText} from '@/components/ui/RollText'
 import {projects, type Locale, type Project} from '@/content/projects'
 import type {ProjectDetailLabels} from '@/i18n/projects'
 
@@ -78,16 +79,25 @@ function ProjectDialogPanel({
                     <p className="font-mono text-body-sm wrap-anywhere text-muted uppercase">
                         {project.categoryCompact ? (
                             <>
-                                <span className="sm:hidden">{project.categoryCompact[locale]}</span>
-                                <span className="hidden sm:inline">{project.category[locale]}</span>
+                                <RollText trigger="immediate" className="sm:hidden">
+                                    {project.categoryCompact[locale]}
+                                </RollText>
+                                <RollText trigger="immediate" className="hidden sm:inline">
+                                    {project.category[locale]}
+                                </RollText>
                             </>
                         ) : (
-                            project.category[locale]
+                            <RollText trigger="immediate">{project.category[locale]}</RollText>
                         )}
                     </p>
-                    <h2 id="project-details-heading" className="text-headline-md text-balance wrap-anywhere">
+                    <RollText
+                        as="h2"
+                        id="project-details-heading"
+                        trigger="immediate"
+                        delay={60}
+                        className="text-headline-md text-balance wrap-anywhere">
                         {project.title}
-                    </h2>
+                    </RollText>
                 </div>
                 <button
                     type="button"
@@ -145,15 +155,17 @@ export function ProjectsGallery({locale, labels}: ProjectsGalleryProps) {
                                 className="group flex h-52 w-full flex-col items-center justify-center gap-4 rounded-card bg-panel wireframe-hatch p-card-compact text-ink state-colors hover:bg-raised md:h-80 md:gap-6 md:p-card lg:h-110">
                                 <ProjectThumbnailIllustration projectId={project.id} />
                                 <span className="flex flex-col items-center gap-2 font-mono text-mono-sm text-muted uppercase">
-                                    <span>{String(index + 1).padStart(2, '0')}</span>
-                                    <span className="text-center">{project.title}</span>
+                                    <RollText>{String(index + 1).padStart(2, '0')}</RollText>
+                                    <RollText delay={60} className="text-center">
+                                        {project.title}
+                                    </RollText>
                                 </span>
                             </button>
                         </li>
                     ))}
                 </ul>
                 <p className="mt-4 flex items-center justify-end gap-2 text-right font-mono text-body-sm text-muted uppercase">
-                    {labels.thumbnailHint}
+                    <RollText>{labels.thumbnailHint}</RollText>
                     <ArrowRight aria-hidden="true" className="size-icon-inline" />
                 </p>
             </section>

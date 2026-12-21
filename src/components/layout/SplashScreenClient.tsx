@@ -3,6 +3,12 @@
 import {useMotionValue, type AnimationPlaybackControlsWithThen} from 'motion/react'
 import {useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react'
 import {
+    isSplashDoneServerSnapshot,
+    isSplashDoneSnapshot,
+    markSplashComplete,
+    subscribeTransitionState
+} from '@/lib/transitionState'
+import {
     CurtainOverlay,
     TEXT_HOLD_DURATION_MS,
     animateCurtainExit,
@@ -13,40 +19,12 @@ import {
     resetWordNodes
 } from './CurtainOverlay'
 
-/**
- * Tracks completion in memory so client-side navigation and Next.js `[locale]`
- * segment swaps do not replay the splash screen while full reloads still do.
- */
-let hasPlayedSplash = false
-const splashListeners = new Set<() => void>()
-
-function subscribeToSplash(listener: () => void) {
-    splashListeners.add(listener)
-    return () => {
-        splashListeners.delete(listener)
-    }
-}
-
-function getSplashDoneSnapshot() {
-    return hasPlayedSplash || window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
-function getSplashDoneServerSnapshot() {
-    return false
-}
-
-function markSplashComplete() {
-    if (hasPlayedSplash) return
-    hasPlayedSplash = true
-    for (const listener of splashListeners) listener()
-}
-
 type SplashScreenClientProps = {
     message: string
 }
 
 export function SplashScreenClient({message}: SplashScreenClientProps) {
-    const isDone = useSyncExternalStore(subscribeToSplash, getSplashDoneSnapshot, getSplashDoneServerSnapshot)
+    const isDone = useSyncExternalStore(subscribeTransitionState, isSplashDoneSnapshot, isSplashDoneServerSnapshot)
     const [isExitingCurtain, setIsExitingCurtain] = useState(false)
     const messageRef = useRef<HTMLParagraphElement>(null)
     const curtainScaleX = useMotionValue(1)

@@ -4,6 +4,7 @@ import {useMotionValue, type AnimationPlaybackControlsWithThen} from 'motion/rea
 import {usePathname, useRouter} from 'next/navigation'
 import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {scrollWithLenis} from '@/lib/lenis'
+import {markPageTransitionEnd, markPageTransitionStart} from '@/lib/transitionState'
 import {
     CurtainOverlay,
     PAGE_CURTAIN_EXIT_DURATION_S,
@@ -153,6 +154,7 @@ export function PageTransitionClient({locale, segments}: PageTransitionClientPro
         let routeTimeoutId: number | undefined
         let activeAnimation: AnimationPlaybackControlsWithThen | null = null
         const unlockScroll = lockPageScroll()
+        markPageTransitionStart()
 
         curtainOriginX.jump(0)
         curtainScaleX.jump(0)
@@ -218,6 +220,7 @@ export function PageTransitionClient({locale, segments}: PageTransitionClientPro
 
             unlockScroll()
             isTransitioningRef.current = false
+            markPageTransitionEnd()
             setActiveTransition(null)
         }
 
@@ -230,6 +233,7 @@ export function PageTransitionClient({locale, segments}: PageTransitionClientPro
             pendingRouteWaitRef.current = null
             activeAnimation?.stop()
             unlockScroll()
+            markPageTransitionEnd()
             isTransitioningRef.current = false
         }
     }, [activeTransition, curtainOriginX, curtainScaleX, router])

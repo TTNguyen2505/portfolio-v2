@@ -74,6 +74,7 @@
     --time-15: calc(var(--seed-duration-unit) * 15);
     --time-18: calc(var(--seed-duration-unit) * 18);
     --time-26: calc(var(--seed-duration-unit) * 26);
+    --time-34: calc(var(--seed-duration-unit) * 34);
 
     --bg-page: var(--neutral-off-white);
     --bg-container: var(--neutral-100);
@@ -161,6 +162,7 @@
     --motion-enter-duration: var(--time-15);
     --motion-nav-enter-duration: var(--time-18);
     --motion-curtain-duration: var(--time-26);
+    --motion-text-roll-duration: var(--time-34);
     --motion-enter-offset: var(--space-2);
     --motion-sequence-step: var(--seed-stagger-unit);
     --motion-ease-state: cubic-bezier(0.2, 0, 0, 1);
