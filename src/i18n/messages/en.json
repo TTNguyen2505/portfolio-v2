@@ -25,6 +25,7 @@
         "ctaPrimary": "Explore",
         "ctaSecondary": "View CV",
         "galleryLabel": "Hero showcase gallery",
+        "galleryDrag": "Drag",
         "galleryPreviousSlide": "Previous slide",
         "galleryNextSlide": "Next slide",
         "gallerySlideLabel": "Show slide {index}",

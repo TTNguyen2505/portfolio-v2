@@ -52,24 +52,25 @@ export default async function Home() {
 
                 <HeroShowcaseGallery
                     galleryLabel={t('galleryLabel')}
+                    dragLabel={t('galleryDrag')}
                     slides={[
                         {
                             id: 'portrait',
-                            src: '/Image/hero-portrait.png',
+                            src: '/Image/avatar-vector.svg',
                             alt: t('gallerySlides.portrait'),
-                            fit: 'contain',
+                            fit: 'cover',
                             buttonLabel: t('gallerySlideLabel', {index: 1})
                         },
                         {
                             id: 'workspace',
-                            src: '/Image/hero-workspace.jpeg',
+                            src: '/Image/hero-workspace.webp',
                             alt: t('gallerySlides.workspace'),
-                            fit: 'contain',
+                            fit: 'cover',
                             buttonLabel: t('gallerySlideLabel', {index: 2})
                         },
                         {
                             id: 'campus',
-                            src: '/Image/hero-campus.jpeg',
+                            src: '/Image/hero-campus.webp',
                             alt: t('gallerySlides.campus'),
                             fit: 'cover',
                             buttonLabel: t('gallerySlideLabel', {index: 3})
