@@ -4,7 +4,6 @@ import {AboutCallToAction} from '@/components/sections/AboutCallToAction'
 import {AboutStory} from '@/components/sections/AboutStory'
 import {HowIWork} from '@/components/sections/HowIWork'
 import {MyPlan} from '@/components/sections/MyPlan'
-import {profile} from '@/content/profile'
 import {roadmap} from '@/content/roadmap'
 import {locales} from '@/i18n/config'
 
@@ -66,7 +65,6 @@ export default async function AboutPage() {
                 prompt={t('About.cta.prompt')}
                 contactLabel={t('About.contact')}
                 projectsLabel={t('About.cta.projects')}
-                email={profile.email}
             />
         </main>
     )

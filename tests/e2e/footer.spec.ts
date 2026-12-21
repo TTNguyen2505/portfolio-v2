@@ -1,5 +1,32 @@
 import {expect, test} from '@playwright/test'
 
+test('the menu and footer share localized destinations and keep Contact on the current URL', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'reduce'})
+    for (const locale of ['en', 'vi']) {
+        const path = `/${locale}/projects/wordsprint?ref=work`
+        await page.goto(path)
+        const toggle = page.getByRole('banner').getByRole('button')
+        const menu = page.getByRole('banner').getByRole('link')
+        const directory = page.locator('nav[aria-labelledby="footer-navigation"]').getByRole('link')
+        await toggle.press('Enter')
+        await expect(menu).toHaveCount(4)
+        await expect(directory).toHaveText(await menu.allTextContents())
+        for (const [index, href] of [`/${locale}`, `/${locale}/projects`, `/${locale}/about`, '#contact'].entries()) {
+            await expect(menu.nth(index)).toHaveAttribute('href', href)
+            await expect(directory.nth(index)).toHaveAttribute('href', href)
+        }
+        await expect(menu.nth(1)).toHaveAttribute('aria-current', 'page')
+        await menu.last().press('Enter')
+        await expect(page).toHaveURL(`${path}#contact`)
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        await toggle.press('Enter')
+        await expect(menu.last()).toHaveAttribute('aria-current', 'location')
+        await expect(menu.nth(1)).not.toHaveAttribute('aria-current')
+        await page.keyboard.press('Escape')
+        await expect(toggle).toBeFocused()
+    }
+})
+
 test('the footer fits both languages and rearranges the directory at tablet width', async ({page}) => {
     for (const locale of ['en', 'vi']) {
         await page.goto(`/${locale}#contact`)

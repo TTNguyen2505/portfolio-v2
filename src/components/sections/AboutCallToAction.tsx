@@ -1,6 +1,7 @@
 import {ArrowDownRight, ArrowRight} from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import {Button} from '@/components/ui/Button'
+import {SiteLink} from '@/components/ui/SiteLink'
 import type {Locale} from '@/content/projects'
 
 type AboutCallToActionProps = {
@@ -9,17 +10,9 @@ type AboutCallToActionProps = {
     prompt: string
     contactLabel: string
     projectsLabel: string
-    email: string
 }
 
-export function AboutCallToAction({
-    locale,
-    heading,
-    prompt,
-    contactLabel,
-    projectsLabel,
-    email
-}: AboutCallToActionProps) {
+export function AboutCallToAction({locale, heading, prompt, contactLabel, projectsLabel}: AboutCallToActionProps) {
     return (
         <section id="connect" aria-labelledby="connect-heading" className="grid-page scroll-mt-24 py-8 lg:py-12">
             <div className="col-text hero-frame flex flex-col gap-8">
@@ -55,29 +48,18 @@ export function AboutCallToAction({
 
                 <div className="relative flex items-center py-2">
                     <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line" />
-                    <a
+                    <SiteLink
                         href="#contact"
-                        className="relative z-10 ml-2 flex size-28 shrink-0 flex-col items-center justify-center gap-1 rounded-control bg-accent p-4 text-center text-label-compact text-on-accent no-underline state-colors hover:bg-accent-pressed active:bg-accent-pressed md:ml-6 md:size-36 lg:ml-12 lg:size-40">
-                        <span className="text-balance">{contactLabel}</span>
+                        className="relative z-10 ml-2 action-primary size-28 shrink-0 flex-col gap-1 p-4 text-center text-balance md:ml-6 md:size-36 lg:ml-12 lg:size-40">
+                        <span>{contactLabel}</span>
                         <ArrowRight aria-hidden="true" size={16} className="shrink-0 lg:size-5" />
-                    </a>
+                    </SiteLink>
                 </div>
 
                 <div className="flex flex-col items-end gap-2 pt-2 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-4 md:pt-4">
-                    <Link href={`/${locale}/projects`} className="action-secondary hero-action lg:gap-4">
+                    <Button href={`/${locale}/projects`} variant="secondary" icon={ArrowRight}>
                         {projectsLabel}
-                        <span
-                            aria-hidden="true"
-                            className="grid size-5 shrink-0 place-items-center rounded-control bg-panel md:size-6">
-                            <ArrowRight size={14} className="md:size-4" />
-                        </span>
-                    </Link>
-
-                    <a
-                        href={`mailto:${email}`}
-                        className="inline-flex min-h-8 max-w-full items-center justify-center rounded-control bg-panel px-4 py-1 text-label-compact text-muted no-underline state-colors hover:bg-raised hover:text-ink active:bg-raised md:min-h-11 md:px-6 md:py-2">
-                        {email}
-                    </a>
+                    </Button>
                 </div>
             </div>
         </section>

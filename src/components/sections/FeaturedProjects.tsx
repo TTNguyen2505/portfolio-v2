@@ -1,9 +1,10 @@
 'use client'
 
 import {ArrowRight, ArrowUpRight} from 'lucide-react'
-import Link from 'next/link'
 import {useState} from 'react'
-import type {Locale, Project} from '@/content/projects'
+import {ProjectPreview} from '@/components/composite/ProjectPreview'
+import {Button} from '@/components/ui/Button'
+import type {FeaturedProject, Locale} from '@/content/projects'
 
 type FeaturedProjectsProps = {
     locale: Locale
@@ -12,10 +13,18 @@ type FeaturedProjectsProps = {
     subtitle: string
     inspectLabel: string
     viewAllLabel: string
-    projects: Project[]
+    projects: FeaturedProject[]
 }
 
-function ProjectSideCard({project, side, onSelect}: {project: Project; side: 'left' | 'right'; onSelect: () => void}) {
+function ProjectSideCard({
+    project,
+    side,
+    onSelect
+}: {
+    project: FeaturedProject
+    side: 'left' | 'right'
+    onSelect: () => void
+}) {
     const position = side === 'left' ? 'left-0 -rotate-6 text-left' : 'right-0 rotate-6 text-right'
 
     return (
@@ -23,9 +32,7 @@ function ProjectSideCard({project, side, onSelect}: {project: Project; side: 'le
             type="button"
             onClick={onSelect}
             className={`absolute z-10 flex h-60 w-28 flex-col justify-between rounded-xl bg-panel wireframe-hatch p-2 text-ink state-colors hover:bg-raised md:h-75 md:w-40 md:p-card lg:h-85 lg:w-64 ${position}`}>
-            <span className="hidden font-mono text-body-sm text-muted uppercase md:inline">
-                {project.id === 'personal-portfolio' ? 'Web App' : 'Desktop'}
-            </span>
+            <span className="hidden font-mono text-body-sm text-muted uppercase md:inline">{project.platform}</span>
             <span className="text-label-compact">{project.title}</span>
         </button>
     )
@@ -44,12 +51,8 @@ export function FeaturedProjects({
     const activeProject = projects[activeIndex]
     const previousIndex = (activeIndex - 1 + projects.length) % projects.length
     const nextIndex = (activeIndex + 1) % projects.length
-    const splitHeading =
-        locale === 'vi'
-            ? ['Dự án', 'nổi bật']
-            : heading.trim().split(/\s+/).length > 1
-              ? ['Featured', 'Projects']
-              : [heading, '']
+    const headingWords = heading.trim().split(/\s+/)
+    const midpoint = Math.ceil(headingWords.length / 2)
 
     return (
         <section
@@ -62,8 +65,8 @@ export function FeaturedProjects({
                     <h2 id="featured-projects-heading" className="w-full max-w-5xl text-headline-lg text-balance">
                         <span className="md:hidden">{heading}</span>
                         <span className="hidden w-full items-center justify-between md:flex">
-                            <span>{splitHeading[0]}</span>
-                            {splitHeading[1] && <span>{splitHeading[1]}</span>}
+                            <span>{headingWords.slice(0, midpoint).join(' ')}</span>
+                            <span>{headingWords.slice(midpoint).join(' ')}</span>
                         </span>
                     </h2>
                     <div className="flex flex-col items-center gap-1 text-center">
@@ -91,38 +94,13 @@ export function FeaturedProjects({
                     />
 
                     <article
-                        key={activeProject.id}
+                        key={activeProject.slug}
                         className="relative z-20 flex w-66 shrink-0 flex-col gap-2 inset-frame bg-line md:w-full md:max-w-xl lg:w-3/4 lg:max-w-3xl">
-                        <div
-                            role="img"
-                            aria-label={activeProject.previewAlt[locale]}
-                            className="relative flex h-40 items-center justify-center overflow-hidden rounded-(--inner-radius) bg-raised wireframe-hatch md:h-65 lg:h-75">
-                            <span className="preview-label bg-panel">{activeProject.previewLabel[locale]}</span>
-                            <svg
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 h-full w-full text-line"
-                                preserveAspectRatio="none"
-                                viewBox="0 0 100 100">
-                                <line
-                                    x1="0"
-                                    y1="0"
-                                    x2="100"
-                                    y2="100"
-                                    stroke="currentColor"
-                                    strokeWidth="0.4"
-                                    strokeDasharray="2 10"
-                                />
-                                <line
-                                    x1="100"
-                                    y1="0"
-                                    x2="0"
-                                    y2="100"
-                                    stroke="currentColor"
-                                    strokeWidth="0.4"
-                                    strokeDasharray="2 10"
-                                />
-                            </svg>
-                        </div>
+                        <ProjectPreview
+                            alt={activeProject.previewAlt}
+                            label={activeProject.previewLabel}
+                            variant="featured"
+                        />
 
                         <div className="flex flex-col justify-between gap-2 rounded-(--inner-radius) bg-panel p-2 md:gap-4 md:p-card xl:flex-row xl:items-end xl:gap-6">
                             <div className="max-w-xl min-w-0">
@@ -130,18 +108,15 @@ export function FeaturedProjects({
                                     {activeProject.tags.join(' · ')}
                                 </p>
                                 <h3 className="mt-2 text-title-lg">{activeProject.title}</h3>
-                                <p className="mt-2 text-body-md text-pretty text-muted">
-                                    {activeProject.summary[locale]}
-                                </p>
+                                <p className="mt-2 text-body-md text-pretty text-muted">{activeProject.summary}</p>
                             </div>
-                            <Link
+                            <Button
                                 href={`/${locale}/projects/${activeProject.slug}`}
-                                className="action-base self-start bg-raised text-center text-balance text-ink hover:bg-canvas active:bg-canvas xl:shrink-0 xl:self-end">
+                                variant="secondary"
+                                icon={ArrowUpRight}
+                                className="self-start xl:shrink-0 xl:self-end">
                                 {inspectLabel}
-                                <span className="grid size-8 shrink-0 place-items-center rounded-control bg-panel">
-                                    <ArrowUpRight aria-hidden="true" size={16} />
-                                </span>
-                            </Link>
+                            </Button>
                         </div>
                     </article>
 
@@ -152,12 +127,9 @@ export function FeaturedProjects({
                     />
                 </div>
 
-                <Link href={`/${locale}/projects`} className="action-primary">
+                <Button href={`/${locale}/projects`} icon={ArrowRight}>
                     {viewAllLabel}
-                    <span className="grid size-8 shrink-0 place-items-center rounded-control bg-raised text-ink">
-                        <ArrowRight aria-hidden="true" size={16} />
-                    </span>
-                </Link>
+                </Button>
             </div>
         </section>
     )

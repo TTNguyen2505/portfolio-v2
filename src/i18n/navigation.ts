@@ -1,14 +1,11 @@
-export type NavigationItem = {
-    id: 'home' | 'projects' | 'about' | 'contact'
-    href: string
-}
+type NavigationId = 'home' | 'projects' | 'about' | 'contact'
 
-export function getNavigationItems(locale: string): NavigationItem[] {
+export function getNavigationItems(locale: string, translate: (id: NavigationId) => string) {
     const home = `/${locale}`
     return [
-        {id: 'home', href: home},
-        {id: 'projects', href: `${home}/projects`},
-        {id: 'about', href: `${home}/about`},
-        {id: 'contact', href: '#contact'}
+        {href: home, label: translate('home')},
+        {href: `${home}/projects`, label: translate('projects')},
+        {href: `${home}/about`, label: translate('about')},
+        {href: '#contact', label: translate('contact')}
     ]
 }

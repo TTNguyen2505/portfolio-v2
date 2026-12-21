@@ -170,7 +170,7 @@
 }
 
 @utility action-base {
-    @apply inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-control px-4 py-2 text-label-md no-underline state-colors;
+    @apply inline-flex max-w-full items-center justify-center gap-2 rounded-control px-4 py-1 text-label-compact no-underline state-colors;
 }
 
 @utility action-primary {
@@ -179,10 +179,6 @@
 
 @utility action-secondary {
     @apply action-base bg-raised text-ink hover:bg-panel active:bg-panel;
-}
-
-@utility hero-action {
-    @apply min-h-8 py-1 pr-2 pl-4 text-label-compact md:min-h-11 md:gap-4 md:py-2 md:pl-6 lg:gap-2;
 }
 
 @media (prefers-reduced-motion: no-preference) {

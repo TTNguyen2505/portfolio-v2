@@ -1,13 +1,27 @@
 import {ArrowUp, CornerDownRight} from 'lucide-react'
 import Link from 'next/link'
 import {getLocale, getTranslations} from 'next-intl/server'
+import {LinkList, type LinkItem} from '@/components/composite/LinkList'
+import {Button} from '@/components/ui/Button'
 import {FooterCopyright} from '@/components/ui/FooterCopyright'
 import {LocalTime} from '@/components/ui/LocalTime'
 import {profile} from '@/content/profile'
 import {getNavigationItems} from '@/i18n/navigation'
 
-const linkListClassName = 'mt-1 grid gap-x-4 gap-y-1 md:mt-2 md:grid-cols-2 lg:gap-x-6'
-const linkClassName = 'inline-flex min-h-6 items-center text-accent-ink no-underline hover:underline'
+type FooterDirectoryProps = {
+    id: string
+    heading: string
+    items: LinkItem[]
+}
+
+function FooterDirectory({id, heading, items}: FooterDirectoryProps) {
+    return (
+        <nav aria-labelledby={id}>
+            <h3 id={id}>{heading}</h3>
+            <LinkList variant="footer" items={items} />
+        </nav>
+    )
+}
 
 export async function SiteFooter() {
     const [locale, t, navigation] = await Promise.all([
@@ -38,14 +52,9 @@ export async function SiteFooter() {
                     <p className="meta-badge justify-self-start bg-canvas text-label-compact">
                         {navigation('contact')}
                     </p>
-                    <a
-                        href="#top"
-                        className="action-base hero-action bg-canvas text-ink hover:bg-raised active:bg-raised md:row-span-2 lg:gap-4">
+                    <Button href="#top" variant="secondary" icon={ArrowUp} className="md:row-span-2">
                         {t('backToTop')}
-                        <span className="grid size-5 shrink-0 place-items-center rounded-control bg-raised md:size-6">
-                            <ArrowUp aria-hidden="true" size={14} className="md:size-4" />
-                        </span>
-                    </a>
+                    </Button>
                     <div className="col-span-full grid max-w-2xl gap-2 md:col-span-1">
                         <h2 id="footer-heading" className="text-title-lg text-balance whitespace-pre-line uppercase">
                             {t('headline')}
@@ -69,34 +78,12 @@ export async function SiteFooter() {
                         </div>
                     </section>
 
-                    <nav aria-labelledby="footer-navigation">
-                        <h3 id="footer-navigation">{t('navigation')}</h3>
-                        <ul className={linkListClassName}>
-                            {getNavigationItems(locale).map(({id, href}) => (
-                                <li key={id}>
-                                    <Link href={href} className={linkClassName}>
-                                        {navigation(id)}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-
-                    <nav aria-labelledby="footer-profiles">
-                        <h3 id="footer-profiles">{t('profiles')}</h3>
-                        <ul className={linkListClassName}>
-                            {profileLinks.map(({label, href}) => (
-                                <li key={label}>
-                                    <a
-                                        href={href}
-                                        {...(href.startsWith('mailto:') ? {} : {target: '_blank', rel: 'noreferrer'})}
-                                        className={linkClassName}>
-                                        {label}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
+                    <FooterDirectory
+                        id="footer-navigation"
+                        heading={t('navigation')}
+                        items={getNavigationItems(locale, navigation)}
+                    />
+                    <FooterDirectory id="footer-profiles" heading={t('profiles')} items={profileLinks} />
                 </div>
 
                 <div className="flex flex-col gap-4 pt-2 md:gap-6 md:pt-4">

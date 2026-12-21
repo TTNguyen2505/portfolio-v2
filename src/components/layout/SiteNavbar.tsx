@@ -1,4 +1,5 @@
 import {getLocale, getTranslations} from 'next-intl/server'
+import {getNavigationItems} from '@/i18n/navigation'
 import {SiteNavbarClient} from './SiteNavbarClient'
 
 export async function SiteNavbar() {
@@ -7,12 +8,8 @@ export async function SiteNavbar() {
     return (
         <SiteNavbarClient
             locale={locale}
+            items={getNavigationItems(locale, t)}
             labels={{
-                brand: t('brand'),
-                home: t('home'),
-                projects: t('projects'),
-                about: t('about'),
-                contact: t('contact'),
                 language: t('language'),
                 openMenu: t('openMenu'),
                 closeMenu: t('closeMenu'),

@@ -207,7 +207,7 @@ test('the roadmap stacks on mobile and keeps the contact link visible beside the
     }
 })
 
-test('Call to Action keeps both translations in place and routes to Contact, Projects, and Email', async ({page}) => {
+test('Call to Action keeps both translations in place and routes to Contact and Projects', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
     await page.goto('/en/about#connect')
     const cta = page.locator('#connect')
@@ -217,10 +217,7 @@ test('Call to Action keeps both translations in place and routes to Contact, Pro
     await expect(contactLink).toHaveCSS('background-color', 'rgb(104, 64, 255)')
     await expect(contactLink).toHaveCSS('color', 'rgb(255, 255, 255)')
     await expect(cta.getByRole('link', {name: 'Explore my projects'})).toHaveAttribute('href', '/en/projects')
-    await expect(cta.getByRole('link', {name: 'trtrnguyen2505@gmail.com'})).toHaveAttribute(
-        'href',
-        'mailto:trtrnguyen2505@gmail.com'
-    )
+    await expect(cta.getByRole('link', {name: 'trtrnguyen2505@gmail.com'})).toHaveCount(0)
 
     await page.getByRole('tab', {name: 'VI'}).press('Enter')
     await expect(page).toHaveURL('/vi/about#connect')
@@ -266,18 +263,12 @@ test('Call to Action matches the responsive wireframe layout without overflow', 
                 expect(arrowBox.bottom).toBeGreaterThan(headingBox.bottom)
             }
 
-            const [contactBox, projectsBox, emailBox] = await cta
+            const [contactBox, projectsBox] = await cta
                 .getByRole('link')
                 .evaluateAll((links) => links.map((link) => link.getBoundingClientRect()))
             expect(Math.round(contactBox.width)).toBe(circleSize)
             expect(Math.round(contactBox.height)).toBe(circleSize)
             expect(contactBox.bottom).toBeLessThan(projectsBox.top)
-            if (width < 768) {
-                expect(projectsBox.bottom).toBeLessThan(emailBox.top)
-            } else {
-                expect(projectsBox.right).toBeLessThan(emailBox.left)
-                expect(Math.abs(projectsBox.top - emailBox.top)).toBeLessThanOrEqual(2)
-            }
             expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
         }
     }

@@ -7,6 +7,32 @@ const projects = [
     ['personal-portfolio', 'Portfolio']
 ] as const
 
+test('project actions stay consistent from Home to the dialog and detail page', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'reduce'})
+    for (const [locale, all, source, details] of [
+        ['en', 'View all projects', 'View source code', 'Open project page'],
+        ['vi', 'Xem tất cả dự án', 'Xem mã nguồn', 'Mở trang dự án']
+    ]) {
+        await page.goto(`/${locale}`)
+        await page.getByRole('link', {name: all}).press('Enter')
+        await expect(page).toHaveURL(`/${locale}/projects`)
+        await page.getByRole('button', {name: /Portfolio/}).press('Enter')
+        const dialog = page.getByRole('dialog', {name: 'Portfolio'})
+        const sourceLink = dialog.getByRole('link', {name: source})
+        await expect(sourceLink).toHaveAttribute('href', 'https://github.com/TTNguyen2505/portfolio-v2')
+        await expect(sourceLink).toHaveAttribute('target', '_blank')
+        await expect(sourceLink).toHaveAttribute('rel', /noreferrer/)
+        await expect(sourceLink).toHaveCSS('background-color', 'rgb(104, 64, 255)')
+        const openPage = dialog.getByRole('link', {name: details})
+        await expect(openPage).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+        await openPage.press('Enter')
+        await expect(page).toHaveURL(`/${locale}/projects/personal-portfolio`)
+        const pageSource = page.getByRole('main').getByRole('link', {name: source})
+        await expect(pageSource).toHaveAttribute('href', 'https://github.com/TTNguyen2505/portfolio-v2')
+        await expect(pageSource).toHaveCSS('background-color', 'rgb(104, 64, 255)')
+    }
+})
+
 for (const locale of ['en', 'vi'] as const) {
     test(`/${locale}/projects lists all projects and direct detail URLs render`, async ({page}) => {
         await page.goto(`/${locale}/projects`)

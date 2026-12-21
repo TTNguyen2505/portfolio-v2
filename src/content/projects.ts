@@ -9,6 +9,7 @@ export type Project = {
     id: string
     slug: string
     title: string
+    platform: LocalizedText
     category: LocalizedText
     categoryCompact?: LocalizedText
     tags: string[]
@@ -30,6 +31,7 @@ export const projects: Project[] = [
         id: 'bmp24-processor',
         slug: 'bmp24-processor',
         title: 'BMP24 Processor',
+        platform: {en: 'CLI', vi: 'Dòng lệnh'},
         category: {
             en: 'Command-Line 24-Bit Image Processing Tool · Academic Team Project',
             vi: 'Công cụ xử lý ảnh BMP 24-bit dòng lệnh · Đồ án nhóm môn Cấu trúc dữ liệu & Giải thuật'
@@ -79,6 +81,7 @@ export const projects: Project[] = [
         id: 'wordsprint',
         slug: 'wordsprint',
         title: 'WordSprint',
+        platform: {en: 'Desktop', vi: 'Máy tính'},
         category: {
             en: 'Offline Windows Vocabulary Puzzle Game · Academic Team Project',
             vi: 'Ứng dụng luyện từ vựng tiếng Anh trên Windows · Đồ án nhóm môn Lập trình hướng đối tượng'
@@ -124,6 +127,7 @@ export const projects: Project[] = [
         id: 'personal-portfolio',
         slug: 'personal-portfolio',
         title: 'Portfolio',
+        platform: {en: 'Web app', vi: 'Ứng dụng web'},
         category: {
             en: 'Bilingual Developer Portfolio Template · Personal Project',
             vi: 'Mẫu Portfolio lập trình viên song ngữ · Dự án cá nhân'
@@ -170,3 +174,17 @@ export const projects: Project[] = [
 export function getProjectBySlug(slug: string) {
     return projects.find((project) => project.slug === slug)
 }
+
+export function getFeaturedProjects(locale: Locale) {
+    return projects.map((project) => ({
+        slug: project.slug,
+        title: project.title,
+        platform: project.platform[locale],
+        tags: project.tags,
+        summary: project.summary[locale],
+        previewLabel: project.previewLabel[locale],
+        previewAlt: project.previewAlt[locale]
+    }))
+}
+
+export type FeaturedProject = ReturnType<typeof getFeaturedProjects>[number]

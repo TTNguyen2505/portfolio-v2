@@ -1,20 +1,14 @@
 'use client'
 
 import {Menu, X} from 'lucide-react'
-import Link from 'next/link'
 import {usePathname, useRouter} from 'next/navigation'
 import {useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent} from 'react'
+import {LinkList, type LinkItem} from '@/components/composite/LinkList'
 import {locales} from '@/i18n/config'
-import {getNavigationItems, type NavigationItem} from '@/i18n/navigation'
 
 const languageTabs = [...locales].sort()
 
 type NavigationLabels = {
-    brand: string
-    home: string
-    projects: string
-    about: string
-    contact: string
     language: string
     openMenu: string
     closeMenu: string
@@ -23,6 +17,7 @@ type NavigationLabels = {
 
 type SiteNavbarClientProps = {
     locale: string
+    items: LinkItem[]
     labels: NavigationLabels
 }
 
@@ -84,13 +79,15 @@ function LanguageSwitcher({locale, label}: {locale: string; label: string}) {
     )
 }
 
-export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
+export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps) {
     const pathname = usePathname() ?? `/${locale}`
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [currentHash, setCurrentHash] = useState('')
     const navRef = useRef<HTMLElement>(null)
     const menuButtonRef = useRef<HTMLButtonElement>(null)
-    const navigationItems = getNavigationItems(locale)
+    const currentPage = items.find(
+        ({href}) => pathname === href || (href !== `/${locale}` && pathname.startsWith(`${href}/`))
+    )
 
     useEffect(() => {
         const updateHash = () => setCurrentHash(window.location.hash)
@@ -130,17 +127,9 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
         }
     }, [isMenuOpen])
 
-    function handleNavigationClick(item: NavigationItem) {
-        setCurrentHash(new URL(item.href, window.location.href).hash)
+    function handleNavigationClick(href: string) {
+        setCurrentHash(href.startsWith('#') ? href : '')
         setIsMenuOpen(false)
-    }
-
-    function getAriaCurrent(item: NavigationItem) {
-        if (currentHash === '#contact') {
-            return item.id === 'contact' ? 'location' : undefined
-        }
-        const isProjectDetail = item.id === 'projects' && pathname.startsWith(`${item.href}/`)
-        return pathname === item.href || isProjectDetail ? 'page' : undefined
     }
 
     return (
@@ -165,19 +154,12 @@ export function SiteNavbarClient({locale, labels}: SiteNavbarClientProps) {
                         <div
                             id="nav-dropdown-menu"
                             className="nav-dropdown-menu absolute top-full right-0 z-30 mt-2 w-48 inset-frame bg-raised shadow-overlay [--frame-radius:var(--card-radius)]">
-                            <ul className="nav-dropdown-list flex flex-col gap-1">
-                                {navigationItems.map((item) => (
-                                    <li key={item.id}>
-                                        <Link
-                                            href={item.href}
-                                            aria-current={getAriaCurrent(item)}
-                                            onClick={() => handleNavigationClick(item)}
-                                            className="nav-dropdown-link flex w-full items-center rounded-(--inner-radius) px-4 py-2 text-label-compact text-muted no-underline state-colors hover:bg-panel hover:text-ink aria-[current]:text-ink">
-                                            {labels[item.id]}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
+                            <LinkList
+                                items={items}
+                                variant="menu"
+                                currentHref={currentHash === '#contact' ? currentHash : currentPage?.href}
+                                onNavigate={handleNavigationClick}
+                            />
                         </div>
                     )}
                 </nav>

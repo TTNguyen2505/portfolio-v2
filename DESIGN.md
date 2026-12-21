@@ -55,7 +55,7 @@ For example, on Projects, leave the introduction on the canvas, set the preview 
 | `mono-sm`       | 0    | 16 / 20                       | 1.4         | 500    | 0.5px          | Technical index                             |
 | `annotation`    | 1    | 20 / 28.28                    | 1.3         | 400    | 0              | Handwritten note                            |
 | `body-sm`       | −1   | 12.8 / 14.14                  | 1.5         | 400    | 0              | Compact captions and mobile hero copy       |
-| `label-compact` | −1   | 12.8 / 14.14                  | 1.4         | 500    | 0              | Language tabs, menu items, and hero actions |
+| `label-compact` | −1   | 12.8 / 14.14                  | 1.4         | 500    | 0              | Language tabs, menu items, and pill actions |
 
 The compact Home hero uses the `headline-md` step on mobile and `headline-lg` from 48rem, with compact display leading. Use the compact label size with mono tracking for its eyebrow. For step −1, divide the current base by the current ratio.
 
@@ -81,6 +81,13 @@ Layout compositions may evolve freely across sketches and iterations as long as 
 - **Radius & surface separation:** Use `4px` (`sm`), `8px` (default), `12px` (`md`), `16px` (`lg`), `24px` (`xl`), `48px` (`arch`), and `9999px` (`full`). Separate surfaces with tonal shifts rather than heavy container borders; for nested rounded elements, compute inner radius as `max(0px, outer-radius - inset)`.
 - **Elevation & icons:** Keep content cards flat on their surface. Overlays needing separation may use a two-layer charcoal shadow (`0 2px 4px` at 6% and `0 4px 8px` at 3%). Use consistent stroke icons (`14, 16, 20, 24 px`) with accessible names on icon-only controls.
 - **Responsive layout and landmarks.** Stack columns in reading order on narrow screens and confine horizontal scrolling to intentional strips. Keep navigation, language switching, and the footer keyboard-accessible. Home, Projects, and About link to pages. Contact jumps to `#contact` in the current page’s footer.
+
+### Shared links and actions
+
+- Use the same pill for links and buttons across Home, Projects, About and the footer. Use violet for the primary action and a neutral surface for secondary actions. Keep the circular About contact action described above.
+- Use `label-compact` with a minimum height of 32px and a 14px icon in a 20px circle. From 48rem, use a minimum height of 44px and a 16px icon in a 24px circle. Allow labels to wrap and let each layout set the available width.
+- Show the Home CV action as disabled while its URL is missing. Omit unconfigured profile and project links from lists. In the project dialog and on the detail page, show available actions in this order — live site, source code, release, then the full page link in the dialog. The first available action is primary.
+- Keep page links and section jumps in the current tab. Open external websites in a new tab and leave email links to the configured mail app. Use the same localized destinations in the menu and footer, with the current page or contact section identified in the menu.
 
 ## Motion and interaction guardrails
 

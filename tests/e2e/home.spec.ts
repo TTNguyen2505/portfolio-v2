@@ -1,5 +1,33 @@
 import AxeBuilder from '@axe-core/playwright'
 import {expect, test} from '@playwright/test'
+import {profile} from '@/content/profile'
+
+test('the CV action reflects availability and quick contacts match the footer', async ({page}) => {
+    for (const locale of ['en', 'vi']) {
+        await page.goto(`/${locale}`)
+        const hero = page.getByRole('main')
+        const footer = page.getByRole('contentinfo')
+        if (profile.social.resume) {
+            await expect(hero.getByRole('link', {name: /CV/})).toHaveAttribute('href', profile.social.resume)
+            await expect(footer.getByRole('link', {name: /Resume|CV/})).toHaveAttribute('href', profile.social.resume)
+        } else {
+            const cv = hero.getByRole('button', {name: /CV/})
+            await expect(cv).toBeDisabled()
+            await expect(cv).toHaveAttribute('type', 'button')
+            await expect(hero.getByRole('link', {name: /CV/})).toHaveCount(0)
+            await expect(footer.getByRole('link', {name: /Resume|CV/})).toHaveCount(0)
+        }
+        for (const section of [hero, footer]) {
+            const email = section.getByRole('link', {name: 'Email'})
+            const github = section.getByRole('link', {name: 'GitHub'})
+            await expect(email).toHaveAttribute('href', `mailto:${profile.email}`)
+            await expect(email).not.toHaveAttribute('target')
+            await expect(github).toHaveAttribute('href', profile.social.github)
+            await expect(github).toHaveAttribute('target', '_blank')
+            await expect(github).toHaveAttribute('rel', /noreferrer/)
+        }
+    }
+})
 
 for (const [locale, greeting] of Object.entries({
     vi: 'Xin chào, tôi là Trần Trọng Nguyên',
