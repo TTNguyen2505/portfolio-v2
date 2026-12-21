@@ -90,17 +90,21 @@ for (const locale of ['vi', 'en']) {
         await page.emulateMedia({colorScheme: 'dark', reducedMotion: 'reduce'})
         await page.goto(`/${locale}`)
         const selected = page.getByRole('tab', {selected: true})
+        const thumb = page.getByRole('tablist').locator('.language-switcher-thumb')
         const action = page.locator('main a[href="#foundations"]')
 
         await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
         await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(244, 244, 244)')
+        await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        await expect(page.locator('.language-switcher')).toHaveCSS('background-color', 'rgb(31, 30, 28)')
+        await expect(page.locator('#nav-menu-toggle')).toHaveCSS('background-color', 'rgb(31, 30, 28)')
         await expect(page.locator('.hero-gallery-showcase')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
         await expect(page.locator('footer')).toHaveCSS('background-color', 'rgb(234, 234, 234)')
         await expect(selected).toHaveAttribute('lang', locale)
-        await expect(selected).toHaveCSS('background-color', 'rgb(161, 255, 97)')
+        await expect(thumb).toHaveCSS('background-color', 'rgb(161, 255, 97)')
         await expect(selected).toHaveCSS('color', 'rgb(31, 30, 28)')
         await page.locator('#nav-menu-toggle').click()
-        await expect(page.locator('#nav-dropdown-menu')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+        await expect(page.locator('#nav-dropdown-menu')).toHaveCSS('background-color', 'rgb(31, 30, 28)')
         await page.keyboard.press('Escape')
         await expect(page.locator('h1')).toHaveCSS('animation-name', 'none')
         await expect(action).toHaveCSS('transition-duration', '0s')
@@ -109,7 +113,7 @@ for (const locale of ['vi', 'en']) {
         await page.keyboard.press('Tab')
         await expect(action).toBeFocused()
         await expect(action).toHaveCSS('outline-color', 'rgb(94, 50, 245)')
-        await expect(selected).toHaveCSS('background-color', 'rgb(161, 255, 97)')
+        await expect(thumb).toHaveCSS('background-color', 'rgb(161, 255, 97)')
     })
 
     test(`/${locale} scales type and keeps images independent of text gutters`, async ({page}) => {
@@ -205,4 +209,63 @@ test('both unsupported locales and unknown paths retain a light 404 page', async
         await expect(page).toHaveTitle(/404/)
         await expect(page.getByRole('heading', {name: '404'})).toBeVisible()
     }
+})
+
+test('oversize floating navigation hides on scroll down, zooms in on scroll up, and animates the language thumb', async ({
+    page
+}) => {
+    await page.goto('/vi')
+    await page.evaluate(() => document.fonts.ready)
+
+    for (const [width, controlSize, tabFontSize, iconSize] of [
+        [390, 56, 20, 28],
+        [1280, 64, 20 * 1.414, 32]
+    ] as const) {
+        await page.setViewportSize({width, height: 900})
+        await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+        await expect(page.locator('.site-header')).toHaveCSS('pointer-events', 'none')
+        await expect(page.locator('.language-switcher')).toHaveCSS('height', `${controlSize}px`)
+        await expect(page.locator('#nav-menu-toggle')).toHaveCSS('width', `${controlSize}px`)
+        await expect(page.locator('#nav-menu-toggle')).toHaveCSS('height', `${controlSize}px`)
+        await expect(page.locator('#nav-menu-toggle > svg')).toHaveCSS('width', `${iconSize}px`)
+        const computedTabSize = await page
+            .getByRole('tab', {selected: true})
+            .evaluate((tab) => parseFloat(getComputedStyle(tab).fontSize))
+        expect(computedTabSize).toBeCloseTo(tabFontSize, 2)
+    }
+
+    const switcherMotion = page.locator('.language-switcher-motion')
+    const navMotion = page.locator('.site-navigation')
+
+    await page.evaluate(() => window.scrollTo({top: 320, behavior: 'instant'}))
+    await expect(switcherMotion).toHaveCount(0)
+    await expect(navMotion).toHaveCount(0)
+
+    await page.evaluate(() => window.scrollTo({top: 160, behavior: 'instant'}))
+    await expect(switcherMotion).toBeVisible()
+    await expect(navMotion).toBeVisible()
+
+    await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}))
+    const thumb = page.getByRole('tablist').locator('.language-switcher-thumb')
+    await expect
+        .poll(async () => {
+            const thumbBox = await thumb.boundingBox()
+            const viBox = await page.getByRole('tab', {name: 'VI'}).boundingBox()
+            return thumbBox && viBox
+                ? Math.max(Math.abs(thumbBox.x - viBox.x), Math.abs(thumbBox.width - viBox.width))
+                : Infinity
+        })
+        .toBeLessThan(0.5)
+
+    await page.getByRole('tab', {name: 'EN'}).click()
+    await expect(page).toHaveURL('/en')
+    await expect
+        .poll(async () => {
+            const thumbBox = await thumb.boundingBox()
+            const enBox = await page.getByRole('tab', {name: 'EN'}).boundingBox()
+            return thumbBox && enBox
+                ? Math.max(Math.abs(thumbBox.x - enBox.x), Math.abs(thumbBox.width - enBox.width))
+                : Infinity
+        })
+        .toBeLessThan(0.5)
 })

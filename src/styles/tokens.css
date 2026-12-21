@@ -43,12 +43,15 @@
     --space-6: calc(var(--seed-space-unit) * 6);
     --space-8: calc(var(--seed-space-unit) * 8);
     --space-12: calc(var(--seed-space-unit) * 12);
+    --space-14: calc(var(--seed-space-unit) * 14);
     --space-16: calc(var(--seed-space-unit) * 16);
     --space-24: calc(var(--seed-space-unit) * 24);
     --icon-14: 0.875rem;
     --icon-16: 1rem;
     --icon-20: 1.25rem;
     --icon-24: 1.5rem;
+    --icon-28: 1.75rem;
+    --icon-32: 2rem;
     --shape-sm: calc(var(--seed-radius-base) * 0.5);
     --shape-default: var(--seed-radius-base);
     --shape-md: calc(var(--seed-radius-base) * 1.5);
@@ -64,13 +67,21 @@
     --time-6: calc(var(--seed-duration-unit) * 6);
     --time-10: calc(var(--seed-duration-unit) * 10);
     --time-11: calc(var(--seed-duration-unit) * 11);
+    --time-12: calc(var(--seed-duration-unit) * 12);
     --time-15: calc(var(--seed-duration-unit) * 15);
+    --time-18: calc(var(--seed-duration-unit) * 18);
+    --time-26: calc(var(--seed-duration-unit) * 26);
 
     --bg-page: var(--neutral-off-white);
     --bg-container: var(--neutral-100);
     --bg-container-high: var(--neutral-white);
+    --bg-inverse: var(--neutral-charcoal);
+    --bg-inverse-hover: color-mix(in srgb, var(--neutral-white) 12%, var(--neutral-charcoal));
+    --bg-inverse-pressed: color-mix(in srgb, var(--neutral-white) 18%, var(--neutral-charcoal));
     --text-primary: var(--neutral-charcoal);
     --text-secondary: var(--neutral-500);
+    --text-on-inverse: var(--neutral-off-white);
+    --text-on-inverse-muted: var(--neutral-200);
     --border-strong: var(--neutral-400);
     --border-subtle: var(--neutral-200);
     --bg-accent: var(--violet-500);
@@ -91,6 +102,7 @@
     --type-headline-md: var(--size-step-3);
     --type-title-lg: var(--size-step-2);
     --type-body-lg: var(--size-step-1);
+    --type-label-lg: var(--size-step-1);
     --type-body-md: var(--size-step-0);
     --type-body-sm: var(--size-step-minus-1);
     --type-label: var(--size-step-0);
@@ -134,17 +146,25 @@
     --icon-inline: var(--icon-16);
     --icon-control: var(--icon-20);
     --icon-large: var(--icon-24);
+    --icon-nav: var(--icon-28);
+    --nav-control-size: var(--space-14);
     --action-icon-frame: var(--icon-20);
     --elevation-overlay: var(--shadow-layer-near), var(--shadow-layer-far);
 
     --motion-state-duration: var(--time-6);
     --motion-accordion-duration: var(--time-10);
     --motion-lift-duration: var(--time-11);
+    --motion-nav-exit-duration: var(--time-12);
     --motion-enter-duration: var(--time-15);
+    --motion-nav-enter-duration: var(--time-18);
+    --motion-curtain-duration: var(--time-26);
     --motion-enter-offset: var(--space-2);
     --motion-sequence-step: var(--seed-stagger-unit);
     --motion-ease-state: cubic-bezier(0.2, 0, 0, 1);
     --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-ease-overshoot: cubic-bezier(0.34, 1.38, 0.64, 1);
+    --motion-ease-exit: cubic-bezier(0.36, 0, 0.66, -0.22);
+    --motion-ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 html[lang='vi'] {
@@ -164,6 +184,8 @@ html[lang='vi'] {
         --layout-anchor-offset: var(--space-24);
         --section-gap-y: var(--space-24);
         --section-content-gap: var(--space-8);
+        --icon-nav: var(--icon-32);
+        --nav-control-size: var(--space-16);
         --action-icon-frame: var(--icon-24);
     }
 }

@@ -20,18 +20,21 @@ For example, on Projects, leave the introduction on the canvas, set the preview 
 
 ### Palette and contrast
 
-| Role                                | Color                 | Use                                                                                |
-| ----------------------------------- | --------------------- | ---------------------------------------------------------------------------------- |
-| `surface`                           | `#F4F4F4`             | Page canvas                                                                        |
-| `surface-container`                 | `#EAEAEA`             | Panels and image frames                                                            |
-| `surface-container-high`            | `#FFFFFF`             | Cards, menus, and overlays                                                         |
-| `on-surface` / `on-surface-variant` | `#1F1E1C` / `#605E5B` | Primary text and supporting text                                                   |
-| `outline` / `outline-variant`       | `#797774` / `#D8D6D2` | Essential boundaries and decorative dividers, respectively                         |
-| `primary` / `on-primary`            | `#6840FF` / `#FFFFFF` | Violet action with a white label                                                   |
-| `primary-pressed` / `primary-ink`   | `#5E32F5`             | Pressed action, links, icons, and focus outlines on light surfaces                 |
-| `secondary` / `on-secondary`        | `#A1FF61` / `#1F1E1C` | Lime selection with a charcoal label or check                                      |
-| `secondary-pressed`                 | `#9CFA5D`             | Pressed selection with the same charcoal foreground                                |
-| `error` / `on-error`                | `#BA1A1A` / `#FFFFFF` | Reserve red for actual errors with a message. It has no decorative or action role. |
+| Role                                     | Color                 | Use                                                                                |
+| ---------------------------------------- | --------------------- | ---------------------------------------------------------------------------------- |
+| `surface`                                | `#F4F4F4`             | Page canvas                                                                        |
+| `surface-container`                      | `#EAEAEA`             | Panels and image frames                                                            |
+| `surface-container-high`                 | `#FFFFFF`             | Cards, menus, and overlays                                                         |
+| `surface-inverse`                        | `#1F1E1C`             | Flat inverted navigation containers using the charcoal ink tone                    |
+| `surface-inverse-hover` / `pressed`      | `#3A3937` / `#474745` | Interactive hover and pressed states on inverted charcoal containers               |
+| `on-surface` / `on-surface-variant`      | `#1F1E1C` / `#605E5B` | Primary text and supporting text                                                   |
+| `on-surface-inverse` / `inverse-variant` | `#F4F4F4` / `#D8D6D2` | Primary icons/labels and inactive labels on inverted charcoal containers           |
+| `outline` / `outline-variant`            | `#797774` / `#D8D6D2` | Essential boundaries and decorative dividers, respectively                         |
+| `primary` / `on-primary`                 | `#6840FF` / `#FFFFFF` | Violet action with a white label                                                   |
+| `primary-pressed` / `primary-ink`        | `#5E32F5`             | Pressed action, links, icons, and focus outlines on light surfaces                 |
+| `secondary` / `on-secondary`             | `#A1FF61` / `#1F1E1C` | Lime selection with a charcoal label or check                                      |
+| `secondary-pressed`                      | `#9CFA5D`             | Pressed selection with the same charcoal foreground                                |
+| `error` / `on-error`                     | `#BA1A1A` / `#FFFFFF` | Reserve red for actual errors with a message. It has no decorative or action role. |
 
 - Keep text at **4.5:1** contrast or higher. White on violet measures **5.58:1** and charcoal on lime **13.48:1**. Recheck hover, pressed, and focus states on the actual surface.
 - Keep essential icons, control boundaries, and focus indicators at **3:1** or higher against adjacent colors. Lime against the canvas is only **1.12:1**. Use a charcoal check or label and a strong boundary where needed. Keep lime out of text and outline roles.
@@ -42,20 +45,21 @@ For example, on Projects, leave the introduction on the canvas, set the preview 
 - Use **Inter** with full Vietnamese glyph support for headings, body text, and UI labels. Use **JetBrains Mono** for index numbers, code, and technical metadata. Reserve **Patrick Hand** for short handwritten notes beside visuals.
 - **Scale (`base × ratioⁿ`):** Mobile below `48rem` uses a `1rem` (`16px`) base with Major Third (`1.250`); from `48rem` up uses a `1.25rem` (`20px`) base with Augmented Fourth (`1.414`). Step directly at the breakpoint without fluid interpolation, keeping the root `html` font size untouched.
 
-| Role            | Step | Mobile / Desktop (approx. px) | Line height | Weight | Letter spacing | Use                                         |
-| --------------- | ---- | ----------------------------- | ----------- | ------ | -------------- | ------------------------------------------- |
-| `display-lg`    | 5    | 48.83 / 113.05                | 1.2         | 500    | −0.025em       | Page heading                                |
-| `headline-lg`   | 4    | 39.06 / 79.95                 | 1.2         | 500    | −0.02em        | Section heading                             |
-| `headline-md`   | 3    | 31.25 / 56.54                 | 1.2         | 500    | −0.046875rem   | Major group heading                         |
-| `title-lg`      | 2    | 25 / 39.99                    | 1.3         | 500    | −0.01875rem    | Card title                                  |
-| `body-lg`       | 1    | 20 / 28.28                    | 1.5         | 400    | 0              | Lead paragraph                              |
-| `body-md`       | 0    | 16 / 20                       | 1.5         | 400    | 0              | Body copy                                   |
-| `label-md`      | 0    | 16 / 20                       | 1.4         | 500    | 0              | Buttons and labels                          |
-| `label-sm`      | 0    | 16 / 20                       | 1.4         | 500    | 0.2px          | Secondary label                             |
-| `mono-sm`       | 0    | 16 / 20                       | 1.4         | 500    | 0.5px          | Technical index                             |
-| `annotation`    | 1    | 20 / 28.28                    | 1.3         | 400    | 0              | Handwritten note                            |
-| `body-sm`       | −1   | 12.8 / 14.14                  | 1.5         | 400    | 0              | Compact captions and mobile hero copy       |
-| `label-compact` | −1   | 12.8 / 14.14                  | 1.4         | 500    | 0              | Language tabs, menu items, and pill actions |
+| Role            | Step | Mobile / Desktop (approx. px) | Line height | Weight | Letter spacing | Use                                   |
+| --------------- | ---- | ----------------------------- | ----------- | ------ | -------------- | ------------------------------------- |
+| `display-lg`    | 5    | 48.83 / 113.05                | 1.2         | 500    | −0.025em       | Page heading                          |
+| `headline-lg`   | 4    | 39.06 / 79.95                 | 1.2         | 500    | −0.02em        | Section heading                       |
+| `headline-md`   | 3    | 31.25 / 56.54                 | 1.2         | 500    | −0.046875rem   | Major group heading                   |
+| `title-lg`      | 2    | 25 / 39.99                    | 1.3         | 500    | −0.01875rem    | Card title                            |
+| `body-lg`       | 1    | 20 / 28.28                    | 1.5         | 400    | 0              | Lead paragraph                        |
+| `label-lg`      | 1    | 20 / 28.28                    | 1.4         | 500    | 0              | Oversize navigation language tabs     |
+| `body-md`       | 0    | 16 / 20                       | 1.5         | 400    | 0              | Body copy                             |
+| `label-md`      | 0    | 16 / 20                       | 1.4         | 500    | 0              | Buttons and labels                    |
+| `label-sm`      | 0    | 16 / 20                       | 1.4         | 500    | 0.2px          | Secondary label                       |
+| `mono-sm`       | 0    | 16 / 20                       | 1.4         | 500    | 0.5px          | Technical index                       |
+| `annotation`    | 1    | 20 / 28.28                    | 1.3         | 400    | 0              | Handwritten note                      |
+| `body-sm`       | −1   | 12.8 / 14.14                  | 1.5         | 400    | 0              | Compact captions and mobile hero copy |
+| `label-compact` | −1   | 12.8 / 14.14                  | 1.4         | 500    | 0              | Menu items and pill actions           |
 
 The compact Home hero uses the `headline-md` step on mobile and `headline-lg` from 48rem, with compact display leading. Use the compact label size with mono tracking for its eyebrow. For step −1, divide the current base by the current ratio.
 
@@ -66,7 +70,7 @@ The compact Home hero uses the `headline-md` step on mobile and `headline-lg` fr
 Layout compositions may evolve freely across sketches and iterations as long as they stay within these structural boundaries:
 
 - **Text width and gutters.** Center headings, paragraphs, and captions within a text area up to `1440px` wide. Keep minimum horizontal gutters of `16px` on mobile, `24px` on tablet, and `48px` from `75rem`. Apply this limit only to text.
-- **Home hero and navigation.** Align the language tabs and menu button with the gallery edges. Center the intro above the gallery and let the two actions wrap together when space runs out. Stack the university and quote cards below the photo on mobile. From 48rem, place them over opposite corners of the gallery and center the contact links on its bottom edge.
+- **Home hero and navigation.** Keep the sticky header bar containerless (`transparent`, click-through in open space) and align the flat floating oversize language switcher pill, circular menu toggle, and dropdown menu (`56px` height on mobile, `64px` from `48rem`, inverted charcoal `surface-inverse` `#1F1E1C` with zero drop shadow or outer border) with the gallery edges. Use `on-surface-inverse` (`#F4F4F4`) for the menu icon and active hover text, `on-surface-inverse-variant` (`#D8D6D2`) for inactive tab and menu labels, and `secondary` lime (`#A1FF61`) with charcoal text (`#1F1E1C`) for the active language thumb and current menu item. Use `label-lg` on language tabs and `28px` / `32px` icons on the menu toggle. Center the intro above the gallery and let the two actions wrap together when space runs out. Stack the university and quote cards below the photo on mobile. From 48rem, place them over opposite corners of the gallery and center the contact links on its bottom edge.
 - **Home foundations.** Align the panel with the hero gallery. Center the introduction and the full systems diagram. Keep the caption at the lower left with the description above its heading. Let the panel grow to fit translated text.
 - **About story.** Align the badge, balanced heading and story with the gallery frame. Use compact leading and `headline-lg`, stepping up to `display-lg` between 22rem and 48rem. Stack the story, signed avatar and slightly tilted workspace image on mobile. Use equal columns from 48rem and a 5/7 split from 64rem, with the signature below the avatar on desktop. Keep the dashed circles behind the photo.
 - **How I work.** Place the italic workflow label and curved arrow above the heading. From 64rem, give the label two columns on the left and align the heading, introduction and three principle cards in the other ten. Stack each principle’s title and description on mobile, then split them across five and seven columns from 48rem. Use the compact `label-md` size with title leading for principle headings.
@@ -80,7 +84,7 @@ Layout compositions may evolve freely across sketches and iterations as long as 
 - **Spacing scale:** Derive all gaps and padding from `4, 8, 16, 24, 32, 48, 64, 96 px`. Keep more space between distinct groups than within them.
 - **Section rhythm.** Leave 64px between adjacent sections on mobile and 96px from 48rem. Each section contributes half of the gap. Use 24px between content groups within a section, increasing to 32px from 48rem. Give compact cards 16px of padding and standard cards 24px.
 - **Radius & surface separation:** Use `4px` (`sm`), `8px` (default), `12px` (`md`), `16px` (`lg`), `24px` (`xl`), `48px` (`arch`), and `9999px` (`full`). Separate surfaces with tonal shifts rather than heavy container borders; for nested rounded elements, compute inner radius as `max(0px, outer-radius - inset)`.
-- **Elevation & icons:** Keep content cards flat on their surface. Overlays needing separation may use a two-layer charcoal shadow (`0 2px 4px` at 6% and `0 4px 8px` at 3%). Use consistent stroke icons (`14, 16, 20, 24 px`) with accessible names on icon-only controls.
+- **Elevation & icons:** Keep content cards flat on their surface. Overlays needing separation may use a two-layer charcoal shadow (`0 2px 4px` at 6% and `0 4px 8px` at 3%). Use consistent stroke icons (`14, 16, 20, 24, 28, 32 px`) with accessible names on icon-only controls.
 - **Responsive layout and landmarks.** Stack columns in reading order on narrow screens and confine horizontal scrolling to intentional strips. Keep navigation, language switching, and the footer keyboard-accessible. Home, Projects, and About link to pages. Contact jumps to `#contact` in the current page’s footer.
 
 ### Shared links and actions
@@ -97,6 +101,7 @@ Choreography, timing curves, spring physics, and scroll-linked effects are inten
 - **Compositor-friendly & non-blocking:** Favor GPU-composited properties (`transform`, `opacity`, `clip-path`) for smooth playback, and ensure interactive controls remain responsive without locking user input during transitions.
 - **Vietnamese text safety:** When using masked line reveals or `overflow: hidden` text wrappers, reserve enough vertical headroom for Vietnamese diacritics (`line-height: 1.6`) so marks never clip mid-animation.
 - **Reduced motion:** Under `prefers-reduced-motion: reduce`, bypass spatial movement, smooth scrolling, and decorative choreography so content and final states are usable immediately.
+- **Floating navigation.** Mount and unmount the floating language switcher and menu toggle with `AnimatePresence` using pure zoom (`scale` `0` ↔ `1`, no opacity fade): zoom out when scrolling down with a custom CSS `cubic-bezier(0.36, 0, 0.66, -0.22)` curve (`240ms`) and zoom back in with inertial overshoot using `cubic-bezier(0.34, 1.38, 0.64, 1)` (`360ms`) when scrolling up. On non-touch hover over the menu toggle, sweep a flat violet curtain (`primary`) upward from bottom to top while morphing its edge from a flat horizontal line into an upward parabola and back to horizontal (`cubic-bezier(0.65, 0, 0.35, 1)`, `520ms`); on pointer leave, reverse it cleanly from top to bottom along the same curve while keeping icon contrast crisp. Expand the dropdown menu from its top-right corner toward bottom-left (`origin-top-right`, `scale` `0` → `1`) on open and collapse it in reverse back to top-right (`1` → `0`) on close with the same `AnimatePresence` curves. Keep all dropdown menu segments visually neutral at rest (retain `aria-current` for assistive tech without a visual active highlight), and on non-touch hover sweep a skewed parallelogram violet curtain (`scaleX`, `primary`) smoothly left-to-right on enter (`originX: 0`) and continuing left-to-right on exit (`originX: 1`) using `cubic-bezier(0.65, 0, 0.35, 1)` (`520ms`). Keep inactive language tab hover flat (text color shift and pointer cursor without a hover fill or shadow), and slide the active lime language thumb horizontally with the same `cubic-bezier(0.34, 1.38, 0.64, 1)` (`360ms`) across locale switches, avoiding spring physics. Snap immediately without spatial zoom, wipe, or slide under reduced motion.
 - **About story.** Show one paragraph at a time as readers scroll through the story. Keep both paragraphs in reading order and show them together on short or very tall screens, with reduced motion or without scroll timeline support.
 - **Adaptive labels & ARIA:** Let buttons grow naturally to fit both Vietnamese and English labels. Keep ARIA states (`aria-expanded`, `aria-selected`) and keyboard focus management accurate throughout animated transitions.
 

@@ -5,8 +5,13 @@
     --color-canvas: var(--bg-page);
     --color-panel: var(--bg-container);
     --color-raised: var(--bg-container-high);
+    --color-inverse: var(--bg-inverse);
+    --color-inverse-hover: var(--bg-inverse-hover);
+    --color-inverse-pressed: var(--bg-inverse-pressed);
     --color-ink: var(--text-primary);
     --color-muted: var(--text-secondary);
+    --color-on-inverse: var(--text-on-inverse);
+    --color-on-inverse-muted: var(--text-on-inverse-muted);
     --color-line: var(--border-subtle);
     --color-outline: var(--border-strong);
     --color-accent: var(--bg-accent);
@@ -52,6 +57,9 @@
     --text-body-sm: var(--type-body-sm);
     --text-body-sm--line-height: var(--leading-body);
     --text-body-sm--font-weight: var(--weight-body);
+    --text-label-lg: var(--type-label-lg);
+    --text-label-lg--line-height: var(--leading-label);
+    --text-label-lg--font-weight: var(--weight-label);
     --text-label-compact: var(--type-label-compact);
     --text-label-compact--line-height: var(--leading-label);
     --text-label-compact--font-weight: var(--weight-label);
@@ -83,6 +91,8 @@
     --spacing-icon-inline: var(--icon-inline);
     --spacing-icon-control: var(--icon-control);
     --spacing-icon-large: var(--icon-large);
+    --spacing-icon-nav: var(--icon-nav);
+    --spacing-nav-control: var(--nav-control-size);
     --spacing-action-icon-frame: var(--action-icon-frame);
     --container-text: var(--layout-text-max);
     --container-frame: var(--layout-frame-max);
@@ -96,6 +106,9 @@
     --shadow-overlay: var(--elevation-overlay);
     --ease-state: var(--motion-ease-state);
     --ease-enter: var(--motion-ease-enter);
+    --ease-overshoot: var(--motion-ease-overshoot);
+    --ease-exit: var(--motion-ease-exit);
+    --ease-curtain: var(--motion-ease-curtain);
 }
 
 @layer base {
