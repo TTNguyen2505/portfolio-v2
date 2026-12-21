@@ -50,6 +50,37 @@
         "featuredInspect": "Xem kiến trúc & vai trò",
         "featuredViewAll": "Xem tất cả dự án"
     },
+    "About": {
+        "headline": "Chuyển hóa bài toán phức tạp thành phần mềm dễ bảo trì",
+        "motivation": "Điều khiến tôi gắn bó với Kỹ thuật phần mềm là quá trình biến những yêu cầu phức tạp thành các hệ thống vận hành tin cậy—từ việc phân tích dữ liệu nhị phân tầng thấp bằng C++ cho đến thiết kế giao diện web và desktop trực quan.",
+        "education": "Là sinh viên ngành Công nghệ thông tin tại UTC2, tôi luôn muốn tìm hiểu sâu bản chất đằng sau mỗi lớp trừu tượng để nắm rõ lý do một quyết định thiết kế phát huy hiệu quả, từ đó tạo ra những công cụ thực tế.",
+        "byline": "Bởi {name}",
+        "workspaceAlt": "Bàn làm việc màu trắng với máy tính xách tay, đèn đọc sách và kệ sách",
+        "contact": "Liên hệ với tôi",
+        "plan": {
+            "eyebrow": "Định hướng phát triển",
+            "heading": "Lộ trình nghề nghiệp.",
+            "subtitle": "Từ nền tảng khoa học máy tính đến kỹ thuật phát triển sản phẩm thực tế.",
+            "context": "Khi AI đẩy nhanh tốc độ sinh mã lặp lại, giá trị cốt lõi của kỹ sư phần mềm nằm ở khả năng phân tích bài toán, thiết kế hệ thống, kiểm chứng và đưa ra quyết định kỹ thuật đúng đắn."
+        },
+        "workflow": {
+            "eyebrow": "Quy trình & Phối hợp",
+            "heading": "Cách tôi làm việc nhóm",
+            "intro": "Phần mềm tin cậy bắt nguồn từ sự thống nhất mạch lạc giữa các thành viên. Trong các dự án nhóm, tôi tập trung tháo gỡ sớm các vướng mắc khi tích hợp để mọi người có thể phát triển tự tin.",
+            "conventions": {
+                "heading": "Thống nhất quy chuẩn từ đầu",
+                "description": "Thiết lập cấu trúc thư mục, quy tắc đặt tên và luồng làm việc Git trước khi viết tính năng giúp hạn chế xung đột mã nguồn về sau."
+            },
+            "boundaries": {
+                "heading": "Phân tách ranh giới module độc lập",
+                "description": "Xác định giao tiếp rõ ràng giữa các thành phần cho phép các thành viên phát triển và kiểm thử song song mà không phụ thuộc lẫn nhau."
+            },
+            "reviews": {
+                "heading": "Đánh giá mã nguồn & Tài liệu hóa",
+                "description": "Duy trì tài liệu hướng dẫn ngắn gọn và góp ý mã nguồn tập trung vào tính dễ đọc cùng các trường hợp biên giúp cả nhóm cùng tiến bộ."
+            }
+        }
+    },
     "NotFound": {
         "title": "Không tìm thấy trang",
         "home": "Về trang chủ"

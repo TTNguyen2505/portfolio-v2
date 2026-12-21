@@ -1,0 +1,44 @@
+@media screen and (prefers-reduced-motion: no-preference) and (40rem <= height <= 75rem) {
+    @supports (animation-timeline: view()) and (animation-range: exit-crossing 1px) {
+        .track {
+            --story-top: max(8rem, 20svh);
+            --story-step: min(12rem, 20svh);
+            view-timeline: --story block;
+            view-timeline-inset: var(--story-top) 0;
+        }
+
+        .track::after {
+            content: '';
+            display: block;
+            height: calc(2 * var(--story-step));
+        }
+
+        .scene {
+            position: sticky;
+            top: var(--story-top);
+        }
+
+        .story > p {
+            grid-area: 1 / 1;
+            animation: switch-paragraph step-end both;
+            animation-timeline: --story;
+            animation-range: exit-crossing 0px exit-crossing var(--story-step);
+        }
+
+        .story > p:last-child {
+            animation-direction: reverse;
+            animation-timing-function: step-start;
+        }
+
+        @keyframes switch-paragraph {
+            from {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+    }
+}

@@ -2,6 +2,8 @@
 
 Dự án dùng Next.js App Router, TypeScript, React Compiler, Tailwind CSS v4 và `next-intl`. Trang chủ `/` chuyển tới [bản tiếng Việt](http://localhost:3000/vi). [Bản tiếng Anh](http://localhost:3000/en) dùng chung bố cục.
 
+Đường dẫn `/about` chuyển tới [trang giới thiệu tiếng Anh](http://localhost:3000/en/about). Menu và chân trang dẫn đến bản cùng ngôn ngữ, gồm [tiếng Việt](http://localhost:3000/vi/about) và [tiếng Anh](http://localhost:3000/en/about).
+
 ## Chạy trên máy
 
 Môi trường đã kiểm tra dùng Node.js 26 và pnpm 12.29.0.
