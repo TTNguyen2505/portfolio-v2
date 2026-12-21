@@ -119,8 +119,10 @@
         "technical": "Technical",
         "organization": "Organization",
         "thumbnailGallery": "Project thumbnails",
-        "thumbnailAction": "Open {project} details",
+        "thumbnailAction": "Open project details",
         "thumbnailHint": "Select a thumbnail to view project details",
+        "closeDetails": "Close project details",
+        "fullDetails": "Open project page",
         "source": "View source code",
         "release": "Download release",
         "live": "Visit live site"

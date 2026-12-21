@@ -14,7 +14,7 @@ for (const locale of ['en', 'vi'] as const) {
 
         for (const [slug, title] of projects) {
             await page.goto(`/${locale}/projects`)
-            await expect(page.getByRole('link', {name: new RegExp(title)})).toBeVisible()
+            await expect(page.getByRole('button', {name: new RegExp(title)})).toBeVisible()
             const response = await page.goto(`/${locale}/projects/${slug}`)
             expect(response?.status()).toBe(200)
             await expect(page.locator('html')).toHaveAttribute('lang', locale)
@@ -36,6 +36,75 @@ test('projects detail navigation keeps the locale and supports back navigation',
 
     await page.getByRole('link', {name: 'Quay lại danh sách dự án'}).click()
     await expect(page).toHaveURL('/vi/projects')
+})
+
+test('project thumbnails open localized detail dialogs and Escape restores focus', async ({page}) => {
+    for (const [locale, actionLabel] of [
+        ['en', 'Open project details'],
+        ['vi', 'Mở chi tiết dự án']
+    ] as const) {
+        await page.goto(`/${locale}/projects`)
+
+        for (const [slug, title] of projects) {
+            const thumbnail = page.getByRole('button', {name: `${actionLabel}: ${title}`})
+            await thumbnail.click()
+
+            const dialog = page.getByRole('dialog', {name: title})
+            await expect(dialog).toBeVisible()
+            await expect(dialog.getByRole('heading', {level: 2, name: title})).toBeVisible()
+            await expect(
+                dialog.getByRole('link', {name: locale === 'en' ? 'Open project page' : 'Mở trang dự án'})
+            ).toHaveAttribute('href', `/${locale}/projects/${slug}`)
+
+            await page.keyboard.press('Escape')
+            await expect(dialog).not.toBeVisible()
+            await expect(thumbnail).toBeFocused()
+        }
+    }
+})
+
+test('project detail dialog closes when the backdrop is clicked', async ({page}) => {
+    await page.goto('/en/projects')
+    await page.getByRole('button', {name: 'Open project details: BMP24 Processor'}).click()
+
+    const dialog = page.getByRole('dialog', {name: 'BMP24 Processor'})
+    await expect(dialog).toBeVisible()
+    await dialog.click({position: {x: 8, y: 8}})
+    await expect(dialog).not.toBeVisible()
+})
+
+test('project detail dialog stacks tablet details and uses a single-line desktop title', async ({page}) => {
+    await page.setViewportSize({width: 1280, height: 1024})
+    await page.goto('/en/projects')
+    await page.getByRole('button', {name: 'Open project details: BMP24 Processor'}).click()
+
+    const dialog = page.getByRole('dialog', {name: 'BMP24 Processor'})
+    await expect(dialog).toBeVisible()
+    const architecture = dialog.getByRole('heading', {name: 'Architecture Highlights'}).locator('xpath=..')
+    const role = dialog.getByRole('heading', {name: 'My Role'}).locator('xpath=..')
+
+    await page.setViewportSize({width: 390, height: 951})
+    await expect(dialog.getByText('24-Bit BMP CLI · Academic Team Project', {exact: true})).toBeVisible()
+
+    await page.setViewportSize({width: 768, height: 1024})
+    const tabletPositions = await Promise.all([
+        architecture.evaluate((element) => element.getBoundingClientRect().top),
+        role.evaluate((element) => element.getBoundingClientRect().top)
+    ])
+    expect(tabletPositions[1]).toBeGreaterThan(tabletPositions[0])
+
+    await page.setViewportSize({width: 1280, height: 1024})
+    const desktopPositions = await Promise.all([
+        architecture.evaluate((element) => element.getBoundingClientRect().top),
+        role.evaluate((element) => element.getBoundingClientRect().top)
+    ])
+    expect(Math.abs(desktopPositions[1] - desktopPositions[0])).toBeLessThan(1)
+
+    const title = await dialog.getByRole('heading', {name: 'BMP24 Processor'}).evaluate((element) => ({
+        height: element.getBoundingClientRect().height,
+        lineHeight: Number.parseFloat(getComputedStyle(element).lineHeight)
+    }))
+    expect(title.height).toBeLessThanOrEqual(title.lineHeight + 1)
 })
 
 test('Projects header centers the reticle, dynamic count, and intro without overflow in both languages', async ({
