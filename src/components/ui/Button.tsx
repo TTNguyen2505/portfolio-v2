@@ -88,6 +88,7 @@ function createDelayStyle(enterStep: number, exitStep: number): CSSProperties {
 type ButtonProps = {
     children: string
     variant?: 'primary' | 'secondary'
+    shape?: 'pill' | 'circle'
     icon?: LucideIcon
     iconPosition?: 'start' | 'end'
     className?: string
@@ -101,6 +102,7 @@ type ButtonProps = {
 export function Button({
     children,
     variant = 'primary',
+    shape = 'pill',
     icon: Icon,
     iconPosition = 'end',
     className,
@@ -115,14 +117,19 @@ export function Button({
     const totalSteps = words.length + (Icon ? 1 : 0)
     const iconStep = iconPosition === 'start' ? 0 : words.length
     const iconMotion = (Icon && ICON_ROLL_MOTIONS.get(Icon)) ?? DEFAULT_ROLL_MOTION
+    const isCircle = shape === 'circle'
 
     const classes = clsx(
         'relative inline-flex max-w-full items-center justify-center rounded-control text-label-lg no-underline',
         !isDisabled && 'group',
         style.control,
-        'min-h-12 gap-2 py-2 md:min-h-nav-control md:gap-4',
-        !Icon && 'px-6 md:px-8',
-        Icon && (iconPosition === 'start' ? 'flex-row-reverse pr-4 pl-2 md:pr-8' : 'pr-2 pl-4 md:pl-8'),
+        isCircle
+            ? 'flex-col gap-2 p-4 text-center md:gap-3 md:p-6'
+            : [
+                  'min-h-12 gap-2 py-2 md:min-h-nav-control md:gap-4',
+                  !Icon && 'px-6 md:px-8',
+                  Icon && (iconPosition === 'start' ? 'flex-row-reverse pr-4 pl-2 md:pr-8' : 'pr-2 pl-4 md:pl-8')
+              ],
         className
     )
 
@@ -168,8 +175,10 @@ export function Button({
                 <span
                     aria-hidden="true"
                     className={clsx(
-                        'relative z-10 grid size-8 shrink-0 place-items-center overflow-hidden rounded-control md:size-12',
-                        style.icon
+                        'relative z-10 grid shrink-0 place-items-center overflow-hidden',
+                        isCircle
+                            ? 'size-icon-control text-current md:size-icon-large lg:size-icon-nav'
+                            : ['size-8 rounded-control md:size-12', style.icon]
                     )}>
                     <span
                         style={createDelayStyle(iconStep, totalSteps - 1 - iconStep)}
@@ -181,7 +190,13 @@ export function Button({
                                 'motion-reduce:group-data-[hovered=true]:translate-x-0 motion-reduce:group-data-[hovered=true]:translate-y-0'
                             ]
                         )}>
-                        <Icon className="size-icon-control md:size-icon-large" />
+                        <Icon
+                            className={
+                                isCircle
+                                    ? 'size-icon-control md:size-icon-large lg:size-icon-nav'
+                                    : 'size-icon-control md:size-icon-large'
+                            }
+                        />
                     </span>
                     {!isDisabled && (
                         <span
@@ -192,7 +207,13 @@ export function Button({
                                 ROLL_TRANSITION_CLASSES,
                                 'group-data-[hovered=true]:translate-x-0 group-data-[hovered=true]:translate-y-0 motion-reduce:hidden'
                             )}>
-                            <Icon className="size-icon-control md:size-icon-large" />
+                            <Icon
+                                className={
+                                    isCircle
+                                        ? 'size-icon-control md:size-icon-large lg:size-icon-nav'
+                                        : 'size-icon-control md:size-icon-large'
+                                }
+                            />
                         </span>
                     )}
                 </span>

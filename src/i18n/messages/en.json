@@ -40,6 +40,7 @@
         "quoteText": "“Make it work, make it right, make it fast.” — Kent Beck",
         "quickContactEmail": "Email",
         "quickContactGithub": "GitHub",
+        "quickContactTelegram": "Telegram",
         "email": "Email me",
         "note": "My coding corner",
         "foundationsEyebrow": "Technical Foundations",
@@ -68,7 +69,6 @@
         "featuredEyebrow": "Selected Work",
         "featuredHeading": "Featured Projects",
         "featuredSubtitle": "Applying computer science fundamentals to complete software systems.",
-        "featuredInspect": "Inspect role",
         "featuredViewAll": "View all projects"
     },
     "About": {
@@ -80,6 +80,7 @@
         "contact": "Contact me",
         "cta": {
             "heading": "Let's Connect",
+            "message": "Message now",
             "prompt": "If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.",
             "projects": "Explore my projects"
         },
@@ -134,7 +135,6 @@
         "eyebrow": "Projects",
         "heading": "From Low-Level Systems to Modern Applications",
         "intro": "A collection of academic and personal software projects demonstrating how computer science fundamentals translate into structured, maintainable systems.",
-        "backToProjects": "Back to projects",
         "architecture": "Architecture Highlights",
         "role": "My Role",
         "technical": "Technical",
@@ -143,7 +143,6 @@
         "thumbnailAction": "Open project details",
         "thumbnailHint": "Select a thumbnail to view project details",
         "closeDetails": "Close project details",
-        "fullDetails": "Open project page",
         "source": "View source code",
         "release": "Download release",
         "live": "Visit live site"

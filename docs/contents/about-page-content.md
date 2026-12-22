@@ -77,7 +77,7 @@ All visible copy, button labels, and image alt texts for the **About** page, ord
 - **Context Note**
     - **EN:** As AI accelerates routine code generation, an engineer's real value lies in problem framing, system design, verification, and sound technical judgment.
     - **VI:** Khi AI đẩy nhanh tốc độ sinh mã lặp lại, giá trị cốt lõi của kỹ sư phần mềm nằm ở khả năng phân tích bài toán, thiết kế hệ thống, kiểm chứng và đưa ra quyết định kỹ thuật đúng đắn.
-- **Contact link** — Use the [primary action](#5-call-to-action) to reach `#contact` on this page.
+- **Contact link** — Use the [primary action](#4-call-to-action) to reach `#contact` on this page.
 - **Milestone 1 — 2026 – 2027**
     - **Period:** `2026 – 2027`
     - **Title — EN:** `CS Fundamentals & Engineering Internship`
@@ -99,21 +99,7 @@ All visible copy, button labels, and image alt texts for the **About** page, ord
 
 ---
 
-## 4. Beyond Code
-
-- **Eyebrow**
-    - **EN:** `Personal Note`
-    - **VI:** `Góc cá nhân`
-- **Section Heading**
-    - **EN:** `Beyond Writing Code`
-    - **VI:** `Ngoài giờ viết mã`
-- **Paragraph**
-    - **EN:** Outside of coursework and coding, I enjoy distilling complex math and programming concepts into clear notes that others can follow easily. I also pay close attention to minimalist interface design and logic puzzles, which sharpen how I structure user flows and debug tricky edge cases.
-    - **VI:** Ngoài giờ học và lập trình, tôi thích hệ thống hóa các khái niệm toán học và kỹ thuật khó thành những ghi chép mạch lạc để người khác dễ theo dõi. Tôi cũng quan tâm đến thiết kế giao diện tối giản và các trò giải đố tư duy, giúp rèn luyện cách tổ chức luồng người dùng và truy vết lỗi logic.
-
----
-
-## 5. Call to Action
+## 4. Call to Action
 
 - **Section Heading**
     - **EN:** `Let's Connect`
@@ -122,8 +108,8 @@ All visible copy, button labels, and image alt texts for the **About** page, ord
     - **EN:** If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.
     - **VI:** Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.
 - **Primary Action Button**
-    - **EN:** `Contact me →`
-    - **VI:** `Liên hệ với tôi →`
+    - **EN:** `Message now →`
+    - **VI:** `Nhắn tin ngay →`
 - **Secondary Action Link**
     - **EN:** `Explore my projects →`
     - **VI:** `Xem các dự án →`

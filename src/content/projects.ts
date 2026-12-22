@@ -177,10 +177,6 @@ export const projects: Project[] = [
     }
 ]
 
-export function getProjectBySlug(slug: string) {
-    return projects.find((project) => project.slug === slug)
-}
-
 export function getFeaturedProjects(locale: Locale) {
     return projects.map((project) => ({
         slug: project.slug,

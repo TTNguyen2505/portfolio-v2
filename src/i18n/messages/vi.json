@@ -40,6 +40,7 @@
         "quoteText": "“Make it work, make it right, make it fast.” — Kent Beck",
         "quickContactEmail": "Email",
         "quickContactGithub": "GitHub",
+        "quickContactTelegram": "Telegram",
         "email": "Gửi email",
         "note": "Góc lập trình của tôi",
         "foundationsEyebrow": "Nền tảng kỹ thuật",
@@ -68,7 +69,6 @@
         "featuredEyebrow": "Dự án tiêu biểu",
         "featuredHeading": "Dự án nổi bật",
         "featuredSubtitle": "Hiện thực hóa kiến thức nền tảng thành các hệ thống phần mềm hoàn chỉnh.",
-        "featuredInspect": "Xem vai trò",
         "featuredViewAll": "Xem tất cả dự án"
     },
     "About": {
@@ -80,6 +80,7 @@
         "contact": "Liên hệ với tôi",
         "cta": {
             "heading": "Cùng kết nối",
+            "message": "Nhắn tin ngay",
             "prompt": "Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.",
             "projects": "Xem các dự án"
         },
@@ -134,7 +135,6 @@
         "eyebrow": "Dự án",
         "heading": "Từ hệ thống tầng thấp đến ứng dụng hiện đại",
         "intro": "Tổng hợp các dự án học thuật và cá nhân, minh họa quá trình chuyển hóa nền tảng khoa học máy tính thành những hệ thống phần mềm có cấu trúc rõ ràng và dễ bảo trì.",
-        "backToProjects": "Quay lại danh sách dự án",
         "architecture": "Điểm nhấn kiến trúc",
         "role": "Vai trò của tôi",
         "technical": "Kỹ thuật",
@@ -143,7 +143,6 @@
         "thumbnailAction": "Mở chi tiết dự án",
         "thumbnailHint": "Chọn ảnh thu nhỏ để xem chi tiết dự án",
         "closeDetails": "Đóng chi tiết dự án",
-        "fullDetails": "Mở trang dự án",
         "source": "Xem mã nguồn",
         "release": "Tải bản phát hành",
         "live": "Truy cập trang web"

@@ -76,7 +76,7 @@ function ProjectDialogPanel({
                 </button>
             </header>
 
-            <ProjectDetails project={project} locale={locale} labels={labels} variant="dialog" />
+            <ProjectDetails project={project} locale={locale} labels={labels} />
         </motion.section>
     )
 }

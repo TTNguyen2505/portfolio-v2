@@ -7,11 +7,11 @@ const projects = [
     ['personal-portfolio', 'Portfolio']
 ] as const
 
-test('project actions stay consistent from Home to the dialog and detail page', async ({page}) => {
+test('project actions stay consistent from Home to the project dialog', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
-    for (const [locale, all, source, details] of [
-        ['en', 'View all projects', 'View source code', 'Open project page'],
-        ['vi', 'Xem tất cả dự án', 'Xem mã nguồn', 'Mở trang dự án']
+    for (const [locale, all, source] of [
+        ['en', 'View all projects', 'View source code'],
+        ['vi', 'Xem tất cả dự án', 'Xem mã nguồn']
     ]) {
         await page.goto(`/${locale}`)
         await page.getByRole('link', {name: all}).press('Enter')
@@ -22,47 +22,20 @@ test('project actions stay consistent from Home to the dialog and detail page', 
         await expect(sourceLink).toHaveAttribute('href', 'https://github.com/TTNguyen2505/portfolio-v2')
         await expect(sourceLink).toHaveAttribute('target', '_blank')
         await expect(sourceLink).toHaveAttribute('rel', /noreferrer/)
-        await expect(sourceLink).toHaveCSS('background-color', 'rgb(104, 64, 255)')
-        const openPage = dialog.getByRole('link', {name: details})
-        await expect(openPage).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-        await openPage.press('Enter')
-        await expect(page).toHaveURL(`/${locale}/projects/personal-portfolio`)
-        const pageSource = page.getByRole('main').getByRole('link', {name: source})
-        await expect(pageSource).toHaveAttribute('href', 'https://github.com/TTNguyen2505/portfolio-v2')
-        await expect(pageSource).toHaveCSS('background-color', 'rgb(104, 64, 255)')
+        await expect(sourceLink).toHaveCSS('background-color', 'rgb(31, 30, 28)')
     }
 })
 
 for (const locale of ['en', 'vi'] as const) {
-    test(`/${locale}/projects lists all projects and direct detail URLs render`, async ({page}) => {
+    test(`/${locale}/projects lists all projects`, async ({page}) => {
         await page.goto(`/${locale}/projects`)
         await expect(page.locator('main h1')).toBeVisible()
 
-        for (const [slug, title] of projects) {
-            await page.goto(`/${locale}/projects`)
+        for (const [, title] of projects) {
             await expect(page.getByRole('button', {name: new RegExp(title)})).toBeVisible()
-            const response = await page.goto(`/${locale}/projects/${slug}`)
-            expect(response?.status()).toBe(200)
-            await expect(page.locator('html')).toHaveAttribute('lang', locale)
-            await expect(page.getByRole('heading', {level: 1, name: title})).toBeVisible()
         }
     })
 }
-
-test('projects detail navigation keeps the locale and supports back navigation', async ({page}) => {
-    await page.goto('/en/projects/wordsprint')
-    await expect(page.getByRole('heading', {level: 1, name: 'WordSprint'})).toBeVisible()
-
-    const openMenu = page.getByRole('button', {name: 'Open menu'})
-    if (await openMenu.isVisible()) await openMenu.click()
-    await page.locator('button:visible').filter({hasText: /^VI$/}).click()
-    await expect(page).toHaveURL('/vi/projects/wordsprint')
-    await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
-    await expect(page.getByRole('heading', {level: 1, name: 'WordSprint'})).toBeVisible()
-
-    await page.getByRole('link', {name: 'Quay lại danh sách dự án'}).click()
-    await expect(page).toHaveURL('/vi/projects')
-})
 
 test('project thumbnails open localized detail dialogs and Escape restores focus', async ({page}) => {
     for (const [locale, actionLabel] of [
@@ -71,7 +44,7 @@ test('project thumbnails open localized detail dialogs and Escape restores focus
     ] as const) {
         await page.goto(`/${locale}/projects`)
 
-        for (const [slug, title] of projects) {
+        for (const [, title] of projects) {
             const thumbnail = page.getByRole('button', {name: `${actionLabel}: ${title}`})
             await thumbnail.click()
 
@@ -80,7 +53,7 @@ test('project thumbnails open localized detail dialogs and Escape restores focus
             await expect(dialog.getByRole('heading', {level: 2, name: title})).toBeVisible()
             await expect(
                 dialog.getByRole('link', {name: locale === 'en' ? 'Open project page' : 'Mở trang dự án'})
-            ).toHaveAttribute('href', `/${locale}/projects/${slug}`)
+            ).toHaveCount(0)
 
             await page.keyboard.press('Escape')
             await expect(dialog).not.toBeVisible()
@@ -170,14 +143,14 @@ test('Projects header centers the reticle, dynamic count, and intro without over
     }
 })
 
-test('unknown project slugs return 404 and project detail has no automated WCAG A/AA violations', async ({
+test('removed project detail routes return 404 and projects page has no automated WCAG A/AA violations', async ({
     page,
     request
 }) => {
-    const unknown = await request.get('/en/projects/not-a-real-project')
-    expect(unknown.status()).toBe(404)
+    const removed = await request.get('/en/projects/bmp24-processor')
+    expect(removed.status()).toBe(404)
 
-    await page.goto('/en/projects/personal-portfolio')
+    await page.goto('/en/projects')
     const {violations} = await new AxeBuilder({page})
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze()

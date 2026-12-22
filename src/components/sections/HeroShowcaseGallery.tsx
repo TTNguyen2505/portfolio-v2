@@ -1,6 +1,6 @@
 'use client'
 
-import {CodeXml, Mail, type LucideIcon} from 'lucide-react'
+import {CodeXml, Mail, Send, type LucideIcon} from 'lucide-react'
 import {AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, type Transition} from 'motion/react'
 import Image from 'next/image'
 import {
@@ -14,6 +14,9 @@ import {
 } from 'react'
 import {RollText} from '@/components/ui/RollText'
 import {SiteLink} from '@/components/ui/SiteLink'
+import {useMagnetic} from '@/components/ui/useMagnetic'
+
+const MotionSiteLink = motion.create(SiteLink)
 
 export type HeroShowcaseSlide = {
     id: 'portrait' | 'workspace' | 'campus'
@@ -35,6 +38,8 @@ export type HeroShowcaseGalleryProps = {
     emailHref: string
     githubLabel: string
     githubHref: string
+    telegramLabel: string
+    telegramHref: string | null
 }
 
 type SlideTransitionMeta = {
@@ -85,35 +90,45 @@ function HeroContactLink({href, label, icon: Icon}: {href: string; label: string
     const iconDelay = createDockRollDelay(0, 2)
     const labelDelay = createDockRollDelay(2, 0)
     const rollPairClass = `${DOCK_ROLL_TRANSITION_CLASS} delay-(--roll-delay-out) group-hover:delay-(--roll-delay-in)`
+    const magnetic = useMagnetic({outerX: 6, outerY: 4, innerX: 4, innerY: 3})
 
     return (
-        <SiteLink href={href} className="group action-base min-h-10 px-2 text-ink no-underline md:px-3">
-            <span className="sr-only">{label}</span>
-            <span aria-hidden="true" className="grid size-icon-control shrink-0 overflow-hidden">
-                <span
-                    style={iconDelay}
-                    className={`col-start-1 row-start-1 grid size-full place-items-center group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0 ${rollPairClass}`}>
-                    <Icon className="size-icon-control" />
+        <MotionSiteLink
+            href={href}
+            style={magnetic.outerStyle}
+            onPointerMove={magnetic.handlePointerMove}
+            onPointerLeave={magnetic.handlePointerLeave}
+            className="group action-base size-10 p-0 text-ink no-underline will-change-transform md:size-auto md:min-h-10 md:px-3">
+            <motion.span
+                style={magnetic.innerStyle}
+                className="inline-flex items-center justify-center gap-2 will-change-transform">
+                <span className="sr-only">{label}</span>
+                <span aria-hidden="true" className="grid size-icon-control shrink-0 overflow-hidden">
+                    <span
+                        style={iconDelay}
+                        className={`col-start-1 row-start-1 grid size-full place-items-center group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0 ${rollPairClass}`}>
+                        <Icon className="size-icon-control" />
+                    </span>
+                    <span
+                        style={iconDelay}
+                        className={`col-start-1 row-start-1 grid size-full translate-y-full place-items-center group-hover:translate-y-0 motion-reduce:hidden ${rollPairClass}`}>
+                        <Icon className="size-icon-control" />
+                    </span>
                 </span>
-                <span
-                    style={iconDelay}
-                    className={`col-start-1 row-start-1 grid size-full translate-y-full place-items-center group-hover:translate-y-0 motion-reduce:hidden ${rollPairClass}`}>
-                    <Icon className="size-icon-control" />
+                <span aria-hidden="true" className="-my-[0.15em] hidden overflow-hidden md:inline-grid">
+                    <span
+                        style={labelDelay}
+                        className={`col-start-1 row-start-1 py-[0.15em] whitespace-nowrap group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0 ${rollPairClass}`}>
+                        {label}
+                    </span>
+                    <span
+                        style={labelDelay}
+                        className={`col-start-1 row-start-1 translate-y-full py-[0.15em] whitespace-nowrap group-hover:translate-y-0 motion-reduce:hidden ${rollPairClass}`}>
+                        {label}
+                    </span>
                 </span>
-            </span>
-            <span aria-hidden="true" className="-my-[0.15em] inline-grid overflow-hidden">
-                <span
-                    style={labelDelay}
-                    className={`col-start-1 row-start-1 py-[0.15em] whitespace-nowrap group-hover:-translate-y-full motion-reduce:group-hover:translate-y-0 ${rollPairClass}`}>
-                    {label}
-                </span>
-                <span
-                    style={labelDelay}
-                    className={`col-start-1 row-start-1 translate-y-full py-[0.15em] whitespace-nowrap group-hover:translate-y-0 motion-reduce:hidden ${rollPairClass}`}>
-                    {label}
-                </span>
-            </span>
-        </SiteLink>
+            </motion.span>
+        </MotionSiteLink>
     )
 }
 
@@ -133,7 +148,9 @@ export function HeroShowcaseGallery({
     emailLabel,
     emailHref,
     githubLabel,
-    githubHref
+    githubHref,
+    telegramLabel,
+    telegramHref
 }: HeroShowcaseGalleryProps) {
     const prefersReducedMotion = Boolean(useReducedMotion())
     const slideCount = slides.length
@@ -460,9 +477,12 @@ export function HeroShowcaseGallery({
                     className="hero-contact-dock-wrap relative -bottom-px z-10 flex items-stretch justify-center md:absolute md:-bottom-px md:left-1/2 md:-translate-x-1/2">
                     <div className="flex h-14 items-stretch md:h-15">
                         <DockArcWing side="left" />
-                        <div className="hero-contact-dock inline-flex items-center justify-center gap-4 bg-canvas px-4 py-2 md:gap-6 md:px-6">
+                        <div className="hero-contact-dock inline-flex items-center justify-center gap-2 bg-canvas px-4 py-2 md:gap-6 md:px-6">
                             <HeroContactLink href={emailHref} label={emailLabel} icon={Mail} />
                             <HeroContactLink href={githubHref} label={githubLabel} icon={CodeXml} />
+                            {telegramHref ? (
+                                <HeroContactLink href={telegramHref} label={telegramLabel} icon={Send} />
+                            ) : null}
                         </div>
                         <DockArcWing side="right" />
                     </div>
