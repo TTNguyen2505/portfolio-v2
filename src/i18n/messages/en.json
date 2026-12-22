@@ -109,8 +109,10 @@
         }
     },
     "NotFound": {
-        "title": "Page not found",
-        "home": "Back to home"
+        "curtain": "404",
+        "eyebrow": "404 Not found",
+        "title": "Your request content is not available now",
+        "home": "Back to Home"
     },
     "Footer": {
         "headline": "Thanks for stopping by.\nLet's get in touch.",

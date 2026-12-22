@@ -1,3 +1,4 @@
+import {ReticleRing} from '@/components/ui/ReticleRing'
 import {RollText} from '@/components/ui/RollText'
 
 type ProjectsHeaderProps = {
@@ -28,29 +29,7 @@ export function ProjectsHeader({title, count, subtitle, intro}: ProjectsHeaderPr
                         className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line"
                     />
 
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 384 384"
-                        className="pointer-events-none col-start-1 row-start-1 size-64 fill-none text-line md:size-84 lg:size-96">
-                        <circle
-                            cx="192"
-                            cy="192"
-                            r="176"
-                            stroke="currentColor"
-                            strokeWidth="1"
-                            strokeDasharray="2 14"
-                            vectorEffect="non-scaling-stroke"
-                        />
-                        <circle
-                            cx="192"
-                            cy="192"
-                            r="158"
-                            stroke="currentColor"
-                            strokeWidth="6"
-                            strokeDasharray="1 18"
-                            vectorEffect="non-scaling-stroke"
-                        />
-                    </svg>
+                    <ReticleRing />
 
                     <div className="relative z-10 col-start-1 row-start-1 flex flex-col items-center gap-4 py-section-inset text-center">
                         <div className="inline-flex items-start justify-center gap-1 bg-canvas px-2 md:px-4">
