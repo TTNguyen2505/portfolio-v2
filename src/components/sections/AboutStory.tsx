@@ -62,6 +62,9 @@ function WorkspacePhoto({alt}: {alt: string}) {
                     src="/Image/hero-workspace.webp"
                     alt={alt}
                     fill
+                    preload
+                    fetchPriority="high"
+                    loading="eager"
                     sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 50vw, (min-width: 28rem) 26rem, 100vw"
                     className="object-cover"
                 />

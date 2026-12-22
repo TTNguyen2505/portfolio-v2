@@ -87,7 +87,6 @@ function StackedDiagramCard({
                     src={pillar.figureSrc}
                     alt={pillar.figureLabel}
                     fill
-                    priority={index === 0}
                     sizes="(min-width: 90rem) 58rem, (min-width: 64rem) 50rem, (min-width: 48rem) 36rem, 100vw"
                     className="object-cover"
                 />
@@ -96,7 +95,7 @@ function StackedDiagramCard({
     )
 }
 
-function StaticPillarCard({pillar, index}: {pillar: FoundationPillar; index: number}) {
+function StaticPillarCard({pillar}: {pillar: FoundationPillar}) {
     return (
         <article className="flex w-full flex-col gap-4 md:grid md:grid-cols-12 md:items-stretch lg:gap-6">
             <div className="order-2 flex flex-col justify-end gap-2 rounded-frame bg-accent p-card-compact text-on-accent md:order-1 md:col-span-5 md:p-card lg:col-span-4 lg:p-8">
@@ -114,7 +113,6 @@ function StaticPillarCard({pillar, index}: {pillar: FoundationPillar; index: num
                         src={pillar.figureSrc}
                         alt={pillar.figureLabel}
                         fill
-                        priority={index === 0}
                         sizes="(min-width: 90rem) 58rem, (min-width: 64rem) 50rem, (min-width: 48rem) 36rem, 100vw"
                         className="object-cover"
                     />
@@ -293,8 +291,8 @@ export function TechnicalFoundations({content}: {content: TechnicalFoundationsCo
                     <InteractiveFoundationsStack pillars={content.pillars} />
                 ) : (
                     <div className="flex w-full flex-col gap-6">
-                        {content.pillars.map((pillar, index) => (
-                            <StaticPillarCard key={pillar.id} pillar={pillar} index={index} />
+                        {content.pillars.map((pillar) => (
+                            <StaticPillarCard key={pillar.id} pillar={pillar} />
                         ))}
                     </div>
                 )}

@@ -157,7 +157,6 @@ export function CurtainOverlay({
             <div className="relative z-10 max-w-text px-gutter text-center">
                 <p
                     ref={messageRef}
-                    aria-label={message}
                     className={`${messageClassName} text-headline-md text-balance text-on-inverse lg:text-headline-lg`}>
                     {words.map((word, index) => (
                         <Fragment key={`${word}-${index}`}>

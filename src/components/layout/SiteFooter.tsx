@@ -101,7 +101,6 @@ export async function SiteFooter() {
                 <div className="flex flex-col gap-6 pt-4 md:gap-8 md:pt-6">
                     <FooterLink
                         href={`/${locale}`}
-                        aria-label={`nathan tran - ${navigation('home')}`}
                         underlineThicknessClass="h-1"
                         className="self-center text-headline-lg leading-compact text-ink md:text-display-lg">
                         nathan tran

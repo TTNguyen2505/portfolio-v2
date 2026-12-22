@@ -7,7 +7,6 @@ import {
     motion,
     useDragControls,
     useMotionValue,
-    useReducedMotion,
     useSpring,
     useTransform,
     type MotionValue,
@@ -15,12 +14,19 @@ import {
     type Transition
 } from 'motion/react'
 import Image from 'next/image'
-import {useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent} from 'react'
+import {
+    useRef,
+    useState,
+    useSyncExternalStore,
+    type KeyboardEvent as ReactKeyboardEvent,
+    type PointerEvent as ReactPointerEvent
+} from 'react'
 import {ProjectPreview} from '@/components/composite/ProjectPreview'
 import {Button} from '@/components/ui/Button'
 import {Eyebrow} from '@/components/ui/Eyebrow'
 import {RollText} from '@/components/ui/RollText'
 import type {FeaturedProject, Locale} from '@/content/projects'
+import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
 
 type FeaturedProjectsProps = {
     locale: Locale
@@ -103,7 +109,11 @@ export function FeaturedProjects({
     dragLabel,
     projects
 }: FeaturedProjectsProps) {
-    const prefersReducedMotion = Boolean(useReducedMotion())
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeReducedMotion,
+        getReducedMotionSnapshot,
+        getReducedMotionServerSnapshot
+    )
     const projectCount = projects.length
     const [activeIndex, setActiveIndex] = useState(0)
     const [isDragging, setIsDragging] = useState(false)

@@ -1,15 +1,8 @@
 'use client'
 
-import {
-    AnimatePresence,
-    motion,
-    useMotionValue,
-    useReducedMotion,
-    useSpring,
-    type MotionValue,
-    type Transition
-} from 'motion/react'
-import {useState, type RefObject} from 'react'
+import {AnimatePresence, motion, useMotionValue, useSpring, type MotionValue, type Transition} from 'motion/react'
+import {useState, useSyncExternalStore, type RefObject} from 'react'
+import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
 import {cn} from '@/lib/utils'
 
 const EASE_OVERSHOOT = [0.34, 1.24, 0.64, 1] as const
@@ -105,7 +98,11 @@ export function PointerCursor({
     cursorKey = 'pointer-cursor',
     className
 }: PointerCursorProps) {
-    const prefersReducedMotion = Boolean(useReducedMotion())
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeReducedMotion,
+        getReducedMotionSnapshot,
+        getReducedMotionServerSnapshot
+    )
 
     return (
         <AnimatePresence>

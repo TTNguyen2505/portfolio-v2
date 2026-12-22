@@ -14,7 +14,6 @@ test('navigating between pages sweeps the parallelogram curtain in and out with 
 
     await expect(transition).toBeVisible()
     await expect(message).toHaveText('Dự án')
-    await expect(message).toHaveAttribute('aria-label', 'Dự án')
     await expect(page.locator('html')).toHaveCSS('overflow-y', 'hidden')
 
     await expect(page).toHaveURL('/vi/projects', {timeout: 6000})

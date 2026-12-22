@@ -5,15 +5,22 @@ import {
     animate,
     motion,
     useMotionValue,
-    useReducedMotion,
     type AnimationPlaybackControlsWithThen,
     type MotionValue,
     type Transition
 } from 'motion/react'
-import {useEffect, useRef, useState, type ComponentPropsWithoutRef, type PointerEvent as ReactPointerEvent} from 'react'
+import {
+    useEffect,
+    useRef,
+    useState,
+    useSyncExternalStore,
+    type ComponentPropsWithoutRef,
+    type PointerEvent as ReactPointerEvent
+} from 'react'
 import {SiteLink} from './SiteLink'
 import {useMagnetic} from './useMagnetic'
 import {scrollToTarget} from '@/lib/lenis'
+import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
 
 const MotionSiteLink = motion.create(SiteLink)
 
@@ -61,7 +68,11 @@ export function SkewCurtain({scaleX, originX, radiusClass, bleedClass = '-inset-
  * reversals finish the current sweep before flipping `originX`.
  */
 export function useHoverCurtain(enabled = true) {
-    const prefersReducedMotion = Boolean(useReducedMotion())
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeReducedMotion,
+        getReducedMotionSnapshot,
+        getReducedMotionServerSnapshot
+    )
     const [isHovered, setIsHovered] = useState(false)
     const scaleX = useMotionValue(0)
     const originX = useMotionValue(0)

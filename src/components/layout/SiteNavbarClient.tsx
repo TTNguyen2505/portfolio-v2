@@ -7,7 +7,6 @@ import {
     motion,
     useMotionValue,
     useMotionValueEvent,
-    useReducedMotion,
     useScroll,
     useTransform,
     type AnimationPlaybackControlsWithThen,
@@ -19,6 +18,7 @@ import {
     useLayoutEffect,
     useRef,
     useState,
+    useSyncExternalStore,
     type KeyboardEvent as ReactKeyboardEvent,
     type RefObject
 } from 'react'
@@ -28,6 +28,7 @@ import {SiteLink} from '@/components/ui/SiteLink'
 import {useMagnetic} from '@/components/ui/useMagnetic'
 import {locales} from '@/i18n/config'
 import {scrollToTarget} from '@/lib/lenis'
+import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
 
 const MotionSiteLink = motion.create(SiteLink)
 
@@ -355,7 +356,11 @@ function NavMenuLink({item, isCurrent, onNavigate}: NavMenuLinkProps) {
 
 export function SiteNavbarClient({locale, items, labels}: SiteNavbarClientProps) {
     const pathname = usePathname() ?? `/${locale}`
-    const prefersReducedMotion = Boolean(useReducedMotion())
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeReducedMotion,
+        getReducedMotionSnapshot,
+        getReducedMotionServerSnapshot
+    )
     const {scrollY} = useScroll()
 
     const [lastPathname, setLastPathname] = useState(pathname)
