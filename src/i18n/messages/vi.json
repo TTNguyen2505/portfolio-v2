@@ -109,8 +109,10 @@
         }
     },
     "NotFound": {
-        "title": "Không tìm thấy trang",
-        "home": "Về trang chủ"
+        "curtain": "404",
+        "eyebrow": "404 Không tìm thấy",
+        "title": "Nội dung bạn yêu cầu hiện không khả dụng",
+        "home": "Quay về trang chủ"
     },
     "Footer": {
         "headline": "Cảm ơn bạn đã ghé xem.\nHãy cùng kết nối.",
