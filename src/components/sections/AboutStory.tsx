@@ -141,7 +141,7 @@ export function AboutStory({content}: {content: AboutStoryContent}) {
             ref={sectionRef}
             id="engineering-story"
             aria-labelledby="about-heading"
-            className={clsx('overflow-x-clip', useInteractiveStack ? 'relative' : 'page-section')}>
+            className="relative overflow-x-clip">
             <div className={clsx('grid-page py-section-inset', useInteractiveStack && 'sticky top-0')}>
                 <div className="content-frame flex flex-col gap-content">
                     <header className="flex max-w-5xl flex-col items-start gap-2 md:gap-4">

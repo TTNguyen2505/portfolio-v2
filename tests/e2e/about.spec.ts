@@ -118,13 +118,23 @@ test('scrolling briefly pins the whole header section to swap story paragraphs',
 
 test('short and very tall viewports keep both story paragraphs in reading order', async ({page}) => {
     await page.goto('/vi/about')
-    const paragraphs = page.locator('#engineering-story .story-copy > p')
-    for (const height of [639, 1201]) {
-        await page.setViewportSize({width: 768, height})
+    const section = page.locator('#engineering-story')
+    const header = section.locator('header')
+    const paragraphs = section.locator('.story-copy > p')
+    for (const [width, height] of [
+        [768, 639],
+        [768, 1201],
+        [1024, 1366]
+    ]) {
+        await page.setViewportSize({width, height})
+        const headerBox = await header.boundingBox()
+        expect(headerBox).not.toBeNull()
+        expect(headerBox!.width).toBeGreaterThan(width * 0.5)
         await expect(paragraphs.first()).toHaveCSS('opacity', '1')
         await expect(paragraphs.last()).toHaveCSS('opacity', '1')
         const [first, second] = await paragraphs.evaluateAll((nodes) => nodes.map((p) => p.getBoundingClientRect()))
         expect(first.bottom).toBeLessThan(second.top)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     }
 })
 
