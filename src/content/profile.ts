@@ -3,6 +3,6 @@ export const profile = {
     social: {
         github: 'https://github.com/TTNguyen2505',
         telegram: 'https://t.me/TTNguyen2505',
-        resume: null
+        resume: '/Doc/TranTrongNguyen_SWE_Internship.pdf'
     }
 }

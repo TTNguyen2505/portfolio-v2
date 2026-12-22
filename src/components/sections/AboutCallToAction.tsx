@@ -35,14 +35,13 @@ export function AboutCallToAction({
                         <RollText as="h2" id="connect-heading" className="text-right about-heading md:text-display-lg">
                             {heading}
                         </RollText>
-                        <div className="size-12 shrink-0 overflow-hidden rounded-control bg-panel md:size-16 lg:size-20">
+                        <div className="relative size-12 shrink-0 overflow-hidden rounded-control bg-panel md:size-16 lg:size-20">
                             <Image
-                                src="/Image/hero-portrait.png"
+                                src="/Image/avatar-vector.svg"
                                 alt=""
-                                width={80}
-                                height={80}
+                                fill
                                 sizes="(min-width: 64rem) 5rem, (min-width: 48rem) 4rem, 3rem"
-                                className="size-full object-cover"
+                                className="object-cover object-[51%_55%]"
                             />
                         </div>
                     </div>

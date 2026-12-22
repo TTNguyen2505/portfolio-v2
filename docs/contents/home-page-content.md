@@ -17,8 +17,8 @@ All visible copy, button labels, and accessibility texts for the **Home** page, 
     - **VI:** `Trần Trọng Nguyên`
 - **Navigation Links**
     - **EN:** `Home` | **VI:** `Trang chủ`
-    - **EN:** `Projects` | **VI:** `Dự án`
     - **EN:** `About` | **VI:** `Giới thiệu`
+    - **EN:** `Projects` | **VI:** `Dự án`
     - **EN:** `Contact` | **VI:** `Liên hệ`
 - **Language Switcher**
     - **Options:** `EN` / `VI`

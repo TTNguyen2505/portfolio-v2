@@ -46,21 +46,21 @@ for (const [locale, greeting] of Object.entries({
     })
 }
 
-test('opens in Vietnamese and switches languages in both directions', async ({page}) => {
+test('opens in English and switches languages in both directions', async ({page}) => {
     await page.goto('/')
-    await expect(page).toHaveURL('/vi')
-
-    const openMenu = page.getByRole('button', {name: 'Mở menu'})
-    if (await openMenu.isVisible()) await openMenu.click()
-    await page.locator('button:visible').filter({hasText: /^EN$/}).click()
     await expect(page).toHaveURL('/en')
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 
     const openEnglishMenu = page.getByRole('button', {name: 'Open menu'})
     if (await openEnglishMenu.isVisible()) await openEnglishMenu.click()
     await page.locator('button:visible').filter({hasText: /^VI$/}).click()
     await expect(page).toHaveURL('/vi')
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi')
+
+    const openMenu = page.getByRole('button', {name: 'Mở menu'})
+    if (await openMenu.isVisible()) await openMenu.click()
+    await page.locator('button:visible').filter({hasText: /^EN$/}).click()
+    await expect(page).toHaveURL('/en')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
 test('renders the Foundations section in both languages and at mobile size', async ({page}) => {

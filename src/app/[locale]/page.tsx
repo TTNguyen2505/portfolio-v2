@@ -49,7 +49,7 @@ export default async function Home() {
                         {t('description')}
                     </RollText>
 
-                    <div className="hero-action-group flex flex-wrap items-center justify-center gap-2 pt-4 md:gap-4 md:pt-8 lg:gap-2 lg:pt-12">
+                    <div className="hero-action-group flex flex-wrap items-center justify-center gap-4 pt-4 md:gap-6 md:pt-8 lg:gap-8 lg:pt-12">
                         <Button scrollTarget="foundations" icon={ArrowDown} className="hero-primary-cta">
                             {t('ctaPrimary')}
                         </Button>
