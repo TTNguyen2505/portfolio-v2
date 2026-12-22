@@ -3,12 +3,12 @@ import type {ReactNode} from 'react'
 import './globals.css'
 
 const inter = Inter({variable: '--font-inter', subsets: ['latin', 'vietnamese']})
-const jetBrains = JetBrains_Mono({variable: '--font-jetbrains', subsets: ['latin', 'vietnamese'], preload: false})
+const jetBrains = JetBrains_Mono({variable: '--font-jetbrains', subsets: ['latin', 'vietnamese'], preload: true})
 const patrick = Patrick_Hand({
     variable: '--font-patrick',
     weight: '400',
     subsets: ['latin', 'vietnamese'],
-    preload: false
+    preload: true
 })
 
 export function SiteDocument({lang, children}: {lang: string; children: ReactNode}) {

@@ -1,13 +1,14 @@
 'use client'
 
 import {CodeXml, Mail, Send, type LucideIcon} from 'lucide-react'
-import {AnimatePresence, motion, useReducedMotion, type Transition} from 'motion/react'
+import {AnimatePresence, motion, type Transition} from 'motion/react'
 import Image from 'next/image'
 import {
     useCallback,
     useEffect,
     useRef,
     useState,
+    useSyncExternalStore,
     type CSSProperties,
     type KeyboardEvent as ReactKeyboardEvent,
     type PointerEvent as ReactPointerEvent
@@ -16,6 +17,7 @@ import {PointerCursor, usePointerCursor} from '@/components/ui/PointerCursor'
 import {RollText} from '@/components/ui/RollText'
 import {SiteLink} from '@/components/ui/SiteLink'
 import {useMagnetic} from '@/components/ui/useMagnetic'
+import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
 
 const MotionSiteLink = motion.create(SiteLink)
 
@@ -148,7 +150,11 @@ export function HeroShowcaseGallery({
     telegramLabel,
     telegramHref
 }: HeroShowcaseGalleryProps) {
-    const prefersReducedMotion = Boolean(useReducedMotion())
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeReducedMotion,
+        getReducedMotionSnapshot,
+        getReducedMotionServerSnapshot
+    )
     const slideCount = slides.length
     const [activeIndex, setActiveIndex] = useState(0)
     const [transitionMeta, setTransitionMeta] = useState<SlideTransitionMeta>({
@@ -357,7 +363,8 @@ export function HeroShowcaseGallery({
                                     src={activeSlide.src}
                                     alt={activeSlide.alt}
                                     fill
-                                    priority={activeIndex === 0}
+                                    preload={activeIndex === 0}
+                                    fetchPriority={activeIndex === 0 ? 'high' : undefined}
                                     loading="eager"
                                     draggable={false}
                                     sizes="(min-width: 1536px) 1440px, (min-width: 1200px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 48px), (min-width: 448px) 448px, calc(100vw - 32px)"

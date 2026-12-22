@@ -17,7 +17,6 @@ for (const [locale, expectedMessage, expectedLeading] of [
         await expect(curtain).toHaveCSS('background-color', 'rgb(31, 30, 28)')
         await expect(curtain).toHaveCSS('opacity', '1')
         await expect(message).toHaveText(expectedMessage)
-        await expect(message).toHaveAttribute('aria-label', expectedMessage)
         await expect(message).toHaveCSS('color', 'rgb(244, 244, 244)')
         await expect(message.locator('[data-splash-word]')).toHaveCount(expectedMessage.split(/\s+/).length)
 

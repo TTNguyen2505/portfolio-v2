@@ -1,7 +1,8 @@
 'use client'
 
-import {useMotionValue, useReducedMotion, useSpring} from 'motion/react'
-import type {PointerEvent as ReactPointerEvent} from 'react'
+import {useMotionValue, useSpring} from 'motion/react'
+import {useSyncExternalStore, type PointerEvent as ReactPointerEvent} from 'react'
+import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
 
 const DEFAULT_MAGNETIC_SPRING = {stiffness: 260, damping: 20, mass: 0.4}
 
@@ -23,7 +24,11 @@ export type MagneticOptions = {
  * Disabled on touch pointers and when `prefers-reduced-motion: reduce` is active.
  */
 export function useMagnetic({enabled = true, outerX = 8, outerY = 5, innerX = 4, innerY = 3}: MagneticOptions = {}) {
-    const prefersReducedMotion = Boolean(useReducedMotion())
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeReducedMotion,
+        getReducedMotionSnapshot,
+        getReducedMotionServerSnapshot
+    )
     const active = enabled && !prefersReducedMotion
 
     const rawOuterX = useMotionValue(0)
