@@ -9,10 +9,17 @@ import {Eyebrow} from '@/components/ui/Eyebrow'
 import {RollText} from '@/components/ui/RollText'
 import {profile} from '@/content/profile'
 import {getFeaturedProjects, type Locale} from '@/content/projects'
+import {createPageMetadata} from '@/lib/metadata'
 
 export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations('Home')
-    return {title: `${t('greeting')} | Portfolio`, description: t('description')}
+    const [locale, t] = await Promise.all([getLocale(), getTranslations()])
+    return createPageMetadata({
+        locale,
+        pathname: '',
+        title: `${t('Home.greeting')} | Portfolio`,
+        description: t('Home.description'),
+        siteName: t('Navigation.brand')
+    })
 }
 
 export default async function Home() {

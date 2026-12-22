@@ -4,13 +4,17 @@ import {ProjectsHeader} from '@/components/sections/ProjectsHeader'
 import {ProjectsGallery} from '@/components/sections/ProjectsGallery'
 import {projects, type Locale} from '@/content/projects'
 import {getProjectDetailLabels} from '@/i18n/projects'
+import {createPageMetadata} from '@/lib/metadata'
 
 export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations('Projects')
-    return {
-        title: `${t('heading')} | Portfolio`,
-        description: t('intro')
-    }
+    const [locale, t] = await Promise.all([getLocale(), getTranslations()])
+    return createPageMetadata({
+        locale,
+        pathname: '/projects',
+        title: `${t('Projects.heading')} | Portfolio`,
+        description: t('Projects.intro'),
+        siteName: t('Navigation.brand')
+    })
 }
 
 export default async function ProjectsPage() {

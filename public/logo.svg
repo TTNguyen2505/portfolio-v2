@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Logo chữ N</title>
+  <defs>
+    <radialGradient id="n-gradient" gradientUnits="userSpaceOnUse" cx="48" cy="0" r="48">
+      <stop stop-color="#1f1e1c"/>
+      <stop offset="0.504494" stop-color="#6840ff"/>
+      <stop offset="1" stop-color="#a1ff61"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#n-gradient)" d="M0 0H13L34 21V0H48V48H35L14 27V48H0Z"/>
+</svg>

@@ -6,21 +6,20 @@ import {HowIWork} from '@/components/sections/HowIWork'
 import {MyPlan} from '@/components/sections/MyPlan'
 import {profile} from '@/content/profile'
 import {roadmap} from '@/content/roadmap'
-import {locales} from '@/i18n/config'
+import {createPageMetadata} from '@/lib/metadata'
 
 const workflowPrinciples = ['conventions', 'boundaries', 'reviews'] as const
 
 export async function generateMetadata(): Promise<Metadata> {
     const [locale, t] = await Promise.all([getLocale(), getTranslations()])
 
-    return {
+    return createPageMetadata({
+        locale,
+        pathname: '/about',
         title: `${t('Navigation.about')} | ${t('Navigation.brand')}`,
         description: t('About.education'),
-        alternates: {
-            canonical: `/${locale}/about`,
-            languages: Object.fromEntries(locales.map((code) => [code, `/${code}/about`]))
-        }
-    }
+        siteName: t('Navigation.brand')
+    })
 }
 
 export default async function AboutPage() {
