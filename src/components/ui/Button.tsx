@@ -120,13 +120,13 @@ export function Button({
     const isCircle = shape === 'circle'
 
     const classes = clsx(
-        'relative inline-flex max-w-full items-center justify-center rounded-control text-label-lg no-underline',
+        'relative inline-flex max-w-full items-center justify-center rounded-control no-underline',
         !isDisabled && 'group',
         style.control,
         isCircle
-            ? 'flex-col gap-2 p-4 text-center md:gap-3 md:p-6'
+            ? 'flex-col gap-2 p-4 text-center text-label-compact md:gap-3 md:p-6 lg:text-label-md'
             : [
-                  'min-h-12 gap-2 py-2 md:min-h-nav-control md:gap-4',
+                  'min-h-12 gap-2 py-2 text-label-lg md:min-h-nav-control md:gap-4',
                   !Icon && 'px-6 md:px-8',
                   Icon && (iconPosition === 'start' ? 'flex-row-reverse pr-4 pl-2 md:pr-8' : 'pr-2 pl-4 md:pl-8')
               ],

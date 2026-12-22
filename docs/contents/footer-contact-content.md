@@ -61,8 +61,8 @@ All visible copy, direct contact channels, navigation links, and copyright texts
     - **Heading — EN:** `Navigation`
     - **Heading — VI:** `Điều hướng`
     - **Link 1 — EN:** `Home` | **VI:** `Trang chủ`
-    - **Link 2 — EN:** `Projects` | **VI:** `Dự án`
-    - **Link 3 — EN:** `About` | **VI:** `Giới thiệu`
+    - **Link 2 — EN:** `About` | **VI:** `Giới thiệu`
+    - **Link 3 — EN:** `Projects` | **VI:** `Dự án`
     - **Link 4 — EN:** `Contact` | **VI:** `Liên hệ`
 - **Profiles Column**
     - **Heading — EN:** `Profiles`

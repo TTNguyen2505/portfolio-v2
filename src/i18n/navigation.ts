@@ -7,8 +7,8 @@ export function getNavigationItems(locale: string, translate: (id: NavigationId)
     const home = `/${locale}`
     return [
         {href: home, label: translate('home')},
-        {href: `${home}/projects`, label: translate('projects')},
         {href: `${home}/about`, label: translate('about')},
+        {href: `${home}/projects`, label: translate('projects')},
         {scrollTarget: 'contact', label: translate('contact')}
     ]
 }

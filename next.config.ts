@@ -10,8 +10,9 @@ const nextConfig: NextConfig = {
     experimental: {globalNotFound: true},
     redirects() {
         return [
-            {source: '/', destination: '/vi', permanent: false},
-            {source: '/about', destination: '/en/about', permanent: false}
+            {source: '/', destination: '/en', permanent: false},
+            {source: '/about', destination: '/en/about', permanent: false},
+            {source: '/projects', destination: '/en/projects', permanent: false}
         ]
     },
     turbopack: {
