@@ -31,12 +31,9 @@ All visible copy, project entries, button labels, and image alt texts for the **
     - **EN:** `My Role`
     - **VI:** `Vai trò của tôi`
 - **Action Button Labels**
+    - **Note:** Currently, projects only support viewing source code (`View source code →` / `Xem mã nguồn →`). Live site and desktop release actions are not yet available.
     - **Source Code — EN:** `View source code →`
     - **Source Code — VI:** `Xem mã nguồn →`
-    - **Desktop Release — EN:** `Download release ↗`
-    - **Desktop Release — VI:** `Tải bản phát hành ↗`
-    - **Live Website — EN:** `Visit live site ↗`
-    - **Live Website — VI:** `Truy cập trang web ↗`
 
 ---
 
@@ -60,7 +57,7 @@ All visible copy, project entries, button labels, and image alt texts for the **
     - **Technical — VI:** Trực tiếp cài đặt từ đầu các module biến đổi hình học, tính toán ma trận và nội suy điểm ảnh.
     - **Organization — EN:** Initiated the project scope, divided tasks across a five-member team, and standardized the modular build setup.
     - **Organization — VI:** Khởi xướng ý tưởng đề tài, phân chia công việc cho nhóm năm thành viên và chuẩn hóa cấu trúc biên dịch theo module.
-- **Available Actions:** `View source code →` · `Download release ↗`
+- **Available Actions:** `View source code →`
 - **Preview Image Alt Text**
     - **EN:** `Before and after comparison of BMP24 Processor geometric transformations alongside command-line output`
     - **VI:** `So sánh kết quả biến đổi hình học của BMP24 Processor kèm giao diện dòng lệnh`
@@ -87,7 +84,7 @@ All visible copy, project entries, button labels, and image alt texts for the **
     - **Technical — VI:** Lựa chọn kiến trúc lai desktop-web, thiết kế toàn bộ giao diện người dùng và phát triển các thành phần hiển thị kết nối với lõi xử lý phía dưới.
     - **Organization — EN:** Established repository conventions, branching workflows, and integration guidelines for the development team.
     - **Organization — VI:** Thiết lập quy ước tổ chức mã nguồn, luồng làm việc nhóm và quy chuẩn tích hợp cho các thành viên.
-- **Available Actions:** `View source code →` · `Download release ↗`
+- **Available Actions:** `View source code →`
 - **Preview Image Alt Text**
     - **EN:** `WordSprint gameplay screen showing vocabulary puzzle cards and stage timer`
     - **VI:** `Màn hình chơi WordSprint hiển thị thẻ giải đố từ vựng và đồng hồ đếm ngược`
@@ -114,24 +111,7 @@ All visible copy, project entries, button labels, and image alt texts for the **
     - **Technical — VI:** Thiết kế cấu trúc định tuyến đa ngôn ngữ, tầng dữ liệu tách lớp và hệ thống biến giao diện.
     - **Organization — EN:** Authored concise content specifications so the template can be reused cleanly across personal and team profiles.
     - **Organization — VI:** Xây dựng bộ tài liệu đặc tả nội dung gọn gàng để mẫu giao diện có thể tái sử dụng thuận tiện cho cá nhân và nhóm.
-- **Available Actions:** `View source code →` · `Visit live site ↗`
+- **Available Actions:** `View source code →`
 - **Preview Image Alt Text**
     - **EN:** `Portfolio homepage showcasing technical foundations and featured projects`
     - **VI:** `Giao diện trang chủ Portfolio hiển thị nền tảng kỹ thuật và các dự án nổi bật`
-
----
-
-## 6. Call to Action
-
-- **Section Heading**
-    - **EN:** `Let's Connect`
-    - **VI:** `Cùng kết nối`
-- **Prompt Paragraph**
-    - **EN:** If you are looking for a dedicated Software Engineering intern, a fresher teammate, or a student eager to contribute to academic research, I would be glad to hear from you.
-    - **VI:** Nếu bạn đang tìm kiếm một thực tập sinh Kỹ thuật phần mềm tận tâm, một thành viên mới cho đội ngũ phát triển hoặc một sinh viên mong muốn tham gia nghiên cứu học thuật, tôi rất hân hạnh được trao đổi.
-- **Primary Action Button**
-    - **EN:** `Contact me →`
-    - **VI:** `Liên hệ với tôi →`
-- **Secondary Action Link**
-    - **EN:** `Explore my projects →`
-    - **VI:** `Xem các dự án →`
