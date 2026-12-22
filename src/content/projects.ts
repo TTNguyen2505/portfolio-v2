@@ -76,7 +76,7 @@ export const projects: Project[] = [
             vi: 'So sánh kết quả biến đổi hình học của BMP24 Processor kèm giao diện dòng lệnh'
         },
         thumbnailSrc: '/Image/bmp24-processor-thumbnail.jpg',
-        sourceUrl: null,
+        sourceUrl: 'https://github.com/TTNguyen2505/bmp24-processor',
         releaseUrl: null,
         liveUrl: null
     },
@@ -123,7 +123,7 @@ export const projects: Project[] = [
             vi: 'Màn hình chơi WordSprint hiển thị thẻ giải đố từ vựng và đồng hồ đếm ngược'
         },
         thumbnailSrc: '/Image/word-sprint-thumbnail.png',
-        sourceUrl: null,
+        sourceUrl: 'https://github.com/TTNguyen2505/WordSprint',
         releaseUrl: null,
         liveUrl: null
     },

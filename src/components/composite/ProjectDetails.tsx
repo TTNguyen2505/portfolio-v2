@@ -9,6 +9,8 @@ type ProjectDetailsProps = {
     project: Project
     locale: Locale
     labels: ProjectDetailLabels
+    /** Delay in milliseconds before modal body text starts rolling in after entrance. */
+    revealDelay?: number
 }
 
 function ProjectActions({project, labels}: Pick<ProjectDetailsProps, 'project' | 'labels'>) {
@@ -36,7 +38,7 @@ function ProjectActions({project, labels}: Pick<ProjectDetailsProps, 'project' |
     )
 }
 
-export function ProjectDetails({project, locale, labels}: ProjectDetailsProps) {
+export function ProjectDetails({project, locale, labels, revealDelay = 0}: ProjectDetailsProps) {
     const headingClass = 'font-mono text-label-compact text-muted uppercase'
 
     return (
@@ -53,24 +55,29 @@ export function ProjectDetails({project, locale, labels}: ProjectDetailsProps) {
                         as="li"
                         key={tag}
                         trigger="immediate"
+                        delay={revealDelay}
                         className="meta-badge bg-panel px-2 text-label-compact">
                         {tag}
                     </RollText>
                 ))}
             </ul>
-            <RollText as="p" trigger="immediate" delay={60} className="text-body-sm text-pretty text-muted">
+            <RollText
+                as="p"
+                trigger="immediate"
+                delay={revealDelay + 60}
+                className="text-body-sm text-pretty text-muted">
                 {project.summary[locale]}
             </RollText>
             <div className="grid gap-4 border-t border-line pt-4 lg:grid-cols-2 lg:gap-6 lg:pt-6">
                 <section className="flex flex-col gap-2">
-                    <RollText as="h3" trigger="immediate" className={headingClass}>
+                    <RollText as="h3" trigger="immediate" delay={revealDelay} className={headingClass}>
                         {labels.architecture}
                     </RollText>
                     <ul className="grid gap-2 text-body-sm">
                         {project.architecture.map((highlight) => (
                             <li key={highlight.en} className="text-pretty">
                                 <span aria-hidden="true">• </span>
-                                <RollText trigger="immediate" delay={60}>
+                                <RollText trigger="immediate" delay={revealDelay + 60}>
                                     {highlight[locale]}
                                 </RollText>
                             </li>
@@ -78,22 +85,22 @@ export function ProjectDetails({project, locale, labels}: ProjectDetailsProps) {
                     </ul>
                 </section>
                 <section className="flex flex-col gap-2 rounded-card bg-panel p-card-compact text-body-sm text-pretty">
-                    <RollText as="h3" trigger="immediate" className={headingClass}>
+                    <RollText as="h3" trigger="immediate" delay={revealDelay} className={headingClass}>
                         {labels.role}
                     </RollText>
                     <p className="text-muted">
-                        <RollText as="strong" trigger="immediate" delay={60} className="text-ink">
+                        <RollText as="strong" trigger="immediate" delay={revealDelay + 60} className="text-ink">
                             {`${labels.technical}:`}
                         </RollText>{' '}
-                        <RollText trigger="immediate" delay={80}>
+                        <RollText trigger="immediate" delay={revealDelay + 80}>
                             {project.role.technical[locale]}
                         </RollText>
                     </p>
                     <p className="text-muted">
-                        <RollText as="strong" trigger="immediate" delay={80} className="text-ink">
+                        <RollText as="strong" trigger="immediate" delay={revealDelay + 80} className="text-ink">
                             {`${labels.organization}:`}
                         </RollText>{' '}
-                        <RollText trigger="immediate" delay={100}>
+                        <RollText trigger="immediate" delay={revealDelay + 100}>
                             {project.role.organization[locale]}
                         </RollText>
                     </p>

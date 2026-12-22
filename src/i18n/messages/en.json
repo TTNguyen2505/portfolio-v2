@@ -142,6 +142,7 @@
         "thumbnailGallery": "Project thumbnails",
         "thumbnailAction": "Open project details",
         "thumbnailHint": "Select a thumbnail to view project details",
+        "cursorView": "View",
         "closeDetails": "Close project details",
         "source": "View source code",
         "release": "Download release",

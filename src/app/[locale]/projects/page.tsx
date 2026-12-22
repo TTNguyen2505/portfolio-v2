@@ -27,6 +27,7 @@ export default async function ProjectsPage() {
                         thumbnailGallery: t('thumbnailGallery'),
                         thumbnailAction: t('thumbnailAction'),
                         thumbnailHint: t('thumbnailHint'),
+                        cursorView: t('cursorView'),
                         closeDetails: t('closeDetails'),
                         ...getProjectDetailLabels(t)
                     }}

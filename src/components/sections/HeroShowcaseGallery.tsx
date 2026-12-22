@@ -1,7 +1,7 @@
 'use client'
 
 import {CodeXml, Mail, Send, type LucideIcon} from 'lucide-react'
-import {AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, type Transition} from 'motion/react'
+import {AnimatePresence, motion, useReducedMotion, type Transition} from 'motion/react'
 import Image from 'next/image'
 import {
     useCallback,
@@ -12,6 +12,7 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
     type PointerEvent as ReactPointerEvent
 } from 'react'
+import {PointerCursor, usePointerCursor} from '@/components/ui/PointerCursor'
 import {RollText} from '@/components/ui/RollText'
 import {SiteLink} from '@/components/ui/SiteLink'
 import {useMagnetic} from '@/components/ui/useMagnetic'
@@ -51,11 +52,6 @@ const SWIPE_THRESHOLD_PX = 48
 const AUTOPLAY_INTERVAL_MS = 4500
 const SLIDE_DURATION_S = 0.85
 const EASE_SLIDE = [0.22, 1, 0.36, 1] as const
-const EASE_OVERSHOOT = [0.34, 1.24, 0.64, 1] as const
-const EASE_EXIT = [0.36, 0, 0.66, -0.22] as const
-const CURSOR_ENTER_TRANSITION: Transition = {duration: 0.42, ease: EASE_OVERSHOOT}
-const CURSOR_EXIT_TRANSITION: Transition = {duration: 0.28, ease: EASE_EXIT}
-const CURSOR_SPRING = {stiffness: 180, damping: 26, mass: 0.5}
 const INSTANT_TRANSITION: Transition = {duration: 0}
 
 const DOCK_ROLL_TRANSITION_CLASS =
@@ -161,16 +157,11 @@ export function HeroShowcaseGallery({
     })
     const [dragOffsetPx, setDragOffsetPx] = useState(0)
     const [isDragging, setIsDragging] = useState(false)
-    const [isCursorVisible, setIsCursorVisible] = useState(false)
 
     const viewportRef = useRef<HTMLDivElement>(null)
     const dragStartXRef = useRef<number | null>(null)
     const pointerIdRef = useRef<number | null>(null)
-
-    const rawCursorX = useMotionValue(0)
-    const rawCursorY = useMotionValue(0)
-    const cursorX = useSpring(rawCursorX, CURSOR_SPRING)
-    const cursorY = useSpring(rawCursorY, CURSOR_SPRING)
+    const cursor = usePointerCursor(viewportRef)
 
     const stepSlide = useCallback(
         (delta: 1 | -1, releaseOffsetPercent = 0) => {
@@ -193,36 +184,14 @@ export function HeroShowcaseGallery({
         }
     }, [activeIndex, isDragging, prefersReducedMotion, slideCount, stepSlide])
 
-    function updateCursorPosition(clientX: number, clientY: number, jump = false) {
-        const rect = viewportRef.current?.getBoundingClientRect()
-        if (!rect) return
-        const nextX = clientX - rect.left
-        const nextY = clientY - rect.top
-        if (jump) {
-            rawCursorX.jump(nextX)
-            rawCursorY.jump(nextY)
-            cursorX.jump(nextX)
-            cursorY.jump(nextY)
-            return
-        }
-        rawCursorX.set(nextX)
-        rawCursorY.set(nextY)
-    }
-
     function handlePointerEnter(event: ReactPointerEvent<HTMLDivElement>) {
         if (event.pointerType === 'touch') return
-        updateCursorPosition(event.clientX, event.clientY, true)
-        setIsCursorVisible(true)
+        cursor.show(event.clientX, event.clientY, true)
     }
 
     function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
         if (event.pointerType !== 'touch') {
-            if (!isCursorVisible) {
-                updateCursorPosition(event.clientX, event.clientY, true)
-                setIsCursorVisible(true)
-            } else {
-                updateCursorPosition(event.clientX, event.clientY)
-            }
+            cursor.move(event.clientX, event.clientY)
         }
 
         if (!isDragging || dragStartXRef.current === null || pointerIdRef.current !== event.pointerId) return
@@ -232,7 +201,7 @@ export function HeroShowcaseGallery({
     function handlePointerLeave(event: ReactPointerEvent<HTMLDivElement>) {
         if (event.pointerType === 'touch') return
         if (!isDragging) {
-            setIsCursorVisible(false)
+            cursor.hide()
         }
     }
 
@@ -244,8 +213,7 @@ export function HeroShowcaseGallery({
         dragStartXRef.current = event.clientX
         setIsDragging(true)
         if (event.pointerType !== 'touch') {
-            updateCursorPosition(event.clientX, event.clientY, !isCursorVisible)
-            setIsCursorVisible(true)
+            cursor.show(event.clientX, event.clientY, !cursor.isVisible)
         }
         event.currentTarget.setPointerCapture(event.pointerId)
     }
@@ -267,13 +235,8 @@ export function HeroShowcaseGallery({
             event.currentTarget.releasePointerCapture(event.pointerId)
         }
 
-        if (event.pointerType !== 'touch' && rect) {
-            const inside =
-                event.clientX >= rect.left &&
-                event.clientX <= rect.right &&
-                event.clientY >= rect.top &&
-                event.clientY <= rect.bottom
-            setIsCursorVisible(inside)
+        if (event.pointerType !== 'touch') {
+            cursor.setIsVisible(cursor.isPointerInside(event.clientX, event.clientY))
         }
 
         pointerIdRef.current = null
@@ -332,7 +295,7 @@ export function HeroShowcaseGallery({
                     onPointerLeave={handlePointerLeave}
                     onKeyDown={handleKeyDown}
                     className={`hero-gallery-viewport relative aspect-16/9 w-full touch-pan-y overflow-hidden rounded-t-frame select-none md:h-full md:rounded-frame ${
-                        isCursorVisible ? 'cursor-none' : 'cursor-grab active:cursor-grabbing'
+                        cursor.isVisible ? 'cursor-none' : 'cursor-grab active:cursor-grabbing'
                     }`}>
                     {slides.map((slide) => (
                         <div
@@ -406,31 +369,22 @@ export function HeroShowcaseGallery({
                         </motion.div>
                     </AnimatePresence>
 
-                    <AnimatePresence>
-                        {isCursorVisible && (
-                            <motion.div
-                                key="hero-drag-cursor"
-                                aria-hidden="true"
-                                style={{x: cursorX, y: cursorY}}
-                                initial={{scale: prefersReducedMotion ? 1 : 0}}
-                                animate={{scale: isDragging && !prefersReducedMotion ? 0.88 : 1}}
-                                exit={{
-                                    scale: prefersReducedMotion ? 1 : 0,
-                                    transition: prefersReducedMotion ? INSTANT_TRANSITION : CURSOR_EXIT_TRANSITION
-                                }}
-                                transition={prefersReducedMotion ? INSTANT_TRANSITION : CURSOR_ENTER_TRANSITION}
-                                className="hero-drag-cursor pointer-events-none absolute top-0 left-0 z-30 -mt-11 -ml-11 grid size-22 place-items-center rounded-control bg-inverse font-mono text-label-compact tracking-wide text-on-inverse uppercase will-change-transform">
-                                {dragLabel}
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+                    <PointerCursor
+                        label={dragLabel}
+                        visible={cursor.isVisible}
+                        x={cursor.x}
+                        y={cursor.y}
+                        pressed={isDragging}
+                        cursorKey="hero-drag-cursor"
+                        className="hero-drag-cursor"
+                    />
                 </div>
 
                 <div
-                    onPointerEnter={() => setIsCursorVisible(false)}
+                    onPointerEnter={cursor.hide}
                     className="hero-gallery-overlays flex flex-col gap-2 px-card-compact pt-card-compact pb-card md:contents">
                     <article
-                        onPointerEnter={() => setIsCursorVisible(false)}
+                        onPointerEnter={cursor.hide}
                         className="hero-university-card rounded-card bg-inverse p-card-compact md:absolute md:top-6 md:left-6 md:max-w-55 lg:max-w-60">
                         <header className="mb-1">
                             <RollText
@@ -451,7 +405,7 @@ export function HeroShowcaseGallery({
                     </article>
 
                     <article
-                        onPointerEnter={() => setIsCursorVisible(false)}
+                        onPointerEnter={cursor.hide}
                         className="hero-quote-card rounded-card bg-selection p-card-compact md:absolute md:right-6 md:bottom-20 md:max-w-65 lg:bottom-8 lg:max-w-70">
                         <header className="mb-1">
                             <RollText
@@ -473,7 +427,7 @@ export function HeroShowcaseGallery({
                 </div>
 
                 <div
-                    onPointerEnter={() => setIsCursorVisible(false)}
+                    onPointerEnter={cursor.hide}
                     className="hero-contact-dock-wrap relative -bottom-px z-10 flex items-stretch justify-center md:absolute md:-bottom-px md:left-1/2 md:-translate-x-1/2">
                     <div className="flex h-14 items-stretch md:h-15">
                         <DockArcWing side="left" />
