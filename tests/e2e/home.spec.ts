@@ -110,10 +110,10 @@ test('keeps the Foundations diagram above its caption at each wireframe width', 
     }
 })
 
-test('renders Featured Projects in both languages and navigates to the matching detail', async ({page}) => {
-    for (const [locale, eyebrow, heading, inspectLabel] of [
-        ['en', 'Selected Work', 'Featured Projects', 'Inspect role'],
-        ['vi', 'Dự án tiêu biểu', 'Dự án nổi bật', 'Xem vai trò']
+test('renders Featured Projects in both languages without per-card inspect links', async ({page}) => {
+    for (const [locale, eyebrow, heading] of [
+        ['en', 'Selected Work', 'Featured Projects'],
+        ['vi', 'Dự án tiêu biểu', 'Dự án nổi bật']
     ] as const) {
         await page.setViewportSize({width: 390, height: 884})
         await page.goto(`/${locale}`)
@@ -134,10 +134,7 @@ test('renders Featured Projects in both languages and navigates to the matching 
         expect(rightCard?.width).toBeGreaterThan(120)
         expect(leftCard?.x).toBeLessThan(16)
         expect((rightCard?.x ?? 0) + (rightCard?.width ?? 0)).toBeGreaterThan(374)
-        await expect(page.locator('#featured-projects').getByRole('link', {name: inspectLabel})).toHaveAttribute(
-            'href',
-            `/${locale}/projects/bmp24-processor`
-        )
+        await expect(page.locator('#featured-projects article').getByRole('link')).toHaveCount(0)
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     }
 
@@ -146,11 +143,6 @@ test('renders Featured Projects in both languages and navigates to the matching 
     const narrowMainCard = await page.locator('#featured-projects article').boundingBox()
     expect(narrowMainCard?.width).toBe(264)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
-
-    await page.goto('/en')
-    await page.locator('#featured-projects').getByRole('link', {name: 'Inspect role'}).click()
-    await expect(page).toHaveURL('/en/projects/bmp24-processor')
-    await expect(page.getByRole('heading', {level: 1, name: 'BMP24 Processor'})).toBeVisible()
 })
 
 test('matches Featured Projects wireframe dimensions at mobile, tablet, and desktop widths', async ({page}) => {

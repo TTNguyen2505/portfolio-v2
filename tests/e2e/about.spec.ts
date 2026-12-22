@@ -71,23 +71,49 @@ test('the signed story stacks above the photo on mobile and sits beside it from 
     }
 })
 
-test('scrolling reveals the second paragraph and reduced motion shows both in reading order', async ({page}) => {
+test('scrolling briefly pins the whole header section to swap story paragraphs', async ({page}) => {
+    await page.setViewportSize({width: 1280, height: 1024})
     await page.goto('/en/about')
-    const motivation = page.getByText(/^What draws me/)
-    const education = page.getByText(/^Studying Information Technology/)
-    await expect(motivation).toHaveCSS('opacity', '1')
-    await expect(education).toHaveCSS('opacity', '0')
-    await motivation.evaluate((p) => window.scrollBy({top: p.getBoundingClientRect().top + 10, behavior: 'instant'}))
-    await expect(motivation).toHaveCSS('opacity', '0')
-    await expect(education).toHaveCSS('opacity', '1')
-    await expect(education).toBeInViewport()
-    await page.keyboard.press('Home')
-    await expect(motivation).toHaveCSS('opacity', '1')
-    await page.emulateMedia({reducedMotion: 'reduce'})
-    await expect(education).toHaveCSS('opacity', '1')
-    expect(await motivation.evaluate((p) => p.getBoundingClientRect().bottom)).toBeLessThan(
-        await education.evaluate((p) => p.getBoundingClientRect().top)
+    await expect(page.locator('.splash-screen')).toHaveCount(0, {timeout: 6000})
+
+    const section = page.locator('#engineering-story')
+    const stickyNodes = await section.evaluate((root) =>
+        Array.from(root.querySelectorAll('*'))
+            .filter((element) => getComputedStyle(element).position === 'sticky')
+            .map((element) => ({
+                containsHeader: Boolean(element.querySelector('header')),
+                containsStory: Boolean(element.querySelector('.story-copy')),
+                containsAvatar: Boolean(element.querySelector('img[src="/Image/avatar-vector.svg"]')),
+                containsPhoto: Boolean(element.querySelector('figure'))
+            }))
     )
+    expect(stickyNodes).toEqual([
+        {containsHeader: true, containsStory: true, containsAvatar: true, containsPhoto: true}
+    ])
+
+    const paragraphs = section.locator('.story-copy > p')
+    await expect(paragraphs).toHaveCount(1)
+    await expect(paragraphs.first()).toContainText('What draws me')
+    await expect(paragraphs.first()).toHaveAttribute('data-revealed', 'true', {timeout: 2000})
+
+    const headingTopBefore = await section.locator('h1').evaluate((el) => el.getBoundingClientRect().top)
+    await page.evaluate(() => window.scrollTo({top: 320, behavior: 'instant'}))
+    const headingTopPinned = await section.locator('h1').evaluate((el) => el.getBoundingClientRect().top)
+    expect(headingTopPinned).toBeLessThan(headingTopBefore)
+    await expect(page.locator('.story-copy > p')).toHaveCount(1, {timeout: 3000})
+    await expect(page.locator('.story-copy > p').first()).toContainText('Studying Information Technology')
+    await expect(page.locator('.story-copy > p').first()).toBeInViewport()
+
+    await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}))
+    await expect(page.locator('.story-copy > p')).toHaveCount(1, {timeout: 3000})
+    await expect(page.locator('.story-copy > p').first()).toContainText('What draws me')
+
+    await page.emulateMedia({reducedMotion: 'reduce'})
+    await expect(page.locator('.story-copy > p')).toHaveCount(2)
+    const [first, second] = await page
+        .locator('.story-copy > p')
+        .evaluateAll((nodes) => nodes.map((p) => p.getBoundingClientRect()))
+    expect(first.bottom).toBeLessThan(second.top)
 })
 
 test('short and very tall viewports keep both story paragraphs in reading order', async ({page}) => {
@@ -210,10 +236,20 @@ test('the roadmap stacks on mobile and keeps the contact link visible beside the
                 await expect(plan.getByRole('link')).toBeInViewport({ratio: 1})
                 await expect(plan.getByRole('heading', {level: 2})).toBeInViewport({ratio: 1})
             }
-            const diagramHeights = await plan
-                .locator('article svg')
-                .evaluateAll((diagrams) => diagrams.map((diagram) => diagram.getBoundingClientRect().height))
-            expect(diagramHeights).toEqual(width < 1024 ? [56, 56, 56] : [64, 64, 64])
+            const items = await plan.locator('ol > li').evaluateAll((nodes) =>
+                nodes.map((node) => {
+                    const indicator = node.querySelector('span')!.getBoundingClientRect()
+                    const article = node.querySelector('article')!.getBoundingClientRect()
+                    const image = node.querySelector('img')!.getBoundingClientRect()
+                    return {indicator, article, image}
+                })
+            )
+            expect(items).toHaveLength(3)
+            for (const {indicator, article, image} of items) {
+                expect(Math.abs(indicator.top - article.top)).toBeLessThanOrEqual(1)
+                expect(article.left - indicator.right).toBeGreaterThanOrEqual(width < 768 ? 24 : width < 1024 ? 32 : 48)
+                expect(image.width / image.height).toBeCloseTo(16 / 9, 1)
+            }
             expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
         }
     }
@@ -224,24 +260,20 @@ test('Call to Action keeps both translations in place and routes to Contact and 
     await page.goto('/en/about#connect')
     const cta = page.locator('#connect')
     await expect(cta.getByRole('heading', {level: 2, name: "Let's Connect"})).toBeInViewport()
-    const contactLink = cta.getByRole('link', {name: 'Contact me'})
-    await expect(contactLink).toHaveAttribute('href', '#contact')
-    await expect(contactLink).toHaveCSS('background-color', 'rgb(104, 64, 255)')
-    await expect(contactLink).toHaveCSS('color', 'rgb(255, 255, 255)')
+    const messageLink = cta.getByRole('link', {name: 'Message now'})
+    await expect(messageLink).toHaveAttribute('href', 'https://t.me/TTNguyen2505')
+    await expect(messageLink).toHaveCSS('background-color', 'rgb(31, 30, 28)')
+    await expect(messageLink).toHaveCSS('color', 'rgb(244, 244, 244)')
     await expect(cta.getByRole('link', {name: 'Explore my projects'})).toHaveAttribute('href', '/en/projects')
-    await expect(cta.getByRole('link', {name: 'trtrnguyen2505@gmail.com'})).toHaveCount(0)
 
     await page.getByRole('tab', {name: 'VI'}).press('Enter')
     await expect(page).toHaveURL('/vi/about#connect')
     await expect(cta.getByRole('heading', {level: 2, name: 'Cùng kết nối'})).toBeInViewport()
     await expect(cta.getByRole('link', {name: 'Xem các dự án'})).toHaveAttribute('href', '/vi/projects')
-    const viContact = cta.getByRole('link', {name: 'Liên hệ với tôi'})
-    await viContact.focus()
-    await expect(viContact).toBeFocused()
-    await expect(viContact).toHaveCSS('outline-color', 'rgb(94, 50, 245)')
-    await page.keyboard.press('Enter')
-    await expect(page).toHaveURL('/vi/about#contact')
-    await expect(page.getByRole('contentinfo')).toBeInViewport()
+    const viMessage = cta.getByRole('link', {name: 'Nhắn tin ngay'})
+    await viMessage.focus()
+    await expect(viMessage).toBeFocused()
+    await expect(viMessage).toHaveCSS('outline-color', 'rgb(94, 50, 245)')
 })
 
 test('Call to Action matches the responsive wireframe layout without overflow', async ({page}) => {
@@ -250,12 +282,12 @@ test('Call to Action matches the responsive wireframe layout without overflow', 
         await page.evaluate(() => document.fonts.ready)
         const cta = page.locator('#connect')
         for (const [width, circleSize] of [
-            [320, 112],
-            [390, 112],
-            [768, 144],
-            [1024, 160],
-            [1280, 160],
-            [1920, 160]
+            [320, 144],
+            [390, 144],
+            [768, 192],
+            [1024, 224],
+            [1280, 224],
+            [1920, 224]
         ]) {
             await page.setViewportSize({width, height: 1024})
             const heading = cta.getByRole('heading', {level: 2})

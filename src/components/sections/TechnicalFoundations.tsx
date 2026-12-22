@@ -1,10 +1,10 @@
 'use client'
 
-import {clsx} from 'clsx'
 import {AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue} from 'motion/react'
 import Image from 'next/image'
-import {Fragment, useEffect, useRef, useState, useSyncExternalStore} from 'react'
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import {Eyebrow} from '@/components/ui/Eyebrow'
+import {ROLLING_BLOCK_VARIANTS, RollingWords} from '@/components/ui/RollingWords'
 import {RollText} from '@/components/ui/RollText'
 import {scrollWithLenis} from '@/lib/lenis'
 import {getReducedMotionServerSnapshot, getReducedMotionSnapshot, subscribeReducedMotion} from '@/lib/transitionState'
@@ -24,61 +24,10 @@ export type TechnicalFoundationsContent = {
     pillars: FoundationPillar[]
 }
 
-const EASE_ENTER = [0.16, 1, 0.3, 1] as const
-const EASE_EXIT = [0.65, 0, 0.35, 1] as const
 const SNAP_STOPS = [0.04, 0.49, 0.96] as const
 const SNAP_DEBOUNCE_MS = 140
 const SNAP_EPSILON_PX = 8
 const SNAP_LOCK_MS = 700
-
-function RollingWords({
-    text,
-    direction,
-    baseDelay,
-    maxSpread,
-    stepMs,
-    className
-}: {
-    text: string
-    direction: 1 | -1
-    baseDelay: number
-    maxSpread: number
-    stepMs: number
-    className?: string
-}) {
-    const words = text.trim().split(/\s+/).filter(Boolean)
-    const step = words.length > 1 ? Math.min(stepMs, maxSpread / (words.length - 1)) : 0
-
-    return (
-        <span className={clsx('inline-block', className)}>
-            {words.map((word, index) => {
-                const orderedIndex = direction === 1 ? index : words.length - 1 - index
-                const delayS = baseDelay + orderedIndex * step
-
-                return (
-                    <Fragment key={`${word}-${index}`}>
-                        <span className="-my-[0.2em] inline-block overflow-hidden py-[0.2em] align-top">
-                            <motion.span
-                                className="inline-block will-change-transform"
-                                initial={{y: direction === 1 ? '125%' : '-125%'}}
-                                animate={{
-                                    y: '0%',
-                                    transition: {duration: 0.56, delay: delayS, ease: EASE_ENTER}
-                                }}
-                                exit={{
-                                    y: direction === 1 ? '-125%' : '125%',
-                                    transition: {duration: 0.36, delay: orderedIndex * (step * 0.45), ease: EASE_EXIT}
-                                }}>
-                                {word}
-                            </motion.span>
-                        </span>
-                        {index < words.length - 1 ? ' ' : null}
-                    </Fragment>
-                )
-            })}
-        </span>
-    )
-}
 
 function StackedDiagramCard({
     pillar,
@@ -271,6 +220,10 @@ function InteractiveFoundationsStack({pillars}: {pillars: FoundationPillar[]}) {
                             <AnimatePresence mode="sync" initial={false} custom={direction}>
                                 <motion.div
                                     key={activePillar.id}
+                                    variants={ROLLING_BLOCK_VARIANTS}
+                                    initial="enter"
+                                    animate="visible"
+                                    exit="exit"
                                     className="col-start-1 row-start-1 flex flex-col gap-1 md:gap-2">
                                     <p className="text-body-sm text-pretty text-on-accent lg:text-body-md">
                                         <RollingWords

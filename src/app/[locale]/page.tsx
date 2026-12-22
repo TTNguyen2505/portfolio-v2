@@ -97,6 +97,8 @@ export default async function Home() {
                     emailHref={`mailto:${profile.email}`}
                     githubLabel={t('quickContactGithub')}
                     githubHref={profile.social.github}
+                    telegramLabel={t('quickContactTelegram')}
+                    telegramHref={profile.social.telegram}
                 />
             </main>
 
@@ -135,7 +137,6 @@ export default async function Home() {
                 eyebrow={t('featuredEyebrow')}
                 heading={t('featuredHeading')}
                 subtitle={t('featuredSubtitle')}
-                inspectLabel={t('featuredInspect')}
                 viewAllLabel={t('featuredViewAll')}
                 dragLabel={t('galleryDrag')}
                 projects={getFeaturedProjects(projectLocale)}

@@ -6,8 +6,7 @@ export function getProjectDetailLabels(t: (key: string) => string) {
         organization: t('organization'),
         source: t('source'),
         release: t('release'),
-        live: t('live'),
-        fullDetails: t('fullDetails')
+        live: t('live')
     }
 }
 

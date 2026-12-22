@@ -1,7 +1,7 @@
 import {ArrowRight} from 'lucide-react'
+import Image from 'next/image'
 import {Button} from '@/components/ui/Button'
 import {Eyebrow} from '@/components/ui/Eyebrow'
-import {MilestoneIllustration} from '@/components/ui/MilestoneIllustration'
 import {RollText} from '@/components/ui/RollText'
 import type {Locale} from '@/content/projects'
 import type {Milestone} from '@/content/roadmap'
@@ -45,21 +45,27 @@ export function MyPlan({locale, eyebrow, heading, subtitle, context, contactLabe
                     </Button>
                 </header>
 
-                <ol
-                    role="list"
-                    className="relative grid gap-4 before:absolute before:inset-y-4 before:left-3 before:w-0.5 before:-translate-x-1/2 before:bg-line md:col-span-7 md:before:inset-y-6 md:before:left-3.5 lg:col-span-8 lg:gap-6">
-                    {milestones.map(({id, period, title, description}, index) => (
-                        <li key={id} className="relative pl-8">
+                <ol role="list" className="grid gap-6 md:col-span-7 md:gap-8 lg:col-span-8 lg:gap-12">
+                    {milestones.map(({id, period, imageSrc, imageAlt, title, description}, index) => (
+                        <li
+                            key={id}
+                            className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-x-6 not-last:before:absolute not-last:before:top-3 not-last:before:-bottom-9 not-last:before:left-3 not-last:before:w-0.5 not-last:before:-translate-x-1/2 not-last:before:bg-line md:grid-cols-[2rem_minmax(0,1fr)] md:gap-x-8 md:not-last:before:top-4 md:not-last:before:-bottom-12 md:not-last:before:left-4 lg:gap-x-12 lg:not-last:before:-bottom-16">
                             <span
                                 aria-hidden="true"
-                                className="absolute top-4 left-0 grid size-6 place-items-center rounded-control bg-ink font-mono text-label-compact text-raised tabular-nums md:top-6 md:size-7 lg:top-8">
+                                className="relative z-10 grid size-6 place-items-center rounded-control bg-ink font-mono text-label-compact text-raised tabular-nums md:size-8">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
-                            <article className="grid gap-2 inset-frame bg-raised [--frame-inset:var(--card-padding-compact)] md:gap-4 lg:[--frame-inset:var(--card-padding)]">
-                                <div className="grid h-24 place-items-center rounded-frame-inner bg-panel wireframe-hatch lg:h-28">
-                                    <MilestoneIllustration id={id} />
+                            <article className="grid gap-4 rounded-frame bg-raised p-2 md:gap-6">
+                                <div className="relative aspect-16/9 w-full overflow-hidden rounded-card bg-panel">
+                                    <Image
+                                        src={imageSrc}
+                                        alt={imageAlt[locale]}
+                                        fill
+                                        sizes="(min-width: 90rem) 48rem, (min-width: 64rem) 42rem, (min-width: 48rem) 26rem, calc(100vw - 6rem)"
+                                        className="object-cover"
+                                    />
                                 </div>
-                                <div className="grid gap-1">
+                                <div className="grid gap-1 px-2 pb-2 md:px-4 md:pb-4 lg:px-5 lg:pb-5">
                                     <RollText as="p" className="font-mono text-label-compact text-muted tabular-nums">
                                         {period}
                                     </RollText>

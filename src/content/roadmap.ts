@@ -3,6 +3,8 @@ import type {LocalizedText} from './projects'
 export type Milestone = {
     id: 'fundamentals' | 'production' | 'architecture'
     period: string
+    imageSrc: string
+    imageAlt: LocalizedText
     title: LocalizedText
     description: LocalizedText
 }
@@ -11,6 +13,11 @@ export const roadmap: Milestone[] = [
     {
         id: 'fundamentals',
         period: '2026 – 2027',
+        imageSrc: '/Image/milestone-fundamentals.jpg',
+        imageAlt: {
+            en: 'Technical blueprint diagram showing data structures, memory blocks, and core computing layers',
+            vi: 'Sơ đồ kỹ thuật minh họa cấu trúc dữ liệu, khối bộ nhớ và các tầng tính toán cốt lõi'
+        },
         title: {
             en: 'CS Fundamentals & Engineering Internship',
             vi: 'Nền tảng Khoa học Máy tính & Thực tập Kỹ thuật'
@@ -23,6 +30,11 @@ export const roadmap: Milestone[] = [
     {
         id: 'production',
         period: '2027 – 2028',
+        imageSrc: '/Image/milestone-production.jpg',
+        imageAlt: {
+            en: 'Technical blueprint diagram showing API pipelines, relational databases, and layered web and mobile interfaces',
+            vi: 'Sơ đồ kỹ thuật minh họa luồng API, cơ sở dữ liệu quan hệ và các tầng giao diện web và di động'
+        },
         title: {
             en: 'Production Ownership & Full-Stack Execution',
             vi: 'Làm chủ Quy trình Sản xuất Phần mềm'
@@ -35,6 +47,11 @@ export const roadmap: Milestone[] = [
     {
         id: 'architecture',
         period: '2028 – 2029',
+        imageSrc: '/Image/milestone-architecture.jpg',
+        imageAlt: {
+            en: 'Technical blueprint diagram showing distributed microservices, vector embedding clusters, and an application interface layer',
+            vi: 'Sơ đồ kỹ thuật minh họa kiến trúc microservice phân tán, cụm vector embedding và tầng giao diện ứng dụng'
+        },
         title: {
             en: 'System Architecture & AI-Integrated Workflows',
             vi: 'Kiến trúc Hệ thống & Tích hợp Quy trình AI'

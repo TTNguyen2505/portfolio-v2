@@ -34,18 +34,20 @@ export function HowIWork({eyebrow, heading, intro, principles}: HowIWorkProps) {
                             {intro}
                         </RollText>
                     </header>
-                    <ul role="list" className="grid gap-4">
+                    <ul role="list" className="divide-y divide-line">
                         {principles.map((principle) => (
                             <li
                                 key={principle.id}
-                                className="grid items-start gap-1 rounded-frame bg-raised p-card-compact md:grid-cols-12 md:gap-4 md:p-card lg:gap-6">
-                                <RollText as="h3" className="text-title-compact text-balance md:col-span-5">
+                                className="grid items-start gap-2 py-6 first:pt-0 last:pb-0 md:grid-cols-12 md:gap-4 md:py-8 lg:gap-6">
+                                <RollText
+                                    as="h3"
+                                    className="text-title-lg text-balance text-ink md:col-span-5 md:text-body-lg md:leading-(--leading-title) md:font-heading lg:text-title-lg">
                                     {principle.heading}
                                 </RollText>
                                 <RollText
                                     as="p"
                                     delay={80}
-                                    className="text-body-sm text-pretty text-muted md:col-span-7">
+                                    className="text-body-md text-pretty text-ink md:col-span-7 lg:text-body-lg">
                                     {principle.description}
                                 </RollText>
                             </li>

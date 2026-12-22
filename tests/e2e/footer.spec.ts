@@ -3,7 +3,7 @@ import {expect, test} from '@playwright/test'
 test('the menu and footer share localized destinations and keep Contact on the current URL', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
     for (const locale of ['en', 'vi']) {
-        const path = `/${locale}/projects/wordsprint?ref=work`
+        const path = `/${locale}/projects?ref=work`
         await page.goto(path)
         const toggle = page.getByRole('banner').getByRole('button')
         const menu = page.getByRole('banner').getByRole('link')
@@ -65,15 +65,15 @@ test('the footer fits both languages and rearranges the directory at tablet widt
 
 test('keyboard navigation keeps Contact and Back to top on the current project', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
-    await page.goto('/en/projects/wordsprint')
+    await page.goto('/en/projects')
     await page.getByRole('button', {name: 'Open menu'}).press('Enter')
     await page.locator('header').getByRole('link', {name: 'Contact'}).press('Enter')
-    await expect(page).toHaveURL('/en/projects/wordsprint#contact')
+    await expect(page).toHaveURL('/en/projects#contact')
     const footer = page.getByRole('contentinfo')
     await expect(footer).toBeInViewport()
 
     await page.getByRole('tab', {name: 'VI'}).press('Enter')
-    await expect(page).toHaveURL('/vi/projects/wordsprint#contact')
+    await expect(page).toHaveURL('/vi/projects#contact')
     await expect(footer).toBeInViewport()
     await expect(footer.getByRole('link', {name: 'Dự án'})).toHaveAttribute('href', '/vi/projects')
     await expect(footer.getByRole('link', {name: 'Giới thiệu'})).toHaveAttribute('href', '/vi/about')
@@ -86,6 +86,6 @@ test('keyboard navigation keeps Contact and Back to top on the current project',
     await page.keyboard.press('Shift+Tab')
     await expect(backToTop).toBeFocused()
     await page.keyboard.press('Enter')
-    await expect(page).toHaveURL('/vi/projects/wordsprint#top')
+    await expect(page).toHaveURL('/vi/projects#top')
     await expect(page.getByRole('heading', {level: 1})).toBeInViewport()
 })

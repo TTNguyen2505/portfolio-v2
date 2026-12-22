@@ -3,14 +3,12 @@ import Image from 'next/image'
 
 const frames = {
     featured: 'h-40 w-full rounded-frame-inner bg-canvas md:h-65 lg:h-75',
-    dialog: 'h-44 w-full shrink-0 rounded-card bg-canvas md:h-56 lg:h-64',
-    page: 'aspect-video w-full rounded-frame bg-canvas'
+    dialog: 'h-44 w-full shrink-0 rounded-card bg-canvas md:h-56 lg:h-64'
 }
 
 const imageSizes = {
     featured: '(min-width: 64rem) 48rem, (min-width: 48rem) 36rem, 16rem',
-    dialog: '(min-width: 64rem) 44rem, (min-width: 48rem) 38rem, 100vw',
-    page: '(min-width: 90rem) 84rem, (min-width: 64rem) 74rem, 100vw'
+    dialog: '(min-width: 64rem) 44rem, (min-width: 48rem) 38rem, 100vw'
 }
 
 type ProjectPreviewProps = {

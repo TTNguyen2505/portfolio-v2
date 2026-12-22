@@ -1,5 +1,4 @@
-import {clsx} from 'clsx'
-import {ArrowRight, ArrowUpRight} from 'lucide-react'
+import {ArrowUpRight} from 'lucide-react'
 import {Button} from '@/components/ui/Button'
 import {RollText} from '@/components/ui/RollText'
 import type {Locale, Project} from '@/content/projects'
@@ -10,26 +9,19 @@ type ProjectDetailsProps = {
     project: Project
     locale: Locale
     labels: ProjectDetailLabels
-    variant: 'page' | 'dialog'
 }
 
-function ProjectActions({project, locale, labels, variant}: ProjectDetailsProps) {
-    const dialog = variant === 'dialog'
+function ProjectActions({project, labels}: Pick<ProjectDetailsProps, 'project' | 'labels'>) {
     const actions = [
         {href: project.liveUrl, label: labels.live, icon: ArrowUpRight},
         {href: project.sourceUrl, label: labels.source, icon: ArrowUpRight},
-        {href: project.releaseUrl, label: labels.release, icon: ArrowUpRight},
-        {href: dialog ? `/${locale}/projects/${project.slug}` : null, label: labels.fullDetails, icon: ArrowRight}
+        {href: project.releaseUrl, label: labels.release, icon: ArrowUpRight}
     ].filter(({href}) => href)
 
     if (!actions.length) return null
 
     return (
-        <footer
-            className={clsx(
-                'flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:justify-end',
-                dialog ? 'pt-1' : 'md:gap-4'
-            )}>
+        <footer className="flex flex-col gap-2 pt-1 md:flex-row md:flex-wrap md:items-center md:justify-end">
             {actions.map(({href, label, icon}, index) => (
                 <Button
                     key={label}
@@ -44,87 +36,70 @@ function ProjectActions({project, locale, labels, variant}: ProjectDetailsProps)
     )
 }
 
-export function ProjectDetails(props: ProjectDetailsProps) {
-    const {project, locale, labels, variant} = props
-    const dialog = variant === 'dialog'
-    const textTrigger = dialog ? 'immediate' : 'inView'
-    const Heading = dialog ? 'h3' : 'h2'
-    const headingClass = clsx('font-mono text-muted uppercase', dialog ? 'text-label-compact' : 'text-mono-sm')
+export function ProjectDetails({project, locale, labels}: ProjectDetailsProps) {
+    const headingClass = 'font-mono text-label-compact text-muted uppercase'
 
     return (
         <>
             <ProjectPreview
                 src={project.thumbnailSrc}
                 alt={project.previewAlt[locale]}
-                variant={variant}
+                variant="dialog"
                 objectPosition={project.thumbnailPosition}
-                priority={!dialog}
             />
             <ul className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                     <RollText
                         as="li"
                         key={tag}
-                        trigger={textTrigger}
-                        className={clsx('meta-badge', dialog ? 'bg-panel px-2 text-label-compact' : 'bg-raised')}>
+                        trigger="immediate"
+                        className="meta-badge bg-panel px-2 text-label-compact">
                         {tag}
                     </RollText>
                 ))}
             </ul>
-            <RollText
-                as="p"
-                trigger={textTrigger}
-                delay={60}
-                className={clsx('text-pretty text-muted', dialog ? 'text-body-sm' : 'max-w-prose text-body-lg')}>
+            <RollText as="p" trigger="immediate" delay={60} className="text-body-sm text-pretty text-muted">
                 {project.summary[locale]}
             </RollText>
-            <div
-                className={clsx(
-                    'grid gap-4 border-t border-line',
-                    dialog ? 'pt-4 lg:grid-cols-2 lg:gap-6 lg:pt-6' : 'pt-6 md:grid-cols-2'
-                )}>
-                <section className={clsx('flex flex-col', dialog ? 'gap-2' : 'gap-4')}>
-                    <RollText as={Heading} trigger={textTrigger} className={headingClass}>
+            <div className="grid gap-4 border-t border-line pt-4 lg:grid-cols-2 lg:gap-6 lg:pt-6">
+                <section className="flex flex-col gap-2">
+                    <RollText as="h3" trigger="immediate" className={headingClass}>
                         {labels.architecture}
                     </RollText>
-                    <ul className={clsx('grid', dialog ? 'gap-2 text-body-sm' : 'gap-4 text-body-md')}>
+                    <ul className="grid gap-2 text-body-sm">
                         {project.architecture.map((highlight) => (
                             <li key={highlight.en} className="text-pretty">
                                 <span aria-hidden="true">• </span>
-                                <RollText trigger={textTrigger} delay={60}>
+                                <RollText trigger="immediate" delay={60}>
                                     {highlight[locale]}
                                 </RollText>
                             </li>
                         ))}
                     </ul>
                 </section>
-                <section
-                    className={clsx(
-                        'flex flex-col rounded-card bg-panel text-pretty',
-                        dialog ? 'gap-2 p-card-compact text-body-sm' : 'gap-4 p-card text-body-md'
-                    )}>
-                    <RollText as={Heading} trigger={textTrigger} className={headingClass}>
+                <section className="flex flex-col gap-2 rounded-card bg-panel p-card-compact text-body-sm text-pretty">
+                    <RollText as="h3" trigger="immediate" className={headingClass}>
                         {labels.role}
                     </RollText>
-                    <p className={dialog ? 'text-muted' : undefined}>
-                        <RollText as="strong" trigger={textTrigger} delay={60} className="text-ink">
+                    <p className="text-muted">
+                        <RollText as="strong" trigger="immediate" delay={60} className="text-ink">
                             {`${labels.technical}:`}
                         </RollText>{' '}
-                        <RollText trigger={textTrigger} delay={80}>
+                        <RollText trigger="immediate" delay={80}>
                             {project.role.technical[locale]}
                         </RollText>
                     </p>
                     <p className="text-muted">
-                        <RollText as="strong" trigger={textTrigger} delay={80} className="text-ink">
+                        <RollText as="strong" trigger="immediate" delay={80} className="text-ink">
                             {`${labels.organization}:`}
                         </RollText>{' '}
-                        <RollText trigger={textTrigger} delay={100}>
+                        <RollText trigger="immediate" delay={100}>
                             {project.role.organization[locale]}
                         </RollText>
                     </p>
                 </section>
             </div>
-            <ProjectActions {...props} />
+            <ProjectActions project={project} labels={labels} />
         </>
     )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import {ArrowRight, ArrowUpRight} from 'lucide-react'
+import {ArrowRight} from 'lucide-react'
 import {
     AnimatePresence,
     animate,
@@ -27,7 +27,6 @@ type FeaturedProjectsProps = {
     eyebrow: string
     heading: string
     subtitle: string
-    inspectLabel: string
     viewAllLabel: string
     dragLabel: string
     projects: FeaturedProject[]
@@ -100,7 +99,6 @@ export function FeaturedProjects({
     eyebrow,
     heading,
     subtitle,
-    inspectLabel,
     viewAllLabel,
     dragLabel,
     projects
@@ -335,13 +333,6 @@ export function FeaturedProjects({
                                     {activeProject.summary}
                                 </RollText>
                             </div>
-                            <Button
-                                href={`/${locale}/projects/${activeProject.slug}`}
-                                variant="secondary"
-                                icon={ArrowUpRight}
-                                className="self-end">
-                                {inspectLabel}
-                            </Button>
                         </div>
                     </motion.article>
 

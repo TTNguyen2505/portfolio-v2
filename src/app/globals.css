@@ -224,52 +224,7 @@
     @apply action-base bg-raised text-ink hover:bg-panel active:bg-panel;
 }
 
-@utility story-track {
-    @media screen and (prefers-reduced-motion: no-preference) and (40rem <= height <= 75rem) {
-        @supports (animation-timeline: view()) and (animation-range: exit-crossing 1px) {
-            --story-top: 20svh;
-            --story-step: min(12rem, var(--story-top));
-            view-timeline: --story block;
-            view-timeline-inset: var(--story-top) 0;
-
-            &::after {
-                content: '';
-                display: block;
-                height: calc(2 * var(--story-step));
-            }
-
-            & > .story-scene {
-                position: sticky;
-                top: var(--story-top);
-            }
-
-            & .story-copy > p {
-                grid-area: 1 / 1;
-                animation: switch-story-paragraph step-end both;
-                animation-timeline: --story;
-                animation-range: exit-crossing 0px exit-crossing var(--story-step);
-
-                &:last-child {
-                    animation-direction: reverse;
-                    animation-timing-function: step-start;
-                }
-            }
-        }
-    }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-    @keyframes switch-story-paragraph {
-        from {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        to {
-            opacity: 0;
-            pointer-events: none;
-        }
-    }
-
     @keyframes enter-heading {
         from {
             transform: translateY(var(--motion-enter-offset));

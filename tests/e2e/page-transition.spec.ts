@@ -22,21 +22,6 @@ test('navigating between pages sweeps the parallelogram curtain in and out with 
     await expect(page.locator('html')).not.toHaveCSS('overflow-y', 'hidden')
 })
 
-test('project detail navigation shows the Projects segment label and closes the modal dialog first', async ({page}) => {
-    await page.goto('/en/projects')
-    await expect(page.locator('.splash-screen')).toHaveCount(0, {timeout: 6000})
-
-    await page.getByRole('button', {name: 'Open project details: BMP24 Processor'}).click()
-    const dialog = page.getByRole('dialog', {name: 'BMP24 Processor'})
-    await expect(dialog).toBeVisible()
-    await dialog.getByRole('link', {name: 'Open project page'}).click()
-
-    await expect(dialog).not.toBeVisible()
-    await expect(page.locator('.page-transition-message')).toHaveText('Projects')
-    await expect(page).toHaveURL('/en/projects/bmp24-processor', {timeout: 6000})
-    await expect(page.locator('.page-transition')).toHaveCount(0, {timeout: 6000})
-})
-
 test('page transition is bypassed under reduced motion', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'reduce'})
     await page.goto('/en')
